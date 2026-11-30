@@ -11,6 +11,35 @@
 }
 */
 
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
+vec4 hashFloat(vec4 value, float salt)
+{
+  uvec4 bits = floatBitsToUint(value) ^ hashBits(uvec4(floatBitsToUint(salt)));
+  return vec4(hashBits(bits) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value, float salt) { return hashFloat(vec4(value, 0.0), salt).xyz; }
+vec2 hashFloat(vec2 value, float salt) { return hashFloat(vec4(value, 0.0, 0.0), salt).xy; }
+float hashFloat(float value, float salt) { return hashFloat(vec4(value), salt).x; }
+
 
 /*
  * Original shader from: https://www.shadertoy.com/view/3lGGR1
@@ -28,10 +57,10 @@ precision mediump float;
 
 // --------[ Original ShaderToy begins here ]---------- //
 // from https://shadertoyunofficial.wordpress.com/2019/01/02/programming-tricks-in-shadertoy-glsl/
-#define hash21(p) fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453)
+#define hash21(p) hashFloat(dot(p, vec2(12.9898, 78.233)), 43758.5453)
 
 // from https://www.shadertoy.com/view/Xt2BDc
-#define hash31(p) fract(sin(dot(p, vec3(17, 1527, 113))) * 43758.5453123)
+#define hash31(p) hashFloat(dot(p, vec3(17, 1527, 113)), 43758.5453123)
 
 #define blend(dest, source) dest = mix(dest, vec4(source.rgb, 1.0), source.a);
 #define add(dest, source) dest += source * source.a;

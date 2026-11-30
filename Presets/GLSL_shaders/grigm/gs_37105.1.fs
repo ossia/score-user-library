@@ -11,6 +11,25 @@
 }
 */
 
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
 
 //------------------------------------------------------------------
 // LightsShineOnSphere.glsl v2 
@@ -24,7 +43,7 @@ precision highp float;
 
 float ratio = RENDERSIZE.x / RENDERSIZE.y;
 
-#define hash(a) fract(sin(a)*12345.0) 
+#define hash(a) hashFloat(a) 
 #define snoise(p) ((old_noise(p, 883.0, 971.0) + old_noise(p + 0.5, 113.0, 157.0)) * 0.5)
 float old_noise(vec3 x, float c1, float c2) {
     vec3 p = floor(x);

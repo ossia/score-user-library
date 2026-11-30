@@ -50,6 +50,36 @@
 	]
 }
 */
+
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
+vec4 hashFloat(vec4 value, float salt)
+{
+  uvec4 bits = floatBitsToUint(value) ^ hashBits(uvec4(floatBitsToUint(salt)));
+  return vec4(hashBits(bits) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value, float salt) { return hashFloat(vec4(value, 0.0), salt).xyz; }
+vec2 hashFloat(vec2 value, float salt) { return hashFloat(vec4(value, 0.0, 0.0), salt).xy; }
+float hashFloat(float value, float salt) { return hashFloat(vec4(value), salt).x; }
+
 // https://www.shadertoy.com/view/Xtc3Rn
 //-----------------CONSTANTS MACROS-----------------
 
@@ -75,7 +105,7 @@
 #define GUASS(x) (smoothstep(0.0, 1.0/GR/PI/E, saw(x*PI/2.0)*(1.0-saw(x*PI/2.0))))
 
 #define GRID_COUNT (50.0)
-#define hash(p) (fract(sin(vec2( dot(p,vec2(127.5,313.7)),dot(p,vec2(239.5,185.3))))*43458.3453))
+#define hash(p) (hashFloat(vec2( dot(p,vec2(127.5,313.7)),dot(p,vec2(239.5,185.3))), 43458.3453))
 
 #define MAX_DIM (max(RENDERSIZE.x, RENDERSIZE.y))
 
@@ -201,7 +231,7 @@ vec3 hash3( vec2 p)
 
     dot(p,vec2(432.1,543.2)) );
 
-    return fract(sin(q)*12345.678);
+    return hashFloat(q, 12345.678);
 
 }
 

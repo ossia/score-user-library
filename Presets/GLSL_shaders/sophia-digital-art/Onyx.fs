@@ -43,6 +43,26 @@
 	]
 }
 */
+
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
 // https://www.shadertoy.com/view/XsX3z7
 // Kaleidoscopic Journey
 //
@@ -163,7 +183,7 @@ vec3 toneMap(in vec3 c) {
 // Pseudo-random number
 // From: lumina.sourceforge.net/Tutorials/Noise.html
 float rand(vec2 co){
-	return fract(cos(dot(co,vec2(4.898,7.23))) * 23421.631);
+	return hashFloat(dot(co,vec2(4.898,7.23)));
 }
 
 vec4 rayMarch(in vec3 from, in vec3 dir, in vec2 pix) {

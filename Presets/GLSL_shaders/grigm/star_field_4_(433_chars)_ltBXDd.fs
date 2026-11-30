@@ -18,6 +18,25 @@
 }
 */
 
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
 
 // Test for shorter starfield. 
 // see also https://www.shadertoy.com/results?query=starfield&sort=newest
@@ -25,7 +44,7 @@
 
 float D=8., Z=3.;               // D: duration of advection layers, Z: zoom factor
 
-#define R(U,d) fract( 1e4* sin( U*mat2(1234,-53,457,-17)+d ) )
+#define R(U,d) hashFloat(U*mat2(1234,-53,457,-17)+d)
 
 float M(vec2 U, float t) {           // --- texture layer
 // vec2 iU = ceil(U/=exp2(t-8.)),              // quadtree cell Id - infinite zoom

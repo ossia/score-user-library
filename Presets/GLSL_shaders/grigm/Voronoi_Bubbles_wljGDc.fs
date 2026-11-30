@@ -14,16 +14,35 @@
 }
 */
 
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
 
 float hash1( float n ) {
-    return fract(sin(n)*43758.5453);
+    return hashFloat(n);
 }
 vec2  hash2( vec2  p ) {
     p = vec2(
         dot(p,vec2(127.1,311.7)),
         dot(p,vec2(269.5,183.3))
     );
-    return fract(sin(p)*43758.5453);
+    return hashFloat(p);
 }
 vec3 hash3( vec3  p ) {
     p = vec3(
@@ -31,7 +50,7 @@ vec3 hash3( vec3  p ) {
         dot(p,vec3(127.1,311.7,753.7)),
         dot(p,vec3(269.5,183.3,459.3))
     );
-    return fract(sin(p)*43758.5453);
+    return hashFloat(p);
 }
 vec3 hsv2rgb(vec3 c) {
   vec4 K = vec4(1.0, 2.0 / 3.0, 1.0 / 3.0, 3.0);

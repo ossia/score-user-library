@@ -11,6 +11,25 @@
 }
 */
 
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
 
 // -----------------------------------------------------
 // translation by nabr 
@@ -50,7 +69,7 @@ void main()
  
   vec2 st = (gl_FragCoord.xy - .5 * RENDERSIZE) / min(RENDERSIZE.x, RENDERSIZE.y);
   //dither by iq - https://www.shadertoy.com/view/3tj3DW
-  vec3 dthr = 4.*fract(sin(gl_FragCoord.x*vec3(13,1,11)+gl_FragCoord.y*vec3(1,7,5))*158.391832)/255.0;
+  vec3 dthr = 4.*hashFloat(gl_FragCoord.x*vec3(13,1,11)+gl_FragCoord.y*vec3(1,7,5))/255.0;
 
   vec3 o = vec3(.001), d = normalize(vec3(st, -1));
 	

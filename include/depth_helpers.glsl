@@ -416,21 +416,31 @@ float dh_luma(vec3 rgb)
 }
 
 // Hash helpers (not cryptographic).
+uvec4 dh_hashBits(uvec4 bits)
+{
+    bits ^= bits >> 16u;
+    bits *= 0x7feb352du;
+    bits ^= bits >> 15u;
+    bits *= 0x846ca68bu;
+    bits ^= bits >> 16u;
+    return bits;
+}
+
 float dh_hash11(float x)
 {
-    return fract(sin(x * 12.9898) * 43758.5453);
+    return float(dh_hashBits(uvec4(floatBitsToUint(x * 12.9898))).x >> 8u) / 16777216.0;
 }
 
 float dh_hash21(vec2 p)
 {
-    return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
+    return float(dh_hashBits(uvec4(floatBitsToUint(dot(p, vec2(12.9898, 78.233))))).x >> 8u) / 16777216.0;
 }
 
 vec2 dh_hash22(vec2 p)
 {
     vec2 q = vec2(dot(p, vec2(127.1, 311.7)),
                   dot(p, vec2(269.5, 183.3)));
-    return fract(sin(q) * 43758.5453);
+    return vec2(dh_hashBits(uvec4(floatBitsToUint(q), 0u, 0u)).xy >> 8u) / 16777216.0;
 }
 
 // Interleaved-gradient noise (Jimenez 2014). Good pseudo-random

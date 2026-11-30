@@ -22,6 +22,25 @@
 }
 */
 
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
 
 // Atmospheric scattering model
 // Code adapted from Martins
@@ -134,7 +153,7 @@ float SunIntensity(float zenithAngleCos)
 
 float rand(int seed, float ray) 
 {
-	return mod(sin(float(seed)*363.5346+ray*674.2454)*6743.4365, 1.0);
+	return hashFloat(float(seed)*363.5346+ray*674.2454);
 }
 
 vec3 SunRay(in vec2 pos, in vec2 res)
@@ -168,7 +187,7 @@ vec3 SunRay(in vec2 pos, in vec2 res)
 
 float hash( float n )
 {
-    return fract(sin(n)*4548.5455);
+    return hashFloat(n);
 }
 
 
