@@ -15,6 +15,35 @@
 }
 */
 
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
+vec4 hashFloat(vec4 value, float salt)
+{
+  uvec4 bits = floatBitsToUint(value) ^ hashBits(uvec4(floatBitsToUint(salt)));
+  return vec4(hashBits(bits) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value, float salt) { return hashFloat(vec4(value, 0.0), salt).xyz; }
+vec2 hashFloat(vec2 value, float salt) { return hashFloat(vec4(value, 0.0, 0.0), salt).xy; }
+float hashFloat(float value, float salt) { return hashFloat(vec4(value), salt).x; }
+
 
 #ifdef GL_ES
 precision mediump float;
@@ -32,11 +61,11 @@ mat2 rotate(float a) {
 // http://glslsandbox.com/e#36217.0
 float hash(float x)
 {
-  return fract(21654.6512 * sin(385.51 * x));
+  return hashFloat(385.51 * x, 21654.6512);
 }
 float hash(in vec2 p)
 {
-  return fract(sin(p.x*15.32+p.y*35.78) * 43758.23);
+  return hashFloat(p.x*15.32+p.y*35.78, 43758.23);
 }
 
 vec2 hash2(vec2 p)

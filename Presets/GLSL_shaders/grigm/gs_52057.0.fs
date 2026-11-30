@@ -11,6 +11,35 @@
 }
 */
 
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
+vec4 hashFloat(vec4 value, float salt)
+{
+  uvec4 bits = floatBitsToUint(value) ^ hashBits(uvec4(floatBitsToUint(salt)));
+  return vec4(hashBits(bits) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value, float salt) { return hashFloat(vec4(value, 0.0), salt).xyz; }
+vec2 hashFloat(vec2 value, float salt) { return hashFloat(vec4(value, 0.0, 0.0), salt).xy; }
+float hashFloat(float value, float salt) { return hashFloat(vec4(value), salt).x; }
+
 
 
 // Is it meant to be so ... jiggly? the stars seem to jump. Pretty though!
@@ -35,7 +64,7 @@ float makePoint(float x,float y,float fx,float fy,float sx,float sy,float t){
 }
 
 float field(in vec3 p,float s) {
-	float strength = 7. + .03 * log(1.e-6 + fract(sin(TIME) * 12000.11));
+	float strength = 7. + .03 * log(1.e-6 + hashFloat(TIME, 12000.11));
 	float accum = s/6.;
 	float prev = 0.;
 	float tw = 0.;
@@ -52,7 +81,7 @@ float field(in vec3 p,float s) {
 
 // Less iterations for second layer
 float field2(in vec3 p, float s) {
-	float strength = 7. + .03 * log(1.e-6 + fract(sin(TIME) * 4373.11));
+	float strength = 7. + .03 * log(1.e-6 + hashFloat(TIME, 4373.11));
 	float accum = s/4.;
 	float prev = 0.1;
 	float tw = 0.;
@@ -69,8 +98,10 @@ float field2(in vec3 p, float s) {
 
 vec3 nrand3( vec2 co )
 {
-	vec3 a = fract( cos( co.x*10.3e-3 + co.y )*vec3(10.3e5, 4.7e5, 2.9e5) );
-	vec3 b = fract( sin( co.x*0.8e-3 + co.y )*vec3(8.1e5, 1.0e5, 0.1e5) );
+	float ca = co.x*10.3e-3 + co.y;
+	float cb = co.x*0.8e-3 + co.y;
+	vec3 a = vec3(hashFloat(ca, 10.3e5), hashFloat(ca, 4.7e5), hashFloat(ca, 2.9e5));
+	vec3 b = vec3(hashFloat(cb, 8.1e5), hashFloat(cb, 1.0e5), hashFloat(cb, 0.1e5));
 	vec3 c = mix(a, b, 0.5);
 	return c;
 }

@@ -87,8 +87,27 @@
   ]
 }*/
 
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
 // --- Hashing & random ----------------------------------------------------
-float hash11(float n){ return fract(sin(n)*43758.5453123); }
+float hash11(float n){ return hashFloat(n); }
 float hash13(vec3 p){
     p = fract(p * 0.3183099 + 0.1);
     p *= 17.0;
@@ -98,7 +117,7 @@ vec3 hash33(vec3 p){
     p = vec3(dot(p,vec3(127.1,311.7, 74.7)),
              dot(p,vec3(269.5,183.3,246.1)),
              dot(p,vec3(113.5,271.9,124.6)));
-    return fract(sin(p) * 43758.5453123);
+    return hashFloat(p);
 }
 
 void main()

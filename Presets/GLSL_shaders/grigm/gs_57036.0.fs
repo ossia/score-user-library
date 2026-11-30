@@ -11,6 +11,25 @@
 }
 */
 
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
 
 /*
  * Original shader from: https://www.shadertoy.com/view/wljSRc
@@ -37,7 +56,7 @@ mat2 rot(float a)
 }
 float rnd(vec2 p)
 {
- return fract(sin(dot(p, vec2(12.9898, 78.233)))*45362.23543);   
+ return hashFloat(dot(p, vec2(12.9898, 78.233)));   
 }
 float circle(vec2 p, float r)
 {

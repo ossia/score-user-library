@@ -44,6 +44,25 @@
 }
 */
 
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
 
 //	Inspired / adapted from Tim Gfrerer's brilliant Texture-less Text Rendering blog post:
 //	https://poniesandlight.co.uk/reflect/debug_print_text/
@@ -164,7 +183,7 @@ const uvec4 font_data[96] = uvec4[96](
 
 //	Returns a pseudo-random value
 float rand(vec2 co){
-    return fract(sin(dot(co.xy ,vec2(12.9898,78.233))) * 43758.5453);
+    return hashFloat(dot(co.xy ,vec2(12.9898,78.233)));
 }
 
 

@@ -27,9 +27,28 @@
 }
 */
 
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
 
 #define CS(a)  vec2(cos(a),sin(a))
-#define rnd(x) ( 2.* fract(456.68*sin(1e4*x+mod(DATE.w,100.))) -1.) // NB: mod(t,1.) for less packed pattern
+#define rnd(x) ( 2.* hashFloat(1e4*x+mod(DATE.w,100.)) -1.) // NB: mod(t,1.) for less packed pattern
 #define T(U) IMG_PIXEL(BufferA, (U))
 const float r = 1.5, N = 100., da = .5; // width , number of worms , turn angle at hit
 

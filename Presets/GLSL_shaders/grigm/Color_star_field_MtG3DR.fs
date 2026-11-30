@@ -41,6 +41,25 @@
 }
 */
 
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
 
 #define PI 3.14159265358979323846
 #define TIMER(sec, min, max) (((mod((TIME*rot_speed), (sec)) * ((max) - (min))) / (sec)) + (min))
@@ -78,8 +97,8 @@ void main()
         const vec2 nos2 = vec2(12.9898, 78.233);
         const float nos3 = 43758.5453;
 
-        vec3 nc = vec3( fract(sin(dot(nos1, nos2))*nos3), fract(sin(dot(nos1, nos2*.5))*nos3), fract(sin(dot(nos1, nos2*.25))*nos3) );
-        float n = fract(sin(dot(nos1, nos2*2.) )*nos3);       
+        vec3 nc = vec3( hashFloat(dot(nos1, nos2)), hashFloat(dot(nos1, nos2*.5)), hashFloat(dot(nos1, nos2*.25)) );
+        float n = hashFloat(dot(nos1, nos2*2.));       
         float z = fract(cos(n)-sin(n)-(TIME*fly_speed)*.2);
      
         float d = (1.-abs(30.*z-p.z) );

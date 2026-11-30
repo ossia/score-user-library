@@ -98,6 +98,25 @@
 }
 */
 
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
 
 #ifdef GL_ES
 precision mediump float;
@@ -111,21 +130,21 @@ precision mediump float;
 #define TAU 6.28318530717958647692
 
 float random(in float val) {
-    return fract(sin(val * 12.9898) * 43758.5453123);
+    return hashFloat(val * 12.9898);
 }
 
 float random(in vec2 st) {
-    return fract(sin(dot(st.xy, vec2(12.9898, 78.233))) * 43758.5453123);
+    return hashFloat(dot(st.xy, vec2(12.9898, 78.233)));
 }
 
 vec2 random2(in float val){
     vec2 st = vec2( dot(vec2(val), vec2(127.1, 311.7)), dot(vec2(val), vec2(269.5, 183.3)) );
-    return -1.0 + 2.0 * fract(sin(st) * 43758.5453123);
+    return -1.0 + 2.0 * hashFloat(st);
 }
 
 vec2 random2(in vec2 st){
     st = vec2( dot(st, vec2(127.1, 311.7)), dot(st, vec2(269.5, 183.3)) );
-    return -1.0 + 2.0 * fract(sin(st) * 43758.5453123);
+    return -1.0 + 2.0 * hashFloat(st);
 }
 
 void main( void )

@@ -14,6 +14,25 @@
 }
 */
 
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
 
 // Uncomment these defines to switch implementation
 
@@ -226,7 +245,7 @@ float random(inout uint seed)
 }
 
 float hash31(vec3 uv) {
-    float f = fract(sin(dot(uv, vec3(.09123898, .0231233, .0532234))) * 1e5);
+    float f = hashFloat(dot(uv, vec3(.09123898, .0231233, .0532234)));
     return f;
 }
 
