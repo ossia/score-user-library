@@ -86,7 +86,6 @@
 
 
 #define PI 3.141592
-#define orbs 20.
 
 
 vec4 orb(vec2 uv, float s, vec2 p, vec3 color, float c) {

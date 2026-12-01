@@ -252,7 +252,7 @@ void main() {
 		t += d;
 	}
 
-	vec4 pct = (vec4(uv.x, uv.y, uv.x, 1.));
+	vec4 pct = (vec4(uv.x, uv.y, uv.x, 0.));
 
 	vec4 backgroundColor = vec4(bgRed, bgGreen, bgBlue, bgAlpha);
 	vec4 backgroundGradient = vec4(0.,0.,0.,1.);
