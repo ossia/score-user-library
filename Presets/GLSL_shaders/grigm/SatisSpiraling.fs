@@ -37,7 +37,8 @@
       "DEFAULT": true
     },
     {
-      "NAME": "noise",
+      "NAME": "addNoise",
+      "LABEL": "noise",
       "TYPE": "bool",
       "DEFAULT": false
     }
@@ -108,9 +109,9 @@ void main() {
     rz *= smoothstep(0., 0.05, enp);
     rz *= smoothstep(0.,.022*w/plr.x, enp)*step(id,1.);
     if (mirror) rz *= smoothstep(-0.01,.02*w/plr.x,pi-plr.y);
-    if (noise) rz *= (triangleNoise(p/(w*w))*0.9+0.4);
+    if (addNoise) rz *= (triangleNoise(p/(w*w))*0.9+0.4);
     vec3 col = (sin(PALETTE+id*5.+T)*0.5+0.5)*rz;
-   	if (noise) col += smoothstep(.4,1.,rz)*0.15, col *= smoothstep(.2,1.,rz)+1.;
+   	if (addNoise) col += smoothstep(.4,1.,rz)*0.15, col *= smoothstep(.2,1.,rz)+1.;
 	else	col *= smoothstep(.8,1.15,rz)*.7+.8;
   
 	gl_FragColor = vec4(col,1.0);

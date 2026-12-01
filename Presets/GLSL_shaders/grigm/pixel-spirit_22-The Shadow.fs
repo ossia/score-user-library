@@ -23,7 +23,8 @@
 		},
 		
 		{
-			"NAME": "inverse",
+			"NAME": "invert",
+			"LABEL": "inverse",
 			"TYPE": "bool",
 			"DEFAULT": false
 		}
@@ -72,7 +73,7 @@ void main(){
 	color += fill(rectSDF(st - offset,s), 0.4 );
 	color += fill(rectSDF(st + offset,s), 0.4 );
 	color *= step(0.38,rectSDF(st+offset,s));
-	(inverse == true) ? color = 1.0-color  : color ;
+	(invert == true) ? color = 1.0-color  : color ;
     gl_FragColor = vec4(color,1.0);
 }
 
