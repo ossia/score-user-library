@@ -14,7 +14,7 @@
             "DEFAULT": 0.001,
             "LABEL": "Size",
             "MAX": 0.05,
-            "MIN": 1,
+            "MIN": 0.00001,
             "NAME": "size",
             "TYPE": "float"
         },
