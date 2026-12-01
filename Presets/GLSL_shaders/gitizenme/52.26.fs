@@ -56,14 +56,6 @@
             "TYPE": "float"
         },
         {
-            "DEFAULT": 1.5,
-            "LABEL": "V Mult",
-            "MAX": 100,
-            "MIN": -100,
-            "NAME": "vMult",
-            "TYPE": "float"
-        },
-        {
             "DEFAULT": [
                 1,
                 0.33,
@@ -408,7 +400,7 @@ vec4 GetDist(vec3 p)
     s0p.xz *= Rotate(spm * TIME);
     s0p.xy *= Rotate(spm * TIME);
     // s0p.yz *= Rotate(spm * -TIME);
-    vec4 c0 = voronoi( vMult * s0p.xz, 0.5);
+    vec4 c0 = voronoi( 1.5 * s0p.xz, 0.5);
     float sdf0 = sphereSDF(s0p, sphere1Size);
     sdf0 += sin(s0p.x*5.+TIME)*0.1 + cos(s0p.z*2.+TIME)*0.3;
     vec4 s0 = vec4(clamp(mix(sphere3Color.rgb, sphere1Color.rgb, abs(cos(spm * TIME) - sin(spm * TIME))), 0., 1.), sdf0);
