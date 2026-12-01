@@ -6,14 +6,6 @@
 	"DESCRIPTION": "",
 	"INPUTS": [
 		{
-			"NAME": "inputImage",
-			"TYPE": "image"
-		},
-		{
-			"NAME": "blurAmount",
-			"TYPE": "float"
-		},
-		{
 			"NAME": "iZoom",
 			"TYPE" : "float",
 			"MIN" : 0.0,
@@ -23,9 +15,9 @@
 		{
 			"NAME": "iSteps",
 			"TYPE" : "float",
-			"MIN" : 2.0,
-			"MAX" : 75.0,
-			"DEFAULT" : 19.0
+			"MIN" : 1.0,
+			"MAX" : 44.0,
+			"DEFAULT" : 22.0
 		},
 		{
 			"NAME" :"mouse",
@@ -38,9 +30,9 @@
 			"NAME": "iColor", 
 			"TYPE" : "color", 
 			"DEFAULT" : [
-				0.9, 
-				0.6, 
-				0.0, 
+				1.0, 
+				1.0, 
+				1.0, 
 				1.0
 			]
 		}
@@ -182,7 +174,7 @@ vec4 raymarch( in vec3 ro, in vec3 rd )
 	vec4 sum = vec4(0);
 
 	float t = 2.1;
-	for(int i=0; i<STEPS; i++)
+	for(int i=0; i<iSteps; i++)
 	{
 		if( sum.a > 0.99 ) continue;
 
@@ -213,7 +205,7 @@ void main(void)
 	p.x *= RENDERSIZE.x/ RENDERSIZE.y*0.95;
 	vec2 mo = -1.0 + 2.0*mouse;
 	mo.x += time*0.025;
-	p*= 2.5;
+	p*= 2.5 * iZoom;
 	
 	//camera
 	vec3 ro = 4.0*normalize(vec3(cos(2.75-3.0*mo.x), -mo.y, sin(2.75-3.0*mo.x)));
@@ -226,5 +218,5 @@ void main(void)
 	
 	vec4 col = raymarch(ro, rd);
 	    
-    gl_FragColor = vec4(col.rgb, 1.0);
+    gl_FragColor = vec4(col.rgb * iColor.rgb, 1.0);
 }

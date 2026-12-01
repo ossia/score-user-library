@@ -31,13 +31,6 @@
 			"DEFAULT" : 64.0
 		},
 		{
-			"NAME": "iTimeMultiplier",
-			"TYPE" : "float",
-			"MIN" : 0.01,
-			"MAX" : 10.0,
-			"DEFAULT" : 1.0
-		},
-		{
 			"NAME" :"mouse",
 			"TYPE" : "point2D",
 			"DEFAULT" : [0.0, 0.0],
@@ -60,7 +53,7 @@
 // https://www.shadertoy.com/view/Xss3zr
 // @simesgreen
 
-const int _Steps = 64;
+int _Steps = int(iSteps);
 const vec3 lightDir = vec3(0.577, 0.577, 0.577);
 
 // transforms

@@ -15,9 +15,9 @@
 		{
 			"NAME": "iSteps",
 			"TYPE" : "float",
-			"MIN" : 2.0,
-			"MAX" : 128.0,
-			"DEFAULT" : 64.0
+			"MIN" : 1.0,
+			"MAX" : 90.0,
+			"DEFAULT" : 45.0
 		},
 		{
 			"NAME": "iTimeMultiplier",
@@ -37,9 +37,9 @@
 			"NAME": "iColor", 
 			"TYPE" : "color", 
 			"DEFAULT" : [
-				0.9, 
-				0.6, 
-				0.0, 
+				1.0, 
+				1.0, 
+				1.0, 
 				1.0
 			]
 		}
@@ -110,7 +110,7 @@ float fbm(in vec3 p)
     float rz = 0., z = 1.;
     for(int i=0;i<4;i++)
     {
-        float n = noise(p + TIME*.5);
+        float n = noise(p + (TIME*iTimeMultiplier)*.5);
         rz += (sin(n*4.3)*1.-.45)*z;
         z *= .47;
         p *= 3.;
@@ -155,7 +155,7 @@ vec4 vmarch(in vec3 ro, in vec3 rd)
 	vec4 rz = vec4(0);
 	float t = 2.4;
     t += 0.03*hash21(gl_FragCoord.xy);
-	for(int i=0; i<STEPS; i++)
+	for(int i=0; i<iSteps; i++)
 	{
 		if(rz.a > 0.99 || t > 6.)break;
 
@@ -174,18 +174,18 @@ vec4 vmarch(in vec3 ro, in vec3 rd)
 
 void main(void)
 {
-	vec2 p = isf_FragNormCoord*2. - 1.;
+	vec2 p = (isf_FragNormCoord*2. - 1.)*iZoom;
 	p.x *= RENDERSIZE.x/RENDERSIZE.y*0.95;
 	mo = 2.0*mouse;
     mo = (mo==vec2(.0))?mo=vec2(0.5,2.):mo;
-    mo.x += TIME*0.01;
+    mo.x += (TIME*iTimeMultiplier)*0.01;
 	
-	vec3 ro = 4.0*normalize(vec3(cos(2.75-3.0*mo.x), sin(TIME*0.22)*0.2, sin(2.75-3.0*mo.x)));
+	vec3 ro = 4.0*normalize(vec3(cos(2.75-3.0*mo.x), sin((TIME*iTimeMultiplier)*0.22)*0.2, sin(2.75-3.0*mo.x)));
 	vec3 eye = normalize(vec3(0) - ro);
 	vec3 rgt = normalize(cross(vec3(0,1,0), eye));
 	vec3 up = cross(eye,rgt);
 	vec3 rd = normalize(p.x*rgt + p.y*up + 2.3*eye);
 	
 	vec4 col = vmarch(ro, rd);
-    gl_FragColor = vec4(col.rgb, 1.0);
+    gl_FragColor = vec4(col.rgb * iColor.rgb, 1.0);
 }
