@@ -19,10 +19,10 @@
 			"MAX": 1.0
 		},
 		{
-			"NAME" :"iMouse",
+			"NAME" :"mouse",
 			"TYPE" : "point2D",
 			"DEFAULT" : [0.0, 0.0],
-			"MAX" : [640.0, 480.0],
+			"MAX" : [1.0, 1.0],
 			"MIN" : [0.0, 0.0]
 		}
 	]
@@ -40,7 +40,7 @@ void main( void )
 	float f = 3.0;
 	float g = 3.0;
 	vec2 res = iResolution.xy;
-	vec2 mou = iMouse.xy;
+	vec2 mou = (mouse * RENDERSIZE);
 
 	//if (mouse.x < 0.5)
 	//{

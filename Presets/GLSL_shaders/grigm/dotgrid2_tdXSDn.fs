@@ -10,8 +10,11 @@
   "DESCRIPTION" : "Automatically converted from https:\/\/www.shadertoy.com\/view\/tdXSDn by lennyjpg.  asdfasdfasdfasdf",
   "INPUTS" : [
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "MIN": [0.0, 0.0],
+      "MAX": [1.0, 1.0],
+      "DEFAULT": [0.0, 0.0]
     }
   ]
 }
@@ -54,7 +57,7 @@ void main() {
 
 
     vec2 uv = gl_FragCoord.xy/RENDERSIZE.x;
-    vec2 p = gl_FragCoord.xy  + iMouse.xy + TIME ;    
+    vec2 p = gl_FragCoord.xy  + (mouse * RENDERSIZE) + TIME ;    
     
     float dd = snoise(TIME*0.03+uv*.5)*3.0;
     float ee = snoise(TIME*0.03+uv*.5)*370.0;

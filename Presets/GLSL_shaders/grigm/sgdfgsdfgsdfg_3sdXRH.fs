@@ -10,8 +10,11 @@
   "DESCRIPTION" : "Automatically converted from https:\/\/www.shadertoy.com\/view\/3sdXRH by lennyjpg.  sdfsdfgsdfgsdfgsdfg",
   "INPUTS" : [
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "MIN": [0.0, 0.0],
+      "MAX": [1.0, 1.0],
+      "DEFAULT": [0.0, 0.0]
     },
     {
       "NAME" : "mouseDown",
@@ -70,7 +73,7 @@ void main() {
 
     vec2 uv = gl_FragCoord.xy/RENDERSIZE.y;
     vec2 u = uv*2.0;
-    u += iMouse.xy / RENDERSIZE.xy * 10.0;
+    u += mouse * 10.0;
     u.y+=TIME*0.5;
     
     if(mouseDown){

@@ -10,8 +10,11 @@
   "DESCRIPTION" : "Automatically converted from https:\/\/www.shadertoy.com\/view\/4lXSWl by FabriceNeyret2.  translate and move with mouse.\n#define tunes the probabilty of subdividing.",
   "INPUTS" : [
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "MIN": [0.0, 0.0],
+      "MAX": [1.0, 1.0],
+      "DEFAULT": [0.0, 0.0]
     }
   ]
 }
@@ -47,7 +50,7 @@ void main() {
 	vec2 px;
 
 	//px.xy = gl_FragCoord.xy;
-    vec2 u, R=RENDERSIZE.xy, m=iMouse.xy;
+    vec2 u, R=RENDERSIZE.xy, m=(mouse * RENDERSIZE);
     if (m.x+m.y<1e-2*R.x) m = R*(.5+.5*sin(.1*TIME+vec2(0,1.6)));
     
     px.x = gl_FragCoord.x - 8.*(m.x-R.x/2.);

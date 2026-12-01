@@ -10,8 +10,11 @@
   "DESCRIPTION" : "Automatically converted from https:\/\/www.shadertoy.com\/view\/Mlf3DB by hughsk.  A tunnel is of course obligatory :)",
   "INPUTS" : [
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "MIN": [0.0, 0.0],
+      "MAX": [1.0, 1.0],
+      "DEFAULT": [0.0, 0.0]
     },
     
     {
@@ -268,7 +271,7 @@ void main() {
 
 
     vec2 p = (-RENDERSIZE.xy + 2.0*gl_FragCoord.xy)/RENDERSIZE.y;
-    vec2 m = iMouse.xy/RENDERSIZE.xy;
+    vec2 m = mouse;
     //-----------------------------------------------------
     // camera
     //-----------------------------------------------------

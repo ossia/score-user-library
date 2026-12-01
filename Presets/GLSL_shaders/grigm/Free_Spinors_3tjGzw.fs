@@ -9,8 +9,11 @@
     },
     "INPUTS": [
         {
-            "NAME": "iMouse",
-            "TYPE": "point2D"
+            "NAME": "mouse",
+            "TYPE": "point2D",
+            "MIN": [0.0, 0.0],
+            "MAX": [1.0, 1.0],
+            "DEFAULT": [0.0, 0.0]
         },
          {
             "NAME": "reset",
@@ -121,7 +124,7 @@ void main() {
 	    gl_FragColor.w -= dot(gl_FragColor.xy,vec2(-d.y,d.x));
 	    gl_FragColor = mix(gl_FragColor,D(p.xy),0.05);
 	    gl_FragColor.xy *= mat2(c,-si,si,c);
-	    if (length(gl_FragColor.xy)==0.||FRAMEINDEX < 1 ||((length(p.xy-(iMouse.xy))<dot_size))) {
+	    if (length(gl_FragColor.xy)==0.||FRAMEINDEX < 1 ||((length(p.xy-((mouse * RENDERSIZE)))<dot_size))) {
 	        
 	        gl_FragColor = hash(p.xy)*2.-1.;
 	        gl_FragColor.w = 2.;

@@ -15,8 +15,11 @@
   "DESCRIPTION" : "Automatically converted from https:\/\/www.shadertoy.com\/view\/XtyXzW by tdhooper.  The glitch effect moves with the model, pause and pan around to see.",
   "INPUTS" : [
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "MIN": [0.0, 0.0],
+      "MAX": [1.0, 1.0],
+      "DEFAULT": [0.0, 0.0]
     }
   ]
 }
@@ -150,7 +153,6 @@ mat3 sphericalMatrix(float theta, float phi) {
 
 mat3 mouseRotation(bool enable, vec2 xy) {
     if (enable) {
-        vec2 mouse = iMouse.xy / RENDERSIZE.xy;
 
         if (mouse.x != 0. && mouse.y != 0.) {
             xy.x = mouse.x;
@@ -496,7 +498,7 @@ void doCamera(out vec3 camPos, out vec3 camTar, out float camRoll, in float time
 }
 
 Hit raymarchPixel(vec2 p, bool glitchPass) {
-    vec2 m = iMouse.xy / RENDERSIZE.xy;
+    vec2 m = mouse;
 
     vec3 camPos = vec3( 0., 0., 2.);
     vec3 camTar = vec3( 0. , 0. , 0. );

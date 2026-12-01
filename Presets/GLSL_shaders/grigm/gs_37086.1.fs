@@ -40,7 +40,7 @@ void main()
 {
 	vec2 g = gl_FragCoord.xy;
 	vec2 si = RENDERSIZE.xy;
-    	vec2 m = mouse.xy/si;
+    	vec2 m = mouse;
 	float t = TIME;
     	vec3 stars = vec3(0);
     

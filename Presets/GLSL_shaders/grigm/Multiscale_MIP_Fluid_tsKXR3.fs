@@ -9,8 +9,11 @@
     },
     "INPUTS": [
         {
-            "NAME": "iMouse",
-            "TYPE": "point2D"
+            "NAME": "mouse",
+            "TYPE": "point2D",
+            "MIN": [0.0, 0.0],
+            "MAX": [1.0, 1.0],
+            "DEFAULT": [0.0, 0.0]
         }
     ],
     "PASSES": [
@@ -813,8 +816,8 @@ void main() {
 	    
 	    gl_FragColor = mix(adv + vec4(VELOCITY_SCALE * (delta_v + pump), offset), init, UPDATE_SMOOTHING);
 	    
-	    if (iMouse.x > 0.0) {
-	        vec4 mouseUV = vec4(iMouse, iMouse) / RENDERSIZE.xyxy;
+	    if ((mouse * RENDERSIZE).x > 0.0) {
+	        vec4 mouseUV = vec4((mouse * RENDERSIZE), (mouse * RENDERSIZE)) / RENDERSIZE.xyxy;
 	        vec2 delta = normz(mouseUV.zw - mouseUV.xy);
 	        vec2 md = (mouseUV.xy - uv) * vec2(1.0,tx.x/tx.y);
 	        float amp = exp(max(-12.0,-dot(md,md)/MOUSE_RADIUS));

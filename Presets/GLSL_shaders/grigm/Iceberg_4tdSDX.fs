@@ -11,8 +11,11 @@
   "DESCRIPTION" : "Automatically converted from https:\/\/www.shadertoy.com\/view\/4tdSDX by otaviogood.  I had a lot of trouble getting the snow to look right. It's good enough, but it could still be better.",
   "INPUTS" : [
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "MIN": [0.0, 0.0],
+      "MAX": [1.0, 1.0],
+      "DEFAULT": [0.0, 0.0]
     }
   ]
 }
@@ -478,8 +481,8 @@ vec3 RayTrace(in vec2 fragCoord )
 	camLookat=vec3(0,0,0);
 
     // debugging camera
-    float mx=-iMouse.x/RENDERSIZE.x*PI*2.0;
-	float my=iMouse.y/RENDERSIZE.y*3.14*0.95 + PI/2.0;
+    float mx=-mouse.x*PI*2.0;
+	float my=mouse.y*3.14*0.95 + PI/2.0;
 	camPos = vec3(cos(my)*cos(mx),sin(my),cos(my)*sin(mx))*5.0;
 #else
     // Do the camera fly-by animation and different scenes.

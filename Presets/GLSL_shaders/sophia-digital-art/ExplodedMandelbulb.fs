@@ -31,11 +31,11 @@
 			"DEFAULT": 0
 		},
         {
-			"NAME" :	"iMouse",
+			"NAME" :	"mouse",
 			"TYPE" :	"point2D",
-			"DEFAULT" :	[ 0.0, 0.0 ],
-			"MAX" : 	[ 640.0, 480.0 ],
-			"MIN" :  	[ 0.0, 0.0 ]
+			"DEFAULT" :	[0.0, 0.0],
+			"MAX" : 	[1.0, 1.0],
+			"MIN" :  	[0.0, 0.0]
 		},
 		{
 			"NAME": "Couleur",
@@ -65,7 +65,7 @@ vec3 look(vec2 xy, vec3 origin, vec3 target)
 }
 float map(vec3 pos)
 {
-    float Power=(1.-iMouse.x/RENDERSIZE.x)*8.6+1.;
+    float Power=(1.-mouse.x)*8.6+1.;
    	vec3 z = pos;
 	float dr = 1.0;
 	float r = 0.0;

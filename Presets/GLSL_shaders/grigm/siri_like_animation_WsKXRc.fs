@@ -25,8 +25,11 @@
       "TYPE" : "cubemap"
     },
         {
-            "NAME": "iMouse",
-            "TYPE": "point2D"
+            "NAME": "mouse",
+            "TYPE": "point2D",
+            "MIN": [0.0, 0.0],
+            "MAX": [1.0, 1.0],
+            "DEFAULT": [0.0, 0.0]
         }
     ],
     "PASSES": [
@@ -147,7 +150,7 @@ float map(vec3 p){
 
 vec3 render(in vec2 fragCoord){
 	vec3 color = vec3(0.);
-    float a = (RENDERSIZE.x - iMouse.x) * .05;
+    float a = (RENDERSIZE.x - (mouse * RENDERSIZE).x) * .05;
     vec3 eye = vec3(4.5 * sin(a), 3., 4.5 * cos(a));
     vec3 viewDir = rayDirection(45., RENDERSIZE.xy, fragCoord);
     vec3 worldDir = viewMatrix(eye, vec3(0., 0., 0.), vec3(0., 1., 0.)) * viewDir;

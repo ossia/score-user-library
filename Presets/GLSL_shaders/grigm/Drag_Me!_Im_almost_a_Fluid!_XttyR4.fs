@@ -11,12 +11,11 @@
     },
     "INPUTS": [
         {
-            "NAME": "iMouse",
+            "NAME": "mouse",
             "TYPE": "point2D",
-             "DEFAULT": [
-				0,
-				0
-			]
+            "MIN": [0.0, 0.0],
+            "MAX": [1.0, 1.0],
+             "DEFAULT": [0.0, 0.0]
         },
         
         
@@ -322,11 +321,11 @@ void main() {
 	 /*   
 	    vec2 uv = isf_FragNormCoord;
 	
-    vec2 coords = (uv-iMouse);						//Remap uv to cartesian coordinates. -1 to 1
+    vec2 coords = (uv-mouse);						//Remap uv to cartesian coordinates. -1 to 1
     coords.x *= RENDERSIZE.x / RENDERSIZE.y;			//Account for aspect ratio
 	
 	
-	//vec2 offsetMoon = vec2(iMouse.x,iMouse.y);
+	//vec2 offsetMoon = vec2(mouse.x,mouse.y);
 	//color -= fill(circleSDF(st-offsetMoon),.5);
 	
 	
@@ -345,9 +344,9 @@ void main() {
     vec4 p = IMG_NORM_PIXEL(BufferB,mod(isf_FragNormCoord,10.0));
 	    if (isDrag)  {
 	        if (p.z>0.){
-	        	gl_FragColor =  vec4(iMouse.xy,p.xy);
+	        	gl_FragColor =  vec4(mouse.xy,p.xy);
 	        }else{
-	        	 gl_FragColor =  vec4(iMouse.xy,iMouse.xy);
+	        	 gl_FragColor =  vec4(mouse.xy,mouse.xy);
 	        }
 	    } else{
 	     	gl_FragColor = vec4(-RENDERSIZE.xy,-RENDERSIZE.xy);

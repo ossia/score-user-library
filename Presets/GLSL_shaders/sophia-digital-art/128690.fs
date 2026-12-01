@@ -24,10 +24,10 @@
 			"DEFAULT" : 19.0
 		},
 		{
-			"NAME" :"iMouse",
+			"NAME" :"mouse",
 			"TYPE" : "point2D",
 			"DEFAULT" : [0.0, 0.0],
-			"MAX" : [640.0, 480.0],
+			"MAX" : [1.0, 1.0],
 			"MIN" : [0.0, 0.0]
 		},
 		{
@@ -69,7 +69,7 @@ vec2 getPoint(float n) {
 }
 
 void main() {
-	vec2 uv = gl_FragCoord.xy - iMouse.xy;// - 0.5;
+	vec2 uv = gl_FragCoord.xy - (mouse * RENDERSIZE);// - 0.5;
 	uv.x *= float(RENDERSIZE.x )/ float(RENDERSIZE.y);
 	float b = 0.0;
 	
