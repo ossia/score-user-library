@@ -8,6 +8,10 @@
     {
       "NAME" : "mouse",
       "TYPE" : "point2D",
+      "DEFAULT" : [
+        0.5,
+        0.5
+      ],
       "MAX" : [
         1,
         1
@@ -55,7 +59,6 @@ precision mediump float;
 // shadertoy globals
 float iTime = 0.;
 vec3  iResolution = vec3(0.);
-const vec3 iMouse = vec3(0.);
 
 // --------[ Original ShaderToy begins here ]---------- //
 #define detail 5
@@ -108,11 +111,8 @@ void mainImage( out vec4 fragColor,  vec2 fragCoord )
     vec3 ro = vec3(0.5+sin(ttime)*0.4,0.5+cos(ttime)*0.4,ttime);
     vec3 rd = normalize(vec3(uv,1.0));
     
-    //if the mouse is in the bottom left corner, don't rotate the camera
-    if (length(iMouse.xy) > 40.0) {
-    	rd.yz *= rot(iMouse.y/iResolution.y*3.14-3.14*0.5);
-    	rd.xz *= rot(iMouse.x/iResolution.x*3.14*2.0-3.14);
-    }
+    rd.yz *= rot((mouse.y - 0.5)*3.14);
+    rd.xz *= rot((mouse.x - 0.5)*3.14*2.0);
     
     vec3 lro = mod(ro,size);
     vec3 fro = ro-lro;

@@ -106,7 +106,7 @@ void main() {
 
 
     float t = TIME;
-    vec2 mouse = modx / RENDERSIZE.xy;
+    vec2 mouse = vec2(modx, mody) / RENDERSIZE.xy;
     if (modz<0.) 
          mouse = vec2(.9,.5)*vec2(cos(1.*t)+.5*sin(2.2*t),sin(1.1*t)+.5*cos(1.9*t))/1.5;   
     else 

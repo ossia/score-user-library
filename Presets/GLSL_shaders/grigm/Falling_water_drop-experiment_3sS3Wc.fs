@@ -294,17 +294,17 @@ void main() {
     vec2 uv = 2.0 * gl_FragCoord.xy - res;
     uv /= min(res.x, res.y);
     
-    vec2 mouse;
-    if(length((mouse * RENDERSIZE)) >= 1.0) mouse = (2.0 * (mouse * RENDERSIZE) - RENDERSIZE.xy) / RENDERSIZE.xy;
-    else mouse = vec2(0, 0.2);
+    vec2 m;
+    if(length((mouse * RENDERSIZE)) >= 1.0) m = (2.0 * (mouse * RENDERSIZE) - RENDERSIZE.xy) / RENDERSIZE.xy;
+    else m = vec2(0, 0.2);
     
     
     float beat = getBeat(0.01, 0.01, 64.0);
     beat *= beat;
     beat = smoothstep(0.35, 0.6, beat) * 2.0;
     
-    float angleY = -mouse.x * 3.0 * PI + sin(ttime * CAMERA_ROTATION_SPEED * 0.2) * 5.0;
-    float angleX = -mouse.y * PI * 0.4 + PI * 0.5 + cos(ttime * CAMERA_ROTATION_SPEED * 0.97) * 0.1 - 0.6;
+    float angleY = -m.x * 3.0 * PI + sin(ttime * CAMERA_ROTATION_SPEED * 0.2) * 5.0;
+    float angleX = -m.y * PI * 0.4 + PI * 0.5 + cos(ttime * CAMERA_ROTATION_SPEED * 0.97) * 0.1 - 0.6;
     float angleZ = PI * 0.5 + 0. * 0.2; //PI * 0.5 + sin(ttime * CAMERA_ROTATION_SPEED * 0.5 * 0.891) * 0.2;
    
     mat3 rotation =   mat3(sin(angleY),  0, cos(angleY),

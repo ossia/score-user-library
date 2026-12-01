@@ -344,9 +344,9 @@ void main() {
     vec4 p = IMG_NORM_PIXEL(BufferB,mod(isf_FragNormCoord,10.0));
 	    if (isDrag)  {
 	        if (p.z>0.){
-	        	gl_FragColor =  vec4(mouse.xy,p.xy);
+	        	gl_FragColor =  vec4(mouse.xy * RENDERSIZE,p.xy);
 	        }else{
-	        	 gl_FragColor =  vec4(mouse.xy,mouse.xy);
+	        	 gl_FragColor =  vec4(mouse.xy * RENDERSIZE,mouse.xy * RENDERSIZE);
 	        }
 	    } else{
 	     	gl_FragColor = vec4(-RENDERSIZE.xy,-RENDERSIZE.xy);

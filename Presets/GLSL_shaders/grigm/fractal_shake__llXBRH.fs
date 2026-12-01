@@ -26,8 +26,20 @@
   ],
   "INPUTS" : [
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "DEFAULT" : [
+        0.5,
+        0.5
+      ],
+      "MIN" : [
+        0,
+        0
+      ],
+      "MAX" : [
+        1,
+        1
+      ]
     }
   ]
 }
@@ -87,7 +99,7 @@ float fractal(vec3 p)
 	float len = length(p);
     //vec2 m = iMouse.xy / RENDERSIZE.xy;
     vec2 f = vec2(0.1,0.1);
-	vec2 m = vec2(.525,0.6);
+	vec2 m = vec2(.525,0.6) + (mouse - .5);
 
     pR(p.yz,.5);
     

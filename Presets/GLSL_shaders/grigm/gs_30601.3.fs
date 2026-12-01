@@ -8,6 +8,10 @@
     {
       "NAME" : "mouse",
       "TYPE" : "point2D",
+      "DEFAULT" : [
+        0.5,
+        0.5
+      ],
       "MAX" : [
         1,
         1
@@ -39,7 +43,7 @@ precision mediump float;
 void main( void )
 {
 	vec2 position = ( gl_FragCoord.xy -  RENDERSIZE.xy*.5 ) / RENDERSIZE.x;
-	//position += mouse - 0.5; // use this for mouse panning
+	position += mouse - 0.5;
 
 	float A = atan(position.y,position.x);
 	float angle0 = A / k2PI;

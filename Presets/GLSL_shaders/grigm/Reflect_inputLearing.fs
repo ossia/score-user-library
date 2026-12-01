@@ -20,11 +20,6 @@
   "DESCRIPTION" : "Automatically converted from https:\/\/www.shadertoy.com\/view\/MsdyW2 by felipunkerito.  Trying some reflections based on iq's Cubemaps, please help me get it right as it is not photoreal as it should",
   "INPUTS" : [
   
-  	{
-			"NAME": "inputImage",
-			"TYPE": "image"
-		},
-  
     {
       "NAME" : "iChannel1",
       "TYPE" : "audio"

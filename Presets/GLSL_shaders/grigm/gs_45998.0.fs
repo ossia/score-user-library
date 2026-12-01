@@ -8,6 +8,10 @@
     {
       "NAME" : "mouse",
       "TYPE" : "point2D",
+      "DEFAULT" : [
+        0.5,
+        0.5
+      ],
       "MAX" : [
         1,
         1
@@ -126,8 +130,8 @@ void main()
 	
 		       
 	//mouse rotation
-	float a_xz = 0.9;
-	float a_yz = -.6;
+	float a_xz = 0.9 + 2.0*(mouse.x - 0.5);
+	float a_yz = -.6 + 2.0*(mouse.y - 0.5);
 	float a_xy = 0.9 + TIME*0.04;
 	
 	

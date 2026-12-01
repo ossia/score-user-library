@@ -5,18 +5,7 @@
     "GLSLSandbox"
   ],
   "INPUTS" : [
-    {
-      "NAME" : "mouse",
-      "TYPE" : "point2D",
-      "MAX" : [
-        1,
-        1
-      ],
-      "MIN" : [
-        0,
-        0
-      ]
-    }
+
   ],
   "DESCRIPTION" : "Automatically converted from http:\/\/glslsandbox.com\/e#60242.1"
 }
@@ -316,7 +305,6 @@ vec3 ToneMap(vec3 color) {
 
 void main() 
 { 
-    sunDirection = normalize(vec3(-(mouse.x-0.5)*2., -1, (mouse.y-0.5)*2.));
 	
     // General parameter setup
 	vec2 vPos = 2.0*isf_FragNormCoord - 1.0; 					// map vPos to -1..1

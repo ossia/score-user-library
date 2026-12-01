@@ -19,10 +19,6 @@
     }
   ],
   "INPUTS" : [
-    {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
-    }
   ]
 }
 */

@@ -5,18 +5,7 @@
     "GLSLSandbox"
   ],
   "INPUTS" : [
-    {
-      "NAME" : "mouse",
-      "TYPE" : "point2D",
-      "MAX" : [
-        1,
-        1
-      ],
-      "MIN" : [
-        0,
-        0
-      ]
-    }
+
   ],
   "DESCRIPTION" : "Automatically converted from http:\/\/glslsandbox.com\/e#37086.1"
 }
@@ -40,7 +29,6 @@ void main()
 {
 	vec2 g = gl_FragCoord.xy;
 	vec2 si = RENDERSIZE.xy;
-    	vec2 m = mouse;
 	float t = TIME;
     	vec3 stars = vec3(0);
     

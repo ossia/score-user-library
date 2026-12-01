@@ -60,13 +60,6 @@
 		"DEFAULT": 0.05,
 		"MIN": -0.1,
 		"MAX": 0.2
-	},
-	{
-		"NAME": "smoooth",
-		"TYPE": "float",
-		"DEFAULT": 0,
-		"MIN": 0,
-		"MAX": 1
 	}
 	
 	
@@ -139,7 +132,7 @@ void main( void ) {
 
 	float c1 = c1p/length(p);
 	float c2 = c2p/length(q);
-	float c3 = c1p/length(r);
+	float c3 = c3p/length(r);
 	
 	float d =  (c1 + c2 + c3);
 

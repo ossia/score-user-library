@@ -28,10 +28,6 @@
       "TYPE" : "image"
     },
     {
-      "NAME" : "iChannel1",
-      "TYPE" : "image"
-    },
-    {
       "NAME" : "iChannel2",
       "TYPE" : "image"
     },
