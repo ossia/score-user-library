@@ -7,7 +7,7 @@
 		{
    			"MAX": [1.0, 1.0],
        		"MIN": [0.0, 0.0],
-       		"DEFAULT":[0.0, 0.0],
+       		"DEFAULT":[0.5, 0.5],
 			"NAME": "mouse",
 			"TYPE": "point2D"
 		},
@@ -401,7 +401,7 @@ void main()
 {
 	vec2 uv = isf_FragNormCoord - 0.5;
 	uv.x *= RENDERSIZE.x/RENDERSIZE.y; //fix aspect ratio
-	vec3 mouse = vec3((mouse * RENDERSIZE)*RENDERSIZE.xy - 0.5,0.5);
+	vec3 mouse = vec3(mouse*RENDERSIZE.xy - 0.5,0.5);
 	
 	float t = TIME*.5*object_speed_modifier + 30.0;
 	mouse += vec3(sin(t)*.1,sin(t)*.1,.0);
