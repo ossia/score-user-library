@@ -97,6 +97,7 @@ mat2 rotate(float a) {
 }
 
 void main() {
+  gl_FragColor = vec4(0.);
   vec2 uv = (2. * gl_FragCoord.xy - RENDERSIZE.xy) / RENDERSIZE.y;
   uv *= zoom;
   uv /= dot(uv, uv);
