@@ -10,14 +10,6 @@
   "DESCRIPTION" : "Automatically converted from https:\/\/www.shadertoy.com\/view\/Xd3SW8 by Hanley.  Playing with moving square fills. ",
   "INPUTS" : [
     {
-      "NAME" : "mouse",
-      "TYPE" : "point2D",
-      "MIN": [0.0, 0.0],
-      "MAX": [1.0, 1.0],
-      "DEFAULT": [0.0, 0.0]
-    },
-    
-    {
       "NAME" : "colorize",
       "TYPE" : "bool",
       "DEFAULT": false
@@ -74,12 +66,10 @@ void main() {
 
 
     float u_time = TIME;
-  	vec2 u_mouse = (mouse * RENDERSIZE);
   	vec2 u_resolution = RENDERSIZE.xy;
     
     vec3 color = vec3(0.2);
     float t = u_time;
-    vec2 mouse_n = u_mouse.xy / u_resolution;
     vec2 st = gl_FragCoord.xy / u_resolution.xy;
     st.x *= u_resolution.x / u_resolution.y; // quick aspect ratio fix
     // manip st grid - into 3x3 tiles

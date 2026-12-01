@@ -12,10 +12,6 @@
   ],
   "DESCRIPTION" : "Automatically converted from https:\/\/www.shadertoy.com\/view\/MllSDX by BigWIngs.  This is how stars die.\nRecommended Usage:\n1) Put full screen on a large screen\n2) Turn off all lights in the room\n3) listen to deepspacehouse on mixes.beatport.com\n4) Enjoy!",
   "INPUTS" : [
-    {
-      "NAME" : "iChannel0",
-      "TYPE" : "audio"
-    }
   ]
 }
 */

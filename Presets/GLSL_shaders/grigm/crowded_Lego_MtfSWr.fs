@@ -17,7 +17,7 @@
       "TYPE" : "point2D",
       "MIN": [0.0, 0.0],
       "MAX": [1.0, 1.0],
-      "DEFAULT": [0.0, 0.0]
+      "DEFAULT": [0.5, 0.5]
     }
   ]
 }
@@ -38,6 +38,7 @@ vec4 bg = vec4(0); // vec4(0,0,.3,0); // vec4(0,0,.4,0);
 void main() {
 
     vec4 p = vec4(gl_FragCoord.xy,0,1)/RENDERSIZE.yyxy-.5, d,c; p.x-=.4; // init ray
+    p.xy += mouse - .5;
      r(p.xz,.13); r(p.yz,.2); r(p.xy,.1);   // camera rotations
     d = p;                                 // ray dir = ray0-vec3(0)
     p = vec4(.3,.5,5,0)*T+d;

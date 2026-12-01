@@ -6,10 +6,6 @@
 	],
 	  "INPUTS": [
     {
-      "NAME": "inputImage",
-      "TYPE": "image"
-    },
-   	{
 		"NAME": "hue_shift",
 		"TYPE": "float",
 		"DEFAULT": 0.5,

@@ -9,13 +9,7 @@
   ],
   "DESCRIPTION" : "Automatically converted from https:\/\/www.shadertoy.com\/view\/MdB3zK by arthursw.  A simple function to draw a segment defined by two points, with square or rounded end.",
   "INPUTS" : [
-    {
-      "NAME" : "mouse",
-      "TYPE" : "point2D",
-      "MIN": [0.0, 0.0],
-      "MAX": [1.0, 1.0],
-      "DEFAULT": [0.0, 0.0]
-    }
+
   ]
 }
 */
@@ -114,9 +108,7 @@ void main() {
 
 
 	vec2 p = gl_FragCoord.xy / RENDERSIZE.xx;
-	vec2 m = (mouse * RENDERSIZE) / RENDERSIZE.xx;
 	p -= vec2(0.5,0.5*RENDERSIZE.y/RENDERSIZE.x);
-	m -= vec2(0.5,0.5*RENDERSIZE.y/RENDERSIZE.x);
 	
 	vec2 o1 = vec2(0.15,0.15);
 	vec2 o2 = vec2(0.15,0.1);

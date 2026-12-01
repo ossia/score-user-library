@@ -14,7 +14,7 @@
 			"TYPE": "float",
 			"MIN": -1.0,
 			"MAX": 2.1,
-			"DEFAULT": 1.02
+			"DEFAULT": 1.0
 	},
 	{
 			"NAME": "ampTrace",
@@ -33,7 +33,7 @@ float map( vec3 p )
 {
     //float amp = 1.0;//texture2D( iChannel2, vec2( 0.01, 0.002 ) ).x * 1.0;
     vec3 q = fract( p ) * 2.0 - 1.0;
-    return length( q ) - 0.7;
+    return length( q ) - 0.7*amp;
 }
 
 float trace (vec3 o, vec3 r)

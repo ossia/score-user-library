@@ -17,7 +17,7 @@
       "TYPE" : "point2D",
       "MIN": [0.0, 0.0],
       "MAX": [1.0, 1.0],
-      "DEFAULT": [0.0, 0.0]
+      "DEFAULT": [0.5, 0.5]
     }
   ]
 }
@@ -632,8 +632,8 @@ void doCamera(out vec3 camPos, out vec3 camTar, out float camRoll, in float time
     float x = mouse.x;
     float y = mouse.y;
     
-    x = .65;
-    y = .44;
+    x = .65 + (x - .5);
+    y = .44 + (y - .5);
     
     float dist = 3.3;
     float height = 0.;
