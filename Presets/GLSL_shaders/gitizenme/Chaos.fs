@@ -173,7 +173,7 @@ float box(vec3 p, vec3 b)
 }
 
 float length8(vec2 p) {
-	p = pow(p, vec2(8.));
+	p = pow(abs(p), vec2(8.));
 	return pow(p.x + p.y, 1. / 8.);
 }
 
