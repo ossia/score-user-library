@@ -153,7 +153,7 @@ void main() {
     vec4 sColor = color;
     
     fColor += vec4(dist * sColor.r, dist * sColor.g, dist * sColor.b, 1.0);
-    fColor.rgb = clamp(vec3(0.01), vec3(0.85), fColor.rgb);
+    fColor.rgb = clamp(fColor.rgb, vec3(0.01), vec3(0.85));
 
 	gl_FragColor = fColor;
 }
