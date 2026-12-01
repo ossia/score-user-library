@@ -32,7 +32,7 @@
     	{
       		"NAME" : "animate",
       		"TYPE" : "bool",
-      		"DEFAULT" : 0
+      		"DEFAULT" : false
     	},
     	
     	{
@@ -45,7 +45,7 @@
     	{
       		"NAME" : "blink",
       		"TYPE" : "bool",
-      		"DEFAULT" : 1
+      		"DEFAULT" : true
     	},
 
     	
@@ -70,7 +70,7 @@
     {
       		"NAME" : "full_fill",
       		"TYPE" : "bool",
-      		"DEFAULT" : 0
+      		"DEFAULT" : false
     	},
     	{
       		"NAME" : "xpos",

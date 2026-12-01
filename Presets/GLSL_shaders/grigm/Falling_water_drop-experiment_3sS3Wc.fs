@@ -123,7 +123,7 @@
     {
       "NAME": "showBackground",
       "TYPE": "bool",
-      "DEFAULT": 0
+      "DEFAULT": false
     }
   ]
 }

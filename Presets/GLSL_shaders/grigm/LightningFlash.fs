@@ -44,12 +44,12 @@
     {
       "NAME": "X2",
       "TYPE": "bool",
-      "DEFAULT": 1
+      "DEFAULT": true
     },
     {
       "NAME": "constant",
       "TYPE": "bool",
-      "DEFAULT": 0
+      "DEFAULT": false
     },
     {
       "NAME": "flash",

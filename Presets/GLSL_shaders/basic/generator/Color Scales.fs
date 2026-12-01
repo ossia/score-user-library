@@ -55,7 +55,7 @@
     {
       "NAME" : "iPreviewMode",
       "TYPE" : "bool",
-      "DEFAULT" : 0
+      "DEFAULT" : false
     }
   ],
   "CREDIT" : "VIDVOX"

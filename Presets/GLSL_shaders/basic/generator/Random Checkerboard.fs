@@ -50,22 +50,22 @@
             "TYPE": "float"
         },
         {
-            "DEFAULT": 1,
+            "DEFAULT": true,
             "NAME": "randHue",
             "TYPE": "bool"
         },
         {
-            "DEFAULT": 0,
+            "DEFAULT": false,
             "NAME": "randSaturation",
             "TYPE": "bool"
         },
         {
-            "DEFAULT": 0,
+            "DEFAULT": false,
             "NAME": "randBright",
             "TYPE": "bool"
         },
         {
-            "DEFAULT": 0,
+            "DEFAULT": false,
             "NAME": "randAlpha",
             "TYPE": "bool"
         },

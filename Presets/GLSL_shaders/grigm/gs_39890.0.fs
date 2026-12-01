@@ -50,7 +50,7 @@
 	{
 		"NAME": "square",
 		"TYPE": "bool",
-		"DEFAULT": 1
+		"DEFAULT": true
 	}
   ],
   "DESCRIPTION" : "Automatically converted from http:\/\/glslsandbox.com\/e#39890.0"

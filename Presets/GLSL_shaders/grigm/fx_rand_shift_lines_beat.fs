@@ -16,20 +16,20 @@
       
       "NAME" : "horizontal",
       "TYPE" : "bool",
-      "DEFAULT": 1
+      "DEFAULT": true
     },
     
     {
       
       "NAME" : "vertical",
       "TYPE" : "bool",
-      "DEFAULT": 1
+      "DEFAULT": true
     },
     {
       
       "NAME" : "direction_switch",
       "TYPE" : "bool",
-      "DEFAULT": 1
+      "DEFAULT": true
     },
     
     {

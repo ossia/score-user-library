@@ -6,7 +6,7 @@
     "DESCRIPTION": "",
     "INPUTS": [
         {
-            "DEFAULT": 0,
+            "DEFAULT": false,
             "NAME": "invert",
             "TYPE": "bool"
         },
