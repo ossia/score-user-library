@@ -90,7 +90,7 @@
             "TYPE": "float"
         },
         {
-            "DEFAULT": 0.25,
+            "DEFAULT": 36.0,
             "LABEL": "Wrinkles",
             "MAX": 360,
             "MIN": 36,

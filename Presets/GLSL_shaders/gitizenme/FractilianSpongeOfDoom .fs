@@ -60,15 +60,15 @@
         "NAME" :        "Yr",
         "TYPE" :        "float",
         "DEFAULT" :     0.003,
-        "MIN" :         -0.001,
-        "MAX" :         0.001
+        "MIN" :         -0.005,
+        "MAX" :         0.005
     },
     {
         "NAME" :        "Zr",
         "TYPE" :        "float",
         "DEFAULT" :     0.002,
-        "MIN" :         -0.001,
-        "MAX" :         0.001
+        "MIN" :         -0.005,
+        "MAX" :         0.005
     },
 	{
 		"NAME" : 		"R",
