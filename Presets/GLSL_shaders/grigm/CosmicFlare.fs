@@ -57,7 +57,7 @@
 		{
 			"NAME": "warp",
 			"TYPE": "bool",
-			"DEFAULT": 1.0
+			"DEFAULT": true
 		},
 		 {
             "NAME": "red",

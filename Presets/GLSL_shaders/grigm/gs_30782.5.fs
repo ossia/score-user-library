@@ -22,7 +22,7 @@
 		{
 			"NAME": "bg",
 			"TYPE": "bool",
-			"DEFAULT": 1.0
+			"DEFAULT": true
 		}
   ],
   "DESCRIPTION" : "Automatically converted from http:\/\/glslsandbox.com\/e#30782.5"

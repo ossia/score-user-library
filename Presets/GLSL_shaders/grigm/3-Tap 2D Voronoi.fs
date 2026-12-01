@@ -47,12 +47,12 @@
 	{
 		"NAME": "mirrorX",
 		"TYPE": "bool",
-		"DEFAULT": 1.0
+		"DEFAULT": true
 	},
 	{
 		"NAME": "mirrorY",
 		"TYPE": "bool",
-		"DEFAULT": 1.0
+		"DEFAULT": true
 	}
   ]
 }*/
