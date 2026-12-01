@@ -9,8 +9,11 @@
     },
     "INPUTS": [
         {
-            "NAME": "iMouse",
-            "TYPE": "point2D"
+            "NAME": "mouse",
+            "TYPE": "point2D",
+            "MIN": [0.0, 0.0],
+            "MAX": [1.0, 1.0],
+            "DEFAULT": [0.0, 0.0]
         }
     ],
     "PASSES": [
@@ -71,7 +74,7 @@
 //Recommended values between 0.03 and 0.2
 //higher values simulate lower viscosity fluids (think billowing smoke)
 #define VORTICITY_AMOUNT 0.11
-#define MOUSE4 vec4(iMouse, 2., 2.)
+#define MOUSE4 vec4((mouse * RENDERSIZE), 2., 2.)
 
 float mag2(vec2 p){return dot(p,p);}
 vec2 point1(float t) {
@@ -261,7 +264,7 @@ void main() {
 
 
 	    vec2 uv = isf_FragNormCoord;
-	    vec2 mo = iMouse.xy / RENDERSIZE.xy;
+	    vec2 mo = mouse;
 	    vec2 w = 1.0/RENDERSIZE.xy;
 	    
 	    vec2 velo = IMG_NORM_PIXEL(BufferA, uv).xy;

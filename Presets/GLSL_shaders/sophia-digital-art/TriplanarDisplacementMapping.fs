@@ -85,10 +85,10 @@
 			"DEFAULT" : 1.0
 		},
 		{
-			"NAME" :"iMouse",
+			"NAME" :"mouse",
 			"TYPE" : "point2D",
 			"DEFAULT" : [0.0, 0.0],
-			"MAX" : [640.0, 480.0],
+			"MAX" : [1.0, 1.0],
 			"MIN" : [0.0, 0.0]
 		},
 		{
@@ -256,9 +256,9 @@ bool marchRay(vec3 startPos, vec3 dir, vec3 light, vec2 toffset, out vec3 color)
 }
 
 vec3 transform(vec3 p) {
-  if (iMouse.x > 0.0) {
-    float theta = 2.0*(2.0*iMouse.y-RENDERSIZE.y)/RENDERSIZE.y*PI;
-    float phi = 2.0*(2.0*iMouse.x-RENDERSIZE.x)/RENDERSIZE.x*PI;
+  if ((mouse * RENDERSIZE).x > 0.0) {
+    float theta = 2.0*(2.0*(mouse * RENDERSIZE).y-RENDERSIZE.y)/RENDERSIZE.y*PI;
+    float phi = 2.0*(2.0*(mouse * RENDERSIZE).x-RENDERSIZE.x)/RENDERSIZE.x*PI;
     p.yz = rotate(p.yz,theta);
     p.zx = rotate(p.zx,-phi);
   }

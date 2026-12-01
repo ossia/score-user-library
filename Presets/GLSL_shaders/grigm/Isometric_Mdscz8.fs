@@ -18,8 +18,11 @@
       "TYPE" : "image"
     },
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "MIN": [0.0, 0.0],
+      "MAX": [1.0, 1.0],
+      "DEFAULT": [0.0, 0.0]
     }
   ]
 }
@@ -41,7 +44,7 @@ void main() {
 
 
     vec2 p = z * (gl_FragCoord.xy / RENDERSIZE.y * 25. 
-                  + iMouse.xy*.1 
+                  + (mouse * RENDERSIZE)*.1 
                   + TIME*vec2(1.5,1.08)),
         c = floor(p);
     float s = step(1. - p.x + c.x, p.y - c.y), 

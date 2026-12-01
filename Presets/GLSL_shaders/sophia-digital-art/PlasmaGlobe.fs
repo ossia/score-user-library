@@ -22,10 +22,10 @@
 		"MAX" : 75.0,
 		"DEFAULT" : 35.0},
 	{
-		"NAME" :"iMouse",
+		"NAME" :"mouse",
 		"TYPE" : "point2D",
 		"DEFAULT" : [0.0, 0.0],
-		"MAX" : [640.0, 480.0],
+		"MAX" : [1.0, 1.0],
 		"MIN" : [0.0, 0.0]},
 	{
 		"NAME": "iColor", 
@@ -218,7 +218,7 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
 	uv.y -= 0.0;
 
 	uv.x*=RENDERSIZE.x/RENDERSIZE.y;
-	vec2 um = iMouse.xy / RENDERSIZE.xy-.5;
+	vec2 um = mouse-.5;
     
 	//camera
 	vec3 ro = vec3(0.,0.,5.);

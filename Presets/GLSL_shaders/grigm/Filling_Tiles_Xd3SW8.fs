@@ -10,8 +10,11 @@
   "DESCRIPTION" : "Automatically converted from https:\/\/www.shadertoy.com\/view\/Xd3SW8 by Hanley.  Playing with moving square fills. ",
   "INPUTS" : [
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "MIN": [0.0, 0.0],
+      "MAX": [1.0, 1.0],
+      "DEFAULT": [0.0, 0.0]
     },
     
     {
@@ -71,7 +74,7 @@ void main() {
 
 
     float u_time = TIME;
-  	vec2 u_mouse = iMouse.xy;
+  	vec2 u_mouse = (mouse * RENDERSIZE);
   	vec2 u_resolution = RENDERSIZE.xy;
     
     vec3 color = vec3(0.2);

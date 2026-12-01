@@ -15,8 +15,11 @@
   "DESCRIPTION" : "Automatically converted from https:\/\/www.shadertoy.com\/view\/MttSDs by ptrgags.  Learned how to skew space from squares into sets of two equilateral triangles.\n\nClick and drag to pan around.",
   "INPUTS" : [
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "MIN": [0.0, 0.0],
+      "MAX": [1.0, 1.0],
+      "DEFAULT": [0.0, 0.0]
     }
   ]
 }
@@ -55,7 +58,7 @@ void main() {
 
 
 
-    vec2 mouse_uv = iMouse.xy / RENDERSIZE.xy;
+    vec2 mouse_uv = mouse;
     
     //screen space -> uv space
 	vec2 uv = isf_FragNormCoord;

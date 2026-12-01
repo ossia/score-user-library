@@ -28,10 +28,10 @@
 			"DEFAULT" : 19.0
 		},
 		{
-			"NAME" :"iMouse",
+			"NAME" :"mouse",
 			"TYPE" : "point2D",
 			"DEFAULT" : [0.0, 0.0],
-			"MAX" : [640.0, 480.0],
+			"MAX" : [1.0, 1.0],
 			"MIN" : [0.0, 0.0]
 		},
 		{
@@ -211,7 +211,7 @@ void main(void)
 	vec2 q = isf_FragNormCoord;
 	vec2 p = -1.0 + 2.0*q;
 	p.x *= RENDERSIZE.x/ RENDERSIZE.y*0.95;
-	vec2 mo = -1.0 + 2.0*iMouse.xy / RENDERSIZE.xy;
+	vec2 mo = -1.0 + 2.0*mouse;
 	mo.x += time*0.025;
 	p*= 2.5;
 	

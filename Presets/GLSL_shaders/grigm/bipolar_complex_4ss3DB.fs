@@ -10,8 +10,11 @@
   "DESCRIPTION" : "Automatically converted from https:\/\/www.shadertoy.com\/view\/4ss3DB by Flexi.  just a logarithmic zoom with a spiral twist and a division by zero in the complex number plane. 12 flower calculations, the rest is mirrored.",
   "INPUTS" : [
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "MIN": [0.0, 0.0],
+      "MAX": [1.0, 1.0],
+      "DEFAULT": [0.0, 0.0]
     }
   ]
 }
@@ -103,7 +106,7 @@ void main() {
 	// aspect-ratio correction
 	vec2 aspect = vec2(1.,RENDERSIZE.y/RENDERSIZE.x);
 	vec2 uv_correct = 0.5 + (uv -0.5)/ aspect.yx;
-	vec2 mouse_correct = 0.5 + ( iMouse.xy / RENDERSIZE.xy - 0.5) / aspect.yx;
+	vec2 mouse_correct = 0.5 + ( mouse - 0.5) / aspect.yx;
 		
 	float phase = TIME*0.5;
 	float dist = 0.75;

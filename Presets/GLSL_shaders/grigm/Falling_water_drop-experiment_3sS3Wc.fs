@@ -26,8 +26,11 @@
   "INPUTS" : [
     
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "MIN": [0.0, 0.0],
+      "MAX": [1.0, 1.0],
+      "DEFAULT": [0.0, 0.0]
     },
     {
       "NAME" : "iChannel1",
@@ -289,7 +292,7 @@ void main() {
     uv /= min(res.x, res.y);
     
     vec2 mouse;
-    if(length(iMouse.xy) >= 1.0) mouse = (2.0 * iMouse.xy - RENDERSIZE.xy) / RENDERSIZE.xy;
+    if(length((mouse * RENDERSIZE)) >= 1.0) mouse = (2.0 * (mouse * RENDERSIZE) - RENDERSIZE.xy) / RENDERSIZE.xy;
     else mouse = vec2(0, 0.2);
     
     

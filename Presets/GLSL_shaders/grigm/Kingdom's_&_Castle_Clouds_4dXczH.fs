@@ -11,8 +11,11 @@
   "DESCRIPTION" : "Automatically converted from https:\/\/www.shadertoy.com\/view\/4dXczH by mende.  clouds",
   "INPUTS" : [
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "MIN": [0.0, 0.0],
+      "MAX": [1.0, 1.0],
+      "DEFAULT": [0.0, 0.0]
     }
   ]
 }
@@ -58,7 +61,7 @@ void main() {
 
     vec2 size = vec2(35.0, 20.0);
     vec2 coord = isf_FragNormCoord * size.xy;
-    vec2 wind = iMouse.xy / RENDERSIZE.xy - 0.5;
+    vec2 wind = mouse - 0.5;
 	vec3 uv3 = vec3(floor(coord.xy) / size.xy + wind * TIME * 0.26, TIME * 0.05);
     uv3.xy *= 2.0;
  	float pixel = (_smooth(_smooth(getLayeredNoise(uv3) + 0.2)) - 0.88) * 12.0;
