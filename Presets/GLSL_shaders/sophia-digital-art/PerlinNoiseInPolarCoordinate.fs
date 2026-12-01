@@ -6,10 +6,6 @@
 	"DESCRIPTION": "",
 	"INPUTS": [
 		{
-			"NAME": "inputImage",
-			"TYPE" : "image"
-		},
-		{
 			"NAME": "iZoom",
 			"TYPE" : "float",
 			"MIN" : 0.0,
@@ -19,24 +15,24 @@
 		{
 			"NAME": "iSteps",
 			"TYPE" : "float",
-			"MIN" : 2.0,
-			"MAX" : 75.0,
-			"DEFAULT" : 19.0
+			"MIN" : 1.0,
+			"MAX" : 20.0,
+			"DEFAULT" : 10.0
 		},
 		{
-			"NAME" :"iMouse",
+			"NAME" :"mouse",
 			"TYPE" : "point2D",
-			"DEFAULT" : [0.0, 0.0],
-			"MAX" : [640.0, 480.0],
+			"DEFAULT" : [0.5, 0.5],
+			"MAX" : [1.0, 1.0],
 			"MIN" : [0.0, 0.0]
 		},
 		{
 			"NAME": "iColor", 
 			"TYPE" : "color", 
 			"DEFAULT" : [
-				0.9, 
-				0.6, 
-				0.0, 
+				1.0, 
+				1.0, 
+				1.0, 
 				1.0
 			]
 		}
@@ -118,7 +114,7 @@ float perlinNoise(vec3 p){
 float octavePerlinNoise(vec3 p){
 float value=0.0;
 float maxValue=0.0;
-for(float i=0.0;i<10.0;i++){
+for(float i=0.0;i<iSteps;i++){
     value+=pow(0.5,i)*perlinNoise(vec3(p.x*pow(2.0,i),p.y*pow(2.0,i),p.z*pow(2.0,i)));
     maxValue+=pow(0.5,i);
 }
@@ -133,9 +129,9 @@ vec3 polarCoordinate(vec3 p){
 } 
 void main(void)
 {
-   vec2 p = iZoom*(gl_FragCoord.xy*2.0 - RENDERSIZE.xy);// / min(RENDERSIZE.x,RENDERSIZE.y);   
+   vec2 p = iZoom*(gl_FragCoord.xy*2.0 - 2.0*mouse*RENDERSIZE.xy);// / min(RENDERSIZE.x,RENDERSIZE.y);   
     p*=0.5; 
     vec3 c=polarCoordinate(vec3(p,TIME));
     vec3 color=vec3(octavePerlinNoise(c))*vec3(p,1.0);
-    gl_FragColor=vec4(color,1.0);
+    gl_FragColor=vec4(color*iColor.rgb,1.0);
 }

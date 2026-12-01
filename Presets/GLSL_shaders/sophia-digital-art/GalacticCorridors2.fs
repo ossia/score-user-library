@@ -19,9 +19,9 @@
 		{
 			"NAME": "iSteps",
 			"TYPE" : "float",
-			"MIN" : 2.0,
-			"MAX" : 75.0,
-			"DEFAULT" : 19.0
+			"MIN" : 1.0,
+			"MAX" : 8.0,
+			"DEFAULT" : 4.0
 		},
 		{
 			"NAME": "iTimeMultiplier",
@@ -31,19 +31,19 @@
 			"DEFAULT" : 1.0
 		},
 		{
-			"NAME" :"iMouse",
+			"NAME" :"mouse",
 			"TYPE" : "point2D",
-			"DEFAULT" : [0.0, 0.0],
-			"MAX" : [640.0, 480.0],
+			"DEFAULT" : [0.5, 0.5],
+			"MAX" : [1.0, 1.0],
 			"MIN" : [0.0, 0.0]
 		},
 		{
 			"NAME": "iColor", 
 			"TYPE" : "color", 
 			"DEFAULT" : [
-				0.9, 
-				0.6, 
-				0.0, 
+				1.0, 
+				1.0, 
+				1.0, 
 				1.0
 			]
 		}
@@ -268,7 +268,7 @@ void main(void)
 	//vec4 the_sample = texture2D(iChannel1, uv);
     vec4 the_sample = IMG_NORM_PIXEL(inputImage, uv);
     float scale = exp(sin(localTime))*E+GR;
-    uv = uv*scale-scale/2.0;
+    uv = uv*scale-scale*mouse;
     uv.x *= RENDERSIZE.x/RENDERSIZE.y;
     uv = rotatePoint(vec3(uv, 0.0), vec3(0.0, 0.0, 1.0), localTime/PI).xy;
     vec2 uv0 = uv;
@@ -279,7 +279,7 @@ void main(void)
     float map = localTime;
     float noise = 1.0;
     float spounge = localTime*4.0*PI;
-    const int max_iterations = 4;
+    int max_iterations = int(iSteps);
     int target = max_iterations;//-int(saw(spounge)*float(max_iterations)/2.0);
     
     vec2 multa, multb, offa, offb;
@@ -369,5 +369,5 @@ void main(void)
     gl_FragColor.rgb = (color+accum/sum)*(1.0-border);
     gl_FragColor.a = 1.0;
     
-    gl_FragColor = hit;
+    gl_FragColor = hit * vec4(iColor.rgb, 1.0);
 }

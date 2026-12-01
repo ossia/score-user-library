@@ -6,22 +6,11 @@
 	"DESCRIPTION": "",
 	"INPUTS": [
 		{
-			"NAME": "inputImage",
-			"TYPE" : "image"
-		},
-		{
 			"NAME": "iZoom",
 			"TYPE" : "float",
 			"MIN" : 0.0,
 			"MAX" : 1.0,
 			"DEFAULT" : 1.0
-		},
-		{
-			"NAME": "iSteps",
-			"TYPE" : "float",
-			"MIN" : 2.0,
-			"MAX" : 75.0,
-			"DEFAULT" : 19.0
 		},
 		{
 			"NAME" :"mouse",
@@ -34,9 +23,9 @@
 			"NAME": "iColor", 
 			"TYPE" : "color", 
 			"DEFAULT" : [
-				0.9, 
-				0.6, 
-				0.0, 
+				1.0, 
+				1.0, 
+				1.0, 
 				1.0
 			]
 		}
@@ -244,7 +233,7 @@ vec2 iSphere2(in vec3 ro, in vec3 rd)
 
 void main(void)
 {   
-    vec2 p = isf_FragNormCoord-0.5;
+    vec2 p = (isf_FragNormCoord-0.5)*iZoom;
     vec2 bp = p+0.5;
     p.x*=RENDERSIZE.x/RENDERSIZE.y;
     vec2 um = mouse-.5;
@@ -295,5 +284,5 @@ void main(void)
         }
     }
     
-    gl_FragColor = vec4(col, 1.0);
+    gl_FragColor = vec4(col * iColor.rgb, 1.0);
 }

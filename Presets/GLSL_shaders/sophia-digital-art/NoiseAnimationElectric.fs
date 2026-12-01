@@ -11,10 +11,6 @@
 			"DEFAULT": false
 		},
 		{
-			"NAME": "blurAmount",
-			"TYPE": "float"
-		},
-		{
 			"NAME": "iZoom",
 			"TYPE" : "float",
 			"MIN" : 0.1,
@@ -24,24 +20,24 @@
 		{
 			"NAME": "iSteps",
 			"TYPE" : "float",
-			"MIN" : 2.0,
-			"MAX" : 75.0,
-			"DEFAULT" : 19.0
+			"MIN" : 1.0,
+			"MAX" : 10.0,
+			"DEFAULT" : 5.0
 		},
 		{
-			"NAME" :"iMouse",
+			"NAME" :"mouse",
 			"TYPE" : "point2D",
-			"DEFAULT" : [0.0, 0.0],
-			"MAX" : [640.0, 480.0],
+			"DEFAULT" : [0.5, 0.5],
+			"MAX" : [1.0, 1.0],
 			"MIN" : [0.0, 0.0]
 		},
 		{
 			"NAME": "iColor", 
 			"TYPE" : "color", 
 			"DEFAULT" : [
-				0.9, 
-				0.6, 
-				0.0, 
+				1.0, 
+				1.0, 
+				1.0, 
 				1.0
 			]
 		}
@@ -102,7 +98,7 @@ float fbm(in vec2 p)
 	float z=2.;
 	float rz = 0.;
 	vec2 bp = p;
-	for (float i= 1.;i < 6.;i++)
+	for (float i= 1.;i <= iSteps;i++)
 	{
 		rz+= abs((noise(p)-0.5)*2.)/z;
 		z = z*2.;
@@ -135,9 +131,9 @@ float circ(vec2 p)
 void main(void)
 {
 	//setup system
-	vec2 p = isf_FragNormCoord-0.5;
+	vec2 p = isf_FragNormCoord-mouse;
 	p.x *= RENDERSIZE.x/RENDERSIZE.y;
-	p*=4.;
+	p*=4. * iZoom;
 	
     float rz = background ? dualfbm(p) : 0.1;
 	
@@ -148,7 +144,7 @@ void main(void)
 	//final color
 	vec3 col = vec3(.2,0.1,0.4)/rz;
 	col=pow(abs(col),vec3(.99));
-	gl_FragColor = vec4(col,1.);
+	gl_FragColor = vec4(col * iColor.rgb,1.);
 	    
   
 }

@@ -6,23 +6,19 @@
 	"DESCRIPTION": "",
 	"INPUTS": [
 		{
-			"NAME": "inputImage",
-			"TYPE" : "image"
-		},
-		{
-			"NAME" :"iMouse",
+			"NAME" :"mouse",
 			"TYPE" : "point2D",
-			"DEFAULT" : [0.0, 0.0],
-			"MAX" : [640.0, 480.0],
+			"DEFAULT" : [0.5, 0.5],
+			"MAX" : [1.0, 1.0],
 			"MIN" : [0.0, 0.0]
 		},
 		{
 			"NAME": "iColor", 
 			"TYPE" : "color", 
 			"DEFAULT" : [
-				0.9, 
-				0.6, 
-				0.0, 
+				1.0, 
+				1.0, 
+				1.0, 
 				1.0
 			]
 		},
@@ -38,7 +34,7 @@
 */
 // https://www.shadertoy.com/view/ldX3zr
 
-vec2 HRCenter = vec2(0.5,0.5);
+vec2 HRCenter = vec2(0.5,0.5) + 2.0*(mouse-0.5);
 float HRSpeed = 0.035;
 float HRInvAr = RENDERSIZE.y / RENDERSIZE.x;
 
@@ -62,5 +58,5 @@ vec3 col = vec4(uv,0.5+0.5*sin(TIME),1.0).xyz;
 	texcol.y = z;
 	texcol.z = z;
 	
- gl_FragColor = vec4(col*texcol,1.0);
+ gl_FragColor = vec4(col*texcol*iColor.rgb,1.0);
 }

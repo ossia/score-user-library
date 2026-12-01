@@ -6,10 +6,6 @@
 	"DESCRIPTION": "",
 	"INPUTS": [
 		{
-			"NAME": "iChannel0",
-			"TYPE" : "image"
-		},
-		{
 			"NAME": "iZoom",
 			"TYPE" : "float",
 			"MIN" : 0.0,
@@ -19,9 +15,9 @@
 		{
 			"NAME": "iSteps",
 			"TYPE" : "float",
-			"MIN" : 2.0,
-			"MAX" : 75.0,
-			"DEFAULT" : 19.0
+			"MIN" : 1.0,
+			"MAX" : 20.0,
+			"DEFAULT" : 10.0
 		},
 		{
 			"NAME" :"mouse",
@@ -34,9 +30,9 @@
 			"NAME": "iColor", 
 			"TYPE" : "color", 
 			"DEFAULT" : [
-				0.9, 
-				0.6, 
-				0.0, 
+				1.0, 
+				1.0, 
+				1.0, 
 				1.0
 			]
 		}
@@ -69,11 +65,11 @@ vec2 getPoint(float n) {
 }
 
 void main() {
-	vec2 uv = gl_FragCoord.xy - (mouse * RENDERSIZE);// - 0.5;
+	vec2 uv = iZoom * (gl_FragCoord.xy - (mouse * RENDERSIZE));// - 0.5;
 	uv.x *= float(RENDERSIZE.x )/ float(RENDERSIZE.y);
 	float b = 0.0;
 	
-	for (float i = 0.0; i < POINTS; i += 1.0) {
+	for (float i = 0.0; i < iSteps; i += 1.0) {
 		vec2 p = getPoint(i);
 		float d = 1.0 - clamp(distance(p, uv) / RADIUS, 0.0, 1.0);
 		b += pow(d, SMOOTHNESS);
@@ -84,7 +80,7 @@ void main() {
 		+ (cos(b * 10.0) + 1.0) * vec3(0.8, 0.5, 0.25)
 	);
 	
-	gl_FragColor = vec4(c * BRIGHTNESS * COLOR, 1.0);
+	gl_FragColor = vec4(c * BRIGHTNESS * COLOR * iColor.rgb, 1.0);
 }
 
 

@@ -4,10 +4,6 @@
   "DESCRIPTION": "https://www.shadertoy.com/view/MslGRH",
   "INPUTS": [
     {
-      "NAME": "iChannel0",
-      "TYPE": "image"
-    },
-    {
       "NAME": "iZoom",
       "TYPE": "float",
       "MIN": 0.0,
@@ -15,10 +11,10 @@
       "DEFAULT": 1.0
     },
     {
-      "NAME": "iMouse",
+      "NAME": "mouse",
       "TYPE": "point2D",
-      "DEFAULT": [0.0, 0.0],
-      "MAX": [640.0, 480.0],
+      "DEFAULT": [0.5, 0.5],
+      "MAX": [1.0, 1.0],
       "MIN": [0.0, 0.0]
     },
     {
@@ -67,7 +63,7 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
 { fragColor = vec4(0., 0., 0., 1.);
    vec2 uv = iZoom * fragCoord.xy/RENDERSIZE.xy * 2.0 - 0.5;
   	 vec3 camPos = vec3(cos(TIME*0.3), sin(TIME*0.3), 1.5);
-    vec3 camTarget = vec3(0.0, 0.0, 0.0);
+    vec3 camTarget = vec3((mouse - 0.5) * 2.0, 0.0);
 
     vec3 camDir = normalize(camTarget-camPos);
     vec3 camUp  = normalize(vec3(0.0, 1.0, 0.0));

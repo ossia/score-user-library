@@ -42,7 +42,7 @@
 		{
 			"NAME": "dovariabledisplacement",
 			"TYPE": "bool",
-			"DEFAULT": false
+			"DEFAULT": true
 		},
 		{
 			"NAME": "justtexy",
@@ -73,9 +73,9 @@
 		{
 			"NAME": "iSteps",
 			"TYPE" : "float",
-			"MIN" : 2.0,
-			"MAX" : 128.0,
-			"DEFAULT" : 64.0
+			"MIN" : 1.0,
+			"MAX" : 1000.0,
+			"DEFAULT" : 500.0
 		},
 		{
 			"NAME": "iTimeMultiplier",
@@ -95,9 +95,9 @@
 			"NAME": "iColor", 
 			"TYPE" : "color", 
 			"DEFAULT" : [
-				0.9, 
-				0.6, 
-				0.0, 
+				1.0, 
+				1.0, 
+				1.0, 
 				1.0
 			]
 		}
@@ -184,7 +184,7 @@ vec4 triplanar(vec3 n, vec2 toffset, bool adjust3d, bool rescale) {
 float sphereDf(vec3 p, vec3 centre, float radius, vec2 toffset) {
   vec3 n = normalize(p-centre);
   vec3 tex = triplanar(n,toffset,doadjust3d,dorescale).xyz;
-  float k = sin(0.25*PI*(TIME-9.5));//!dovariabledisplacement? 1.0: 
+  float k = !dovariabledisplacement? 1.0: sin(0.25*PI*((TIME*iTimeMultiplier)-9.5));
   if (do3d) {
     vec3 displacement = tex;
     displacement *= k*dscale;
@@ -232,7 +232,7 @@ vec3 processLighting(vec3 baseColor, vec3 dir, vec3 light, vec2 toffset, vec3 su
 bool marchRay(vec3 startPos, vec3 dir, vec3 light, vec2 toffset, out vec3 color) {
   vec3 p = startPos;
   bool checksteps = false;//keypress(CHAR_Q);
-  for (int i = 0; i < MAXSTEPS; i++) {
+  for (int i = 0; i < iSteps; i++) {
     //assert(i < MAXSTEPS-1);
     //if (checksteps) assert(i < 200);
     if (length(p) > MAX_DISTANCE) return false;
@@ -272,7 +272,7 @@ vec3 transform(vec3 p) {
 
 void main(void)
 {    
-  const vec2 toffset = 0.02*TIME*vec2(1,1.1);
+  const vec2 toffset = 0.02*(TIME*iTimeMultiplier)*vec2(1,1.1);
   vec3 eye = vec3(0,0,-3);
   eye *= iZoom;
   vec2 uv = (2.0*gl_FragCoord.xy-RENDERSIZE.xy)/RENDERSIZE.y;
@@ -296,6 +296,6 @@ void main(void)
   //  int key = int(gl_FragCoord.x*26.0/RENDERSIZE.x);
   //  if (keypress(CHAR_A+key)) color = vec3(1,1,0);
   //}
-  gl_FragColor = vec4(color,1);
+  gl_FragColor = vec4(color * iColor.rgb,1);
 	
 }

@@ -6,10 +6,6 @@
 	"DESCRIPTION": "",
 	"INPUTS": [
 		{
-			"NAME": "inputImage",
-			"TYPE" : "image"
-		},
-		{
 			"NAME": "iZoom",
 			"TYPE" : "float",
 			"MIN" : 0.0,
@@ -19,24 +15,24 @@
 		{
 			"NAME": "iSteps",
 			"TYPE" : "float",
-			"MIN" : 2.0,
-			"MAX" : 75.0,
-			"DEFAULT" : 19.0
+			"MIN" : 1.0,
+			"MAX" : 200.0,
+			"DEFAULT" : 100.0
 		},
 		{
-			"NAME" :"iMouse",
+			"NAME" :"mouse",
 			"TYPE" : "point2D",
-			"DEFAULT" : [0.0, 0.0],
-			"MAX" : [640.0, 480.0],
+			"DEFAULT" : [0.5, 0.5],
+			"MAX" : [1.0, 1.0],
 			"MIN" : [0.0, 0.0]
 		},
 		{
 			"NAME": "iColor", 
 			"TYPE" : "color", 
 			"DEFAULT" : [
-				0.9, 
-				0.6, 
-				0.0, 
+				1.0, 
+				1.0, 
+				1.0, 
 				1.0
 			]
 		}
@@ -153,7 +149,7 @@ vec2 uv = iZoom * isf_FragNormCoord - .5;
 
     uv *= 1.+length(uv)*.5;
 
-    vec3 cam = vec3(0,0,0);
+    vec3 cam = vec3((mouse - .5) * 4.,0);
     vec3 dir = normalize(vec3(uv,1));
 
     //cam.yz = rotate(cam.yz, .3);
@@ -167,7 +163,7 @@ vec2 uv = iZoom * isf_FragNormCoord - .5;
     float t = 0.;
     float k = 0.;
     int i;
-    for(i=0;i<100;++i)
+    for(i=0;i<iSteps;++i)
     {
         k = scene(cam+dir*t)*.55;
         t += k;
@@ -182,11 +178,11 @@ vec2 uv = iZoom * isf_FragNormCoord - .5;
         scene(h+o.yyx)-scene(h-o.yyx)
     ));
 
-    float iterFog = pow(1.-(float(i)/100.), 2.);
+    float iterFog = pow(1.-(float(i)/iSteps), 2.);
     float light = pow(max(0.,n.x*.5+.5),2.);
     float vignette = smoothstep(2.,0.,length(uv));
     vec3 a = mix(vec3(.01,.01,.1),vec3(0,1,1),iterFog);
     vec3 b = mix(vec3(0,0,0),vec3(1,sin(TIME*.4)*.5+.5,cos(TIME*.4)*.5+.5),light*iterFog*4.);
-    gl_FragColor = vec4(vec3(a + b), 1.0) * vignette;
+    gl_FragColor = vec4(vec3(a + b) * iColor.rgb, 1.0) * vignette;
     
 }
