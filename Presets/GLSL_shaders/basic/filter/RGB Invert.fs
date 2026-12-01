@@ -10,22 +10,22 @@
             "TYPE": "image"
         },
         {
-            "DEFAULT": 1,
+            "DEFAULT": true,
             "NAME": "r",
             "TYPE": "bool"
         },
         {
-            "DEFAULT": 1,
+            "DEFAULT": true,
             "NAME": "g",
             "TYPE": "bool"
         },
         {
-            "DEFAULT": 1,
+            "DEFAULT": true,
             "NAME": "b",
             "TYPE": "bool"
         },
         {
-            "DEFAULT": 0,
+            "DEFAULT": false,
             "NAME": "a",
             "TYPE": "bool"
         }

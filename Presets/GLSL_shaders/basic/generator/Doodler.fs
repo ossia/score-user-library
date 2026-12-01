@@ -9,13 +9,13 @@
     {
       "NAME" : "penDown",
       "TYPE" : "bool",
-      "DEFAULT" : 1,
+      "DEFAULT" : true,
       "LABEL" : "Pen Down"
     },
     {
       "NAME" : "eraseMode",
       "TYPE" : "bool",
-      "DEFAULT" : 0,
+      "DEFAULT" : false,
       "LABEL" : "Eraser Mode"
     },
     {

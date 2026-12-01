@@ -19,7 +19,7 @@
     {
       "NAME" : "stereo",
       "TYPE" : "bool",
-      "DEFAULT" : 1
+      "DEFAULT" : true
     }
   ],
   "CREDIT" : "by VIDVOX"

@@ -67,14 +67,14 @@
 	{
 		"NAME": "showRain",
 		"TYPE": "bool",
-		"DEFAULT": 0,
+		"DEFAULT": false,
 		"MIN": 0,
 		"MAX": 1
 	},
 	{
 		"NAME": "showSky",
 		"TYPE": "bool",
-		"DEFAULT": 0,
+		"DEFAULT": false,
 		"MIN": 0,
 		"MAX": 1
 	},

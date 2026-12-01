@@ -35,7 +35,7 @@
     {
       "NAME": "showBackground",
       "TYPE": "bool",
-      "DEFAULT": 1
+      "DEFAULT": true
     }
   ]
 }
