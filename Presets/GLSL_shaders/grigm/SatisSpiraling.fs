@@ -24,22 +24,22 @@
 	{
       "NAME": "mirror",
       "TYPE": "bool",
-      "DEFAULT": "TRUE"
+      "DEFAULT": true
     },
     {
       "NAME": "rotate",
       "TYPE": "bool",
-      "DEFAULT": "TRUE"
+      "DEFAULT": true
     },
     {
       "NAME": "offset",
       "TYPE": "bool",
-      "DEFAULT": "TRUE"
+      "DEFAULT": true
     },
     {
       "NAME": "noise",
       "TYPE": "bool",
-      "DEFAULT": "FALSE"
+      "DEFAULT": false
     }
 
   ]

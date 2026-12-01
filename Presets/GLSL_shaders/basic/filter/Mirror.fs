@@ -12,12 +12,12 @@
 		{
 			"NAME": "horizontal",
 			"TYPE": "bool",
-			"DEFAULT": 1.0
+			"DEFAULT": true
 		},
 		{
 			"NAME": "vertical",
 			"TYPE": "bool",
-			"DEFAULT": 0.0
+			"DEFAULT": false
 		}
 	]
 }*/

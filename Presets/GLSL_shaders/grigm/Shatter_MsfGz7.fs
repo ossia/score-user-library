@@ -40,14 +40,14 @@
     {
       "NAME": "auto_rotation",
       "TYPE": "bool",
-      "DEFAULT": "TRUE"
+      "DEFAULT": true
     },
     
     
     {
       "NAME": "auto_destruct",
       "TYPE": "bool",
-      "DEFAULT": "TRUE"
+      "DEFAULT": true
     },
 
     {
