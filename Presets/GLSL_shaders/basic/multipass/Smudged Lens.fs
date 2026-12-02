@@ -176,7 +176,7 @@ void main(){
 		f += 0.0625*noise( uv ); uv = m*uv;
 	}
 	
-	f = 1.0-pow(f,(5.0-brightnessCurve))*brightness;
+	f = 1.0-pow(max(f,0.0),(5.0-brightnessCurve))*brightness;
 	
 	float d = distance(isf_FragNormCoord,vec2(0.5));
 	if (d > radius)	{
