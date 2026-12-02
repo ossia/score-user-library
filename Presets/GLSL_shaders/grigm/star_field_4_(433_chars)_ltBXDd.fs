@@ -58,7 +58,7 @@ void main() {
 
 	vec4 fragCoordPos = gl_FragCoord;
 
-    gl_FragColor -= gl_FragColor;
+    gl_FragColor = vec4(0.0);
     fragCoordPos.xy = fragCoordPos.xy / RENDERSIZE.y - .5;
     // --- prepare the timings and weightings of the 3  texture layers
     vec3 P = vec3(-1,0,1)/3., T,
