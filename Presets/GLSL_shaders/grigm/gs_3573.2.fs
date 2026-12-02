@@ -147,7 +147,7 @@ void main( void ) {
 		gg=1.0-pow(gg,0.2);
 		if(i<50 )
 		{
-			gg*=1.0-clamp(0.0,q*9.0,1.0);
+			gg*=1.0-clamp(q*9.0,0.0,1.0);
 			//continue;
 		}
 		
