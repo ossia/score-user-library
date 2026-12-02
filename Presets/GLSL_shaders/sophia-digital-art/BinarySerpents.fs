@@ -29,13 +29,33 @@
   ]
 }
 */
+
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
 // https://www.shadertoy.com/view/MslGRH
 
 // With tweaks by PauloFalcao
 
 float BinarySerpentsTexture3D(vec3 n, float res){
   n = floor(n*res+.5);
-  return fract(sin((n.x+n.y*1e5+n.z*1e7)*1e-4)*1e5);
+  return hashFloat((n.x+n.y*1e5+n.z*1e7)*1e-4);
 }
 
 float BinarySerpentsmap( vec3 p ){

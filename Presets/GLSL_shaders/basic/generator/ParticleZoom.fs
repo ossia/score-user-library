@@ -52,6 +52,25 @@
   ]
 }*/
 
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
 // ParticleZoom by mojovideotech
 // http://glslsandbox.com/e#24972.0
 
@@ -62,7 +81,7 @@ precision mediump float;
 
 
 float ran(vec2 seed) {
-    return fract(sin(seed.x + seed.y * 1e3) * 1e5);
+    return hashFloat(seed.x + seed.y * 1e3);
 }
 
 float Cell(vec2 coord) {

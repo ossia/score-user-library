@@ -126,6 +126,25 @@
 }
 */
 
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
 
 #define RAY_STEPS_COUNT 50
 #define NEAR_PLANE 1.3
@@ -147,14 +166,14 @@
 
 float hash13(vec3 v)
 {
-    return fract(sin(dot(v, vec3(11.51721, 67.12511, 9.7561))) * 1551.4172);  
+    return hashFloat(dot(v, vec3(11.51721, 67.12511, 9.7561)));  
 }
 
 vec3 hash33(vec3 v)
 {
- 	return fract(sin(v * mat3(11.51721, 67.12511, 9.7561,
+ 	return hashFloat(v * mat3(11.51721, 67.12511, 9.7561,
                               85.1741, 7.4751, 9.4371,
-                              7.01641, 9.7561, 1.48141)) * 1551.4172);   
+                              7.01641, 9.7561, 1.48141));   
 }
 
 vec3 getNoise33(vec3 v)

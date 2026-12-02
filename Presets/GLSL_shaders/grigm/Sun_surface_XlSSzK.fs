@@ -26,6 +26,25 @@
 }
 */
 
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
 
 // Based on Shanes' Fiery Spikeball https://www.shadertoy.com/view/4lBXzy (I think that his implementation is more understandable than the original :) ) 
 // Relief come from Siggraph workshop by Beautypi/2015 https://www.shadertoy.com/view/MtsSRf
@@ -54,7 +73,7 @@ float fpn(vec3 p) {
 }
 
 float rand(vec2 co){// implementation found at: lumina.sourceforge.net/Tutorials/Noise.html
-	return fract(sin(dot(co*0.123,vec2(12.9898,78.233))) * 43758.5453);
+	return hashFloat(dot(co*0.123,vec2(12.9898,78.233)));
 }
 
 float cosNoise( in vec2 p )

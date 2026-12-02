@@ -14,6 +14,25 @@
 }
 */
 
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
 
 #define NOISE 2 // Perlin, Worley1, Worley2
 
@@ -28,7 +47,7 @@ const mat3 m = mat3( 0.00,  0.80,  0.60,
              		-0.60, -0.48,  0.64 );
 
 float hash( float n ) {
-    return fract(sin(n)*43758.5453);
+    return hashFloat(n);
 }
 
 float noise( in vec3 x ) { // in [0,1]
@@ -58,7 +77,7 @@ float fbm( vec3 p ) { // in [0,1]
 
 // more 2D noise
 vec2 hash12( float n ) {
-    return fract(sin(n+vec2(1.,12.345))*43758.5453);
+    return hashFloat(n+vec2(1.,12.345));
 }
 float hash21( vec2 n ) {
     return hash(n.x+10.*n.y);

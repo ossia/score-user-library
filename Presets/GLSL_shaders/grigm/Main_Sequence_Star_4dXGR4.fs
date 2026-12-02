@@ -53,6 +53,25 @@
 }
 */
 
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
 
 // based on https://www.shadertoy.com/view/lsf3RH by
 // trisomie21 (THANKS!)
@@ -72,10 +91,10 @@ float snoise(vec3 uv, float res)	// by trisomie21
 	vec4 v = vec4(uv0.x+uv0.y+uv0.z, uv1.x+uv0.y+uv0.z,
 		      	  uv0.x+uv1.y+uv0.z, uv1.x+uv1.y+uv0.z);
 	
-	vec4 r = fract(sin(v*1e-3)*1e5);
+	vec4 r = hashFloat(v*1e-3);
 	float r0 = mix(mix(r.x, r.y, f.x), mix(r.z, r.w, f.x), f.y);
 	
-	r = fract(sin((v + uv1.z - uv0.z)*1e-3)*1e5);
+	r = hashFloat((v + uv1.z - uv0.z)*1e-3);
 	float r1 = mix(mix(r.x, r.y, f.x), mix(r.z, r.w, f.x), f.y);
 	
 	return mix(r0, r1, f.z)*2.-1.;

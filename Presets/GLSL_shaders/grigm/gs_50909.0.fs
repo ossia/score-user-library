@@ -11,6 +11,35 @@
 }
 */
 
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
+vec4 hashFloat(vec4 value, float salt)
+{
+  uvec4 bits = floatBitsToUint(value) ^ hashBits(uvec4(floatBitsToUint(salt)));
+  return vec4(hashBits(bits) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value, float salt) { return hashFloat(vec4(value, 0.0), salt).xyz; }
+vec2 hashFloat(vec2 value, float salt) { return hashFloat(vec4(value, 0.0, 0.0), salt).xy; }
+float hashFloat(float value, float salt) { return hashFloat(vec4(value), salt).x; }
+
 
 /*
  * Original shader from: https://www.shadertoy.com/view/llKBDc
@@ -51,7 +80,7 @@ void partitionSpaceAndColor(inout vec3 c, inout vec3 p){
     // index the cells
     vec3 i = floor(p);
     //random y
-    float ry = fract(sin(i.x*76.78+i.z*786.89)*1488.88);
+    float ry = hashFloat(i.x*76.78+i.z*786.89, 1488.88);
     //if random number is over .49 invert y direction
     float updown = 1.0;
     updown = (ry>.49) ? 1.0 : -1.0;
@@ -63,14 +92,14 @@ void partitionSpaceAndColor(inout vec3 c, inout vec3 p){
     //divide the space
     p=fract(p)-.5;
     //random rotation using reindexed vec3    
-    float r  = fract(sin(i.x*76.68+i.y*148.34)*768.78);
-    float r2 = fract(sin(i.z*76.68+i.y*148.34)*768.78);
+    float r  = hashFloat(i.x*76.68+i.y*148.34, 768.78);
+    float r2 = hashFloat(i.z*76.68+i.y*148.34, 768.78);
     p.xz*=r2d(r- iTime*(r*3.));
     p.xy*=r2d(r2-iTime*(r*2.5));    
     //random color
-    float c1  = fract(sin(i.x*76.68+i.y*148.34)*768.78);
-    float c2 = fract(sin(i.z*76.68+i.y*148.34)*768.78);
-    float c3 = fract(sin(i.z*76.68+i.x*148.34)*768.78);
+    float c1  = hashFloat(i.x*76.68+i.y*148.34, 768.78);
+    float c2 = hashFloat(i.z*76.68+i.y*148.34, 768.78);
+    float c3 = hashFloat(i.z*76.68+i.x*148.34, 768.78);
     
     c = vec3(c1,c2,c3);
     

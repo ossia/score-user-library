@@ -22,6 +22,35 @@
 }
 */
 
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
+vec4 hashFloat(vec4 value, float salt)
+{
+  uvec4 bits = floatBitsToUint(value) ^ hashBits(uvec4(floatBitsToUint(salt)));
+  return vec4(hashBits(bits) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value, float salt) { return hashFloat(vec4(value, 0.0), salt).xyz; }
+vec2 hashFloat(vec2 value, float salt) { return hashFloat(vec4(value, 0.0, 0.0), salt).xy; }
+float hashFloat(float value, float salt) { return hashFloat(vec4(value), salt).x; }
+
 
 #ifdef GL_ES
 precision highp float;
@@ -107,7 +136,7 @@ mat3 m = mat3( 0.00, 0.90, 0.60,
 //----------------------------------------------------------------------
 float hsh( float n )
 {
-  return fract(sin(n)*43758.5453123);
+  return hashFloat(n, 43758.5453123);
 }
 
 
@@ -159,7 +188,7 @@ float density2(vec2 p, float z, float t)
     vec2 rnd = vec2(0.3, 0.7);
     for(int i = 0; i < 7; i++)
     {
-        rnd = fract(sin(rnd * 14.4982) * 2987253.28612);
+        rnd = hashFloat(rnd * 14.4982, 2987253.28612);
         v += nse(p * fq + t * (rnd - 0.5)) * am;
         fq *= 2.0;
         am *= 0.5;
@@ -256,7 +285,7 @@ vec2 drop(inout vec2 p)
     vec4 rnd = vec4(0.1, 0.2, 0.3, 0.4);
     for(int i = 0; i < 20; i++)
     {
-        rnd = fract(sin(rnd * 2.184972) * 190723.58961);
+        rnd = hashFloat(rnd * 2.184972, 190723.58961);
         float fd = fract(iGlobalTime * 0.2 + rnd.w);
         fd = exp(fd * -4.0);
         float r = 0.025 * (rnd.w * 1.5 + 1.0);
@@ -282,13 +311,12 @@ vec2 drop(inout vec2 p)
 
 float hash1(float p)
 {
-	return fract(sin(p * 172.435) * 29572.683) - 0.5;
+	return hashFloat(p * 172.435, 29572.683) - 0.5;
 }
 
 float hash2(vec2 p)
 {
-	vec2 r = (456.789 * sin(789.123 * p.xy));
-	return fract(r.x * r.y * (1.0 + p.x));
+	return hashFloat(p.x, p.y);
 }
 
 float ns(float p)
@@ -337,7 +365,7 @@ float arcc(vec2 p, float sd)
 		sp = rnd + 0.01;
 		vec2 mrk = vec2(sp, arcsmp(sp, sd));
 		v += arc(rotate(p - mrk, fbmd(sp)), mrk.x, mrk.x * 0.4 + 1.5);
-		rnd = fract(sin(rnd * 195.2837) * 1720.938);
+		rnd = hashFloat(rnd * 195.2837, 1720.938);
 	}
 	return v;
 }

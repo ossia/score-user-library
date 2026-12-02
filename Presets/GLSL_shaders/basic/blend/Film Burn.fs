@@ -32,6 +32,25 @@
 }
 */
 
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
 
 
 vec4 getFromColor(vec2 inUV)	{
@@ -53,17 +72,17 @@ float sigmoid(float x, float a) {
 	return b;
 }
 float rand(float co){
-    return fract(sin((co*24.9898)+Seed)*43758.5453);
+    return hashFloat((co*24.9898)+Seed);
 }
 float rand(vec2 co){
-    return fract(sin(dot(co.xy ,vec2(12.9898,78.233))) * 43758.5453);
+    return hashFloat(dot(co.xy ,vec2(12.9898,78.233)));
 }
 float apow(float a,float b) { return pow(abs(a),b)*sign(b); }
 vec3 pow3(vec3 a,vec3 b) { return vec3(apow(a.r,b.r),apow(a.g,b.g),apow(a.b,b.b)); }
 float smooth_mix(float a,float b,float c) { return mix(a,b,sigmoid(c,2.)); }
 float random(vec2 co, float shft){
     co += 10.;
-    return smooth_mix(fract(sin(dot(co.xy ,vec2(12.9898+(floor(shft)*.5),78.233+Seed))) * 43758.5453),fract(sin(dot(co.xy ,vec2(12.9898+(floor(shft+1.)*.5),78.233+Seed))) * 43758.5453),fract(shft));
+    return smooth_mix(hashFloat(dot(co.xy ,vec2(12.9898+(floor(shft)*.5),78.233+Seed))),hashFloat(dot(co.xy ,vec2(12.9898+(floor(shft+1.)*.5),78.233+Seed))),fract(shft));
 }
 float smooth_random(vec2 co, float shft) {
 	return smooth_mix(smooth_mix(random(floor(co),shft),random(floor(co+vec2(1.,0.)),shft),fract(co.x)),smooth_mix(random(floor(co+vec2(0.,1.)),shft),random(floor(co+vec2(1.,1.)),shft),fract(co.x)),fract(co.y));

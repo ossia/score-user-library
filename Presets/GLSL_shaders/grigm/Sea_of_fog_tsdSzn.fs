@@ -19,6 +19,25 @@
 
 */
 
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
 
 #define TIMESCALE 1.0
 
@@ -59,12 +78,12 @@
 //Useful functions
 float hash12(vec2 x)   
 {
-    return fract(sin(dot(x, vec2(342.243, 234.4281))) * 235.2412);
+    return hashFloat(dot(x, vec2(342.243, 234.4281)));
 }
 
 float hash11(float x)   
 {
-    return fract(sin(x * 342.243) * 235.2412);
+    return hashFloat(x * 342.243);
 }
 
 float noise12(vec2 uv)
