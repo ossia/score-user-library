@@ -438,7 +438,7 @@ vec4 patternForType(vec2 coord, int pType, vec2 seed)	{
 			f += 0.0625*noise( uv , patternSeed ); uv = m*uv;
 		}
 	
-		f = pow(f,0.5);
+		f = pow(max(f,0.0),0.5);
 	
 		float d = distance(isf_FragNormCoord,vec2(0.5));
 		if (d > glitchRadius)	{
@@ -607,7 +607,7 @@ void main(){
 			f += 0.0625*noise( uv , noiseSeed ); uv = m*uv;
 		}
 	
-		f = 1.0-pow(f,(5.0-glitchBrightnessCurve))*glitchBrightness;
+		f = 1.0-pow(max(f,0.0),(5.0-glitchBrightnessCurve))*glitchBrightness;
 	
 		float d = distance(isf_FragNormCoord,vec2(0.5));
 		if (d > glitchRadius)	{
@@ -640,7 +640,7 @@ void main(){
 			f += 0.0625*noise( uv , tintSeed ); uv = m*uv;
 		}
 	
-		f = 1.0-pow(f,(5.0-tintBrightnessCurve))*tintBrightness;
+		f = 1.0-pow(max(f,0.0),(5.0-tintBrightnessCurve))*tintBrightness;
 	
 		float d = distance(isf_FragNormCoord,vec2(0.5));
 		if (d > tintRadius)	{
