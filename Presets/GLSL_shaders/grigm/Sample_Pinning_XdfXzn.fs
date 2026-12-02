@@ -108,7 +108,7 @@ float noise( in vec3 x )
     f = f*f*(3.0-2.0*f);
     
     vec2 uv = (p.xy+vec2(37.0,17.0)*p.z) + f.xy;
-    vec2 rg = IMG_PIXEL( iChannel0, (uv+ 1.0)/0.0).yx;
+    vec2 rg = IMG_NORM_PIXEL( iChannel0, mod((uv+ 0.5)/256.0, 1.0)).yx;
     return mix( rg.x, rg.y, f.z );
 }
 
@@ -171,7 +171,7 @@ bool on_boundary( float x, float y )
 void firstT( out float t, out float dt, out float wt, out bool even )
 {
     dt = exp2(floor(log2(spacing(0.))));
-    t = dt - mov_mod(t,dt);
+    t = dt - mov_mod(0.,dt);
     even = on_boundary(t,2.*dt);
     wt = 1.;
 }
