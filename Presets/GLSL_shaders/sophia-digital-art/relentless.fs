@@ -6,10 +6,6 @@
 	"DESCRIPTION": "",
 	"INPUTS": [
 		{
-			"NAME": "inputImage",
-			"TYPE" : "image"
-		},
-		{
 			"NAME": "iZoom",
 			"TYPE" : "float",
 			"MIN" : 0.0,
@@ -19,15 +15,15 @@
 		{
 			"NAME": "iSteps",
 			"TYPE" : "float",
-			"MIN" : 2.0,
-			"MAX" : 75.0,
-			"DEFAULT" : 19.0
+			"MIN" : 1.0,
+			"MAX" : 40.0,
+			"DEFAULT" : 20.0
 		},
 		{
-			"NAME" :"iMouse",
+			"NAME" :"mouse",
 			"TYPE" : "point2D",
-			"DEFAULT" : [0.0, 0.0],
-			"MAX" : [640.0, 480.0],
+			"DEFAULT" : [0.5, 0.5],
+			"MAX" : [1.0, 1.0],
 			"MIN" : [0.0, 0.0]
 		},
 		{
@@ -43,6 +39,26 @@
 	]
 }
 */
+
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
 // 
 
 
@@ -84,11 +100,11 @@ vec3 intersect(in vec3 o, in vec3 d, vec3 c, vec3 u, vec3 v)
 // some noise functions for fast developing
 float rand11(float p)
 {
-    return fract(sin(p * 591.32) * 43758.5357);
+    return hashFloat(p * 591.32);
 }
 float rand12(vec2 p)
 {
-    return fract(sin(dot(p.xy, vec2(12.9898, 78.233))) * 43758.5357);
+    return hashFloat(dot(p.xy, vec2(12.9898, 78.233)));
 }
 vec2 rand21(float p)
 {
@@ -189,7 +205,7 @@ float shade1(float d)
 
 void main(void)
 {
-    vec2 uv = 2.0 * iZoom * (isf_FragNormCoord - 0.5);
+    vec2 uv = 2.0 * iZoom * (isf_FragNormCoord - mouse);
     uv.x *= float(RENDERSIZE.x )/ float(RENDERSIZE.y); 
 	
 	// using an iq styled camera this time :)
@@ -263,7 +279,7 @@ void main(void)
 	}
 	
 	// draw the stream
-	for(int j = 0; j < 20; j ++)
+	for(int j = 0; j < iSteps; j ++)
 	{
 		float id = float(j);
 		

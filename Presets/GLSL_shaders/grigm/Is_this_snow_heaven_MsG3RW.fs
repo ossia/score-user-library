@@ -16,6 +16,25 @@
 }
 */
 
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
 
 vec4 cellColor = vec4(0.0,0.0,0.0,0.0);
 vec3 cellPosition = vec3(0.0,0.0,0.0);
@@ -23,7 +42,7 @@ float cellRandom = 0.0, onOffRandom = 0.0;
 
 
 float random (vec3 i){
-	return fract(sin(dot(i.xyz,vec3(4154895.34636,8616.15646,26968.489)))*968423.156);
+	return hashFloat(dot(i.xyz,vec3(4154895.34636,8616.15646,26968.489)));
 }
 
 vec4 getColorFromFloat (float i){

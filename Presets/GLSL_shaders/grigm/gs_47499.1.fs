@@ -8,6 +8,10 @@
     {
       "NAME" : "mouse",
       "TYPE" : "point2D",
+      "DEFAULT" : [
+        0.5,
+        0.5
+      ],
       "MAX" : [
         1,
         1
@@ -21,6 +25,25 @@
   "DESCRIPTION" : "Automatically converted from http:\/\/glslsandbox.com\/e#47499.1"
 }
 */
+
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
 
 
 /*
@@ -36,7 +59,6 @@ precision mediump float;
 // shadertoy globals
 float iTime = 0.;
 vec3  iResolution = vec3(0.);
-const vec3 iMouse = vec3(0.);
 
 // --------[ Original ShaderToy begins here ]---------- //
 #define detail 5
@@ -49,7 +71,7 @@ const vec3 iMouse = vec3(0.);
 #define rot(spin) mat2(cos(spin),sin(spin),-sin(spin),cos(spin))
 
 //random function from https://www.shadertoy.com/view/MlsXDf
-float rnd(vec4 v) { return fract(4e4*sin(dot(v,vec4(13.46,41.74,-73.36,14.24))+17.34)); }
+float rnd(vec4 v) { return hashFloat(dot(v,vec4(13.46,41.74,-73.36,14.24))+17.34); }
 
 //0 is empty, 1 is subdivide and 2 is full
 int getvoxel(vec3 p, float size) {
@@ -89,11 +111,8 @@ void mainImage( out vec4 fragColor,  vec2 fragCoord )
     vec3 ro = vec3(0.5+sin(ttime)*0.4,0.5+cos(ttime)*0.4,ttime);
     vec3 rd = normalize(vec3(uv,1.0));
     
-    //if the mouse is in the bottom left corner, don't rotate the camera
-    if (length(iMouse.xy) > 40.0) {
-    	rd.yz *= rot(iMouse.y/iResolution.y*3.14-3.14*0.5);
-    	rd.xz *= rot(iMouse.x/iResolution.x*3.14*2.0-3.14);
-    }
+    rd.yz *= rot((mouse.y - 0.5)*3.14);
+    rd.xz *= rot((mouse.x - 0.5)*3.14*2.0);
     
     vec3 lro = mod(ro,size);
     vec3 fro = ro-lro;

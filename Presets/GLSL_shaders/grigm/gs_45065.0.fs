@@ -11,6 +11,25 @@
 }
 */
 
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
 
 #ifdef GL_ES
 precision mediump float;
@@ -77,7 +96,7 @@ precision mediump float;
 const vec2 s = vec2(1.0, SQRT3);
 
 // Standard vec2 to float hash - Based on IQ's original.
-float hash21(vec2 p){ return fract(sin(dot(p, vec2(141.13, 289.97)))*43758.5453); }
+float hash21(vec2 p){ return hashFloat(dot(p, vec2(141.13, 289.97))); }
 
 
 // The 2D hexagonal isosuface function: If you were to render a horizontal line and one that

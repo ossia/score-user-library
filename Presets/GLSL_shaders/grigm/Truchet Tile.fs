@@ -25,7 +25,7 @@
     {
       "NAME" : "lineMode",
       "TYPE" : "bool",
-      "DEFAULT" : 0
+      "DEFAULT" : false
     }
   ],
   "CREDIT" : "pjkarlik"

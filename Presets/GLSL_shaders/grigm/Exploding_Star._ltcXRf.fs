@@ -51,8 +51,11 @@
 		"MAX": 1
 	},
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "MIN": [0.0, 0.0],
+      "MAX": [1.0, 1.0],
+      "DEFAULT": [0.0, 0.0]
     },
 	{
       "NAME": "desaturation",
@@ -149,10 +152,10 @@ void main(){
 	vec3 ro = vec3(0.0, 0.0, -4.0);
 	
     const float rot = 0.01;
-    R(rd.yz, -iMouse.y*rot);
-    R(rd.xz,  iMouse.x*rot);
-    R(ro.yz, -iMouse.y*rot);
-    R(ro.xz,  iMouse.x*rot);
+    R(rd.yz, -(mouse * RENDERSIZE).y*rot);
+    R(rd.xz,  (mouse * RENDERSIZE).x*rot);
+    R(ro.yz, -(mouse * RENDERSIZE).y*rot);
+    R(ro.xz,  (mouse * RENDERSIZE).x*rot);
 	
     int steps = 0;
     const int max_steps = 64;

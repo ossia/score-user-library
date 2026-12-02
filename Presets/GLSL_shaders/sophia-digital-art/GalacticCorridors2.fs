@@ -19,9 +19,9 @@
 		{
 			"NAME": "iSteps",
 			"TYPE" : "float",
-			"MIN" : 2.0,
-			"MAX" : 75.0,
-			"DEFAULT" : 19.0
+			"MIN" : 1.0,
+			"MAX" : 8.0,
+			"DEFAULT" : 4.0
 		},
 		{
 			"NAME": "iTimeMultiplier",
@@ -31,25 +31,55 @@
 			"DEFAULT" : 1.0
 		},
 		{
-			"NAME" :"iMouse",
+			"NAME" :"mouse",
 			"TYPE" : "point2D",
-			"DEFAULT" : [0.0, 0.0],
-			"MAX" : [640.0, 480.0],
+			"DEFAULT" : [0.5, 0.5],
+			"MAX" : [1.0, 1.0],
 			"MIN" : [0.0, 0.0]
 		},
 		{
 			"NAME": "iColor", 
 			"TYPE" : "color", 
 			"DEFAULT" : [
-				0.9, 
-				0.6, 
-				0.0, 
+				1.0, 
+				1.0, 
+				1.0, 
 				1.0
 			]
 		}
 	]
 }
 */
+
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
+vec4 hashFloat(vec4 value, float salt)
+{
+  uvec4 bits = floatBitsToUint(value) ^ hashBits(uvec4(floatBitsToUint(salt)));
+  return vec4(hashBits(bits) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value, float salt) { return hashFloat(vec4(value, 0.0), salt).xyz; }
+vec2 hashFloat(vec2 value, float salt) { return hashFloat(vec4(value, 0.0, 0.0), salt).xy; }
+float hashFloat(float value, float salt) { return hashFloat(vec4(value), salt).x; }
+
 // https://www.shadertoy.com/view/Xtc3Rn
 //-----------------CONSTANTS MACROS-----------------
 
@@ -75,7 +105,7 @@
 #define GUASS(x) (smoothstep(0.0, 1.0/GR/PI/E, saw(x*PI/2.0)*(1.0-saw(x*PI/2.0))))
 
 #define GRID_COUNT (50.0)
-#define hash(p) (fract(sin(vec2( dot(p,vec2(127.5,313.7)),dot(p,vec2(239.5,185.3))))*43458.3453))
+#define hash(p) (hashFloat(vec2( dot(p,vec2(127.5,313.7)),dot(p,vec2(239.5,185.3))), 43458.3453))
 
 #define MAX_DIM (max(RENDERSIZE.x, RENDERSIZE.y))
 
@@ -201,7 +231,7 @@ vec3 hash3( vec2 p)
 
     dot(p,vec2(432.1,543.2)) );
 
-    return fract(sin(q)*12345.678);
+    return hashFloat(q, 12345.678);
 
 }
 
@@ -238,7 +268,7 @@ void main(void)
 	//vec4 the_sample = texture2D(iChannel1, uv);
     vec4 the_sample = IMG_NORM_PIXEL(inputImage, uv);
     float scale = exp(sin(localTime))*E+GR;
-    uv = uv*scale-scale/2.0;
+    uv = uv*scale-scale*mouse;
     uv.x *= RENDERSIZE.x/RENDERSIZE.y;
     uv = rotatePoint(vec3(uv, 0.0), vec3(0.0, 0.0, 1.0), localTime/PI).xy;
     vec2 uv0 = uv;
@@ -249,7 +279,7 @@ void main(void)
     float map = localTime;
     float noise = 1.0;
     float spounge = localTime*4.0*PI;
-    const int max_iterations = 4;
+    int max_iterations = int(iSteps);
     int target = max_iterations;//-int(saw(spounge)*float(max_iterations)/2.0);
     
     vec2 multa, multb, offa, offb;
@@ -339,5 +369,5 @@ void main(void)
     gl_FragColor.rgb = (color+accum/sum)*(1.0-border);
     gl_FragColor.a = 1.0;
     
-    gl_FragColor = hit;
+    gl_FragColor = hit * vec4(iColor.rgb, 1.0);
 }

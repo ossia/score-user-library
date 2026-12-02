@@ -6,10 +6,6 @@
 	"DESCRIPTION": "",
 	"INPUTS": [
 		{
-			"NAME": "inputImage",
-			"TYPE" : "image"
-		},
-		{
 			"NAME": "iZoom",
 			"TYPE" : "float",
 			"MIN" : 0.0,
@@ -19,30 +15,50 @@
 		{
 			"NAME": "iSteps",
 			"TYPE" : "float",
-			"MIN" : 2.0,
-			"MAX" : 75.0,
-			"DEFAULT" : 19.0
+			"MIN" : 1.0,
+			"MAX" : 10.0,
+			"DEFAULT" : 5.0
 		},
 		{
-			"NAME" :"iMouse",
+			"NAME" :"mouse",
 			"TYPE" : "point2D",
-			"DEFAULT" : [0.0, 0.0],
-			"MAX" : [640.0, 480.0],
+			"DEFAULT" : [0.5, 0.5],
+			"MAX" : [1.0, 1.0],
 			"MIN" : [0.0, 0.0]
 		},
 		{
 			"NAME": "iColor", 
 			"TYPE" : "color", 
 			"DEFAULT" : [
-				0.9, 
-				0.6, 
-				0.0, 
+				1.0, 
+				1.0, 
+				1.0, 
 				1.0
 			]
 		}
 	]
 }
 */
+
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
 // https://www.shadertoy.com/view/MlKBWw
 // brightness = pow(2.521, -magnitude)
 vec3 starColour(float bv, float brightness) {
@@ -72,14 +88,14 @@ vec3 starColour(float bv, float brightness) {
 }
 
 float rand(vec2 co){
-    return fract(sin(dot(co.xy ,vec2(12.9898,78.233))) * 43758.5453);
+    return hashFloat(dot(co.xy ,vec2(12.9898,78.233)));
 }
 
 void main(void)
 {  
   vec3 colour = vec3(0.0);
-	for(float i = 0.0; i < 5.0; i++) {
-		vec2 p = iZoom * (2.0 * gl_FragCoord.xy - RENDERSIZE.xy) / min(RENDERSIZE.x, RENDERSIZE.y);
+	for(float i = 0.0; i < iSteps; i++) {
+		vec2 p = iZoom * (2.0 * gl_FragCoord.xy - 2.0 * mouse * RENDERSIZE.xy) / min(RENDERSIZE.x, RENDERSIZE.y);
 		vec3 v = vec3(p, 1.0 - length(p) * 0.2);
 	
 		float ta = TIME * 0.1;
@@ -105,5 +121,5 @@ void main(void)
 		float c = exp(-Z * 40.0 + 0.3) / (d * d + 1.0);
 		colour += starColour(hue * 2.4 - 0.4, c * 2.0 * bright);
 	}
-	gl_FragColor = vec4(colour, 1.0);
+	gl_FragColor = vec4(colour * iColor.rgb, 1.0);
 }

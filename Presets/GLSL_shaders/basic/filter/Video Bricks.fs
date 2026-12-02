@@ -41,7 +41,7 @@
 		"NAME": "crop",
 		"LABEL" : "Crop Image",
 		"TYPE": "bool",
-		"DEFAULT": 0.0
+		"DEFAULT": false
 	},
     {
       "NAME" : "brickOffset",

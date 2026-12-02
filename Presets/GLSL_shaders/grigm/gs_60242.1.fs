@@ -5,22 +5,30 @@
     "GLSLSandbox"
   ],
   "INPUTS" : [
-    {
-      "NAME" : "mouse",
-      "TYPE" : "point2D",
-      "MAX" : [
-        1,
-        1
-      ],
-      "MIN" : [
-        0,
-        0
-      ]
-    }
+
   ],
   "DESCRIPTION" : "Automatically converted from http:\/\/glslsandbox.com\/e#60242.1"
 }
 */
+
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
 
 
 // Atmospheric scattering model
@@ -134,7 +142,7 @@ float SunIntensity(float zenithAngleCos)
 
 float rand(int seed, float ray) 
 {
-	return mod(sin(float(seed)*363.5346+ray*674.2454)*6743.4365, 1.0);
+	return hashFloat(float(seed)*363.5346+ray*674.2454);
 }
 
 vec3 SunRay(in vec2 pos, in vec2 res)
@@ -168,7 +176,7 @@ vec3 SunRay(in vec2 pos, in vec2 res)
 
 float hash( float n )
 {
-    return fract(sin(n)*4548.5455);
+    return hashFloat(n);
 }
 
 
@@ -297,7 +305,6 @@ vec3 ToneMap(vec3 color) {
 
 void main() 
 { 
-    sunDirection = normalize(vec3(-(mouse.x-0.5)*2., -1, (mouse.y-0.5)*2.));
 	
     // General parameter setup
 	vec2 vPos = 2.0*isf_FragNormCoord - 1.0; 					// map vPos to -1..1

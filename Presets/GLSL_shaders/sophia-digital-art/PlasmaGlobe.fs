@@ -6,10 +6,6 @@
 	"DESCRIPTION": "https://www.shadertoy.com/view/XsjXRm",
 	"INPUTS": [
 	{
-		"NAME": "iChannel0",
-		"TYPE" : "image"
-	},
-	{
 		"NAME": "iZoom",
 		"TYPE" : "float",
 		"MIN" : 0.0,
@@ -22,23 +18,43 @@
 		"MAX" : 75.0,
 		"DEFAULT" : 35.0},
 	{
-		"NAME" :"iMouse",
+		"NAME" :"mouse",
 		"TYPE" : "point2D",
 		"DEFAULT" : [0.0, 0.0],
-		"MAX" : [640.0, 480.0],
+		"MAX" : [1.0, 1.0],
 		"MIN" : [0.0, 0.0]},
 	{
 		"NAME": "iColor", 
 		"TYPE" : "color", 
 		"DEFAULT" : [
-			0.9, 
-			0.6, 
-			0.0, 
+			1.0, 
+			1.0, 
+			1.0, 
 			1.0
 		]}
 	]
 }
 */
+
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
 // https://www.shadertoy.com/view/XsjXRm
 //Plasma Globe by nimitz (twitter: @stormoid)
 
@@ -54,9 +70,9 @@
 
 
 mat2 mm2(in float a){float c = cos(a), s = sin(a);return mat2(c,-s,s,c);}
-float fnoise( in float x ){return fract(sin(x)*43758.5453);}
+float fnoise( in float x ){return hashFloat(x);}
 
-float hash( float n ){return fract(sin(n)*43758.5453);}
+float hash( float n ){return hashFloat(n);}
 
 float vnoise( in vec3 x )
 {
@@ -201,7 +217,7 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
 	uv.y -= 0.0;
 
 	uv.x*=RENDERSIZE.x/RENDERSIZE.y;
-	vec2 um = iMouse.xy / RENDERSIZE.xy-.5;
+	vec2 um = mouse-.5;
     
 	//camera
 	vec3 ro = vec3(0.,0.,5.);
@@ -245,7 +261,7 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
         col += (0.1*nz*nz* vec3(0.12,0.12,.5) + 0.05*nz2*nz2*vec3(0.55,0.2,.55))*0.8;
     }
     
-	fragColor = vec4(col*1.3, 1.0);
+	fragColor = vec4(col*1.3*iColor.rgb, 1.0);
 }
 
 void main(void) { mainImage(gl_FragColor, gl_FragCoord.xy); }

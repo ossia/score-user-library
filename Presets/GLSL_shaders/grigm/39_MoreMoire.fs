@@ -45,7 +45,7 @@
 		"TYPE" : "float",
 		"DEFAULT": 1.005,
 		"MIN": 0.0,
-		"MAX": 1.0
+		"MAX": 2.0
 	},
 		{
 		"NAME" : "shape_y",

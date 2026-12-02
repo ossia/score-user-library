@@ -82,7 +82,7 @@ void main( void ) {
 	
 	vec3 ray = normalize(vec3(myPos, 1.0));
 	
-	float radiansToRotateX = (mouse.y / RENDERSIZE.y) * 6.28;
+	float radiansToRotateX = mouse.y * 6.28;
 	ray.yz *= mat2(cos(radiansToRotateX), -sin(radiansToRotateX), sin(radiansToRotateX), cos(radiansToRotateX));
 	
 	

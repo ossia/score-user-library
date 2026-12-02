@@ -19,8 +19,11 @@
   "DESCRIPTION" : "Automatically converted from https:\/\/www.shadertoy.com\/view\/MsG3Rc by Xor.  Cheap 3D hacked-together clouds. The code could be cleaned up, but I just wanted this posted.",
   "INPUTS" : [
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "MIN": [0.0, 0.0],
+      "MAX": [1.0, 1.0],
+      "DEFAULT": [0.0, 0.0]
     },
     { "NAME": "iChannel0", "TYPE": "image" }
   ]
@@ -56,7 +59,7 @@ void main() {
 	vec2 UV = (gl_FragCoord.xy - RENDERSIZE.xy*.5)/RENDERSIZE.y;
     
     //3D Position and direction
-    vec2 A = mix(vec2(TIME*.5,3.1416),iMouse.xy/RENDERSIZE.xy*6.2831,sign(iMouse.x+iMouse.y));
+    vec2 A = mix(vec2(TIME*.5,3.1416),mouse*6.2831,sign((mouse * RENDERSIZE).x+(mouse * RENDERSIZE).y));
     vec3 P = vec3(cos(A.x)*sin(A.y*.5),sin(A.x)*sin(A.y*.5),cos(A.y*.5))*12.;
     vec3 D = normalize(-P);
     

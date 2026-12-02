@@ -105,7 +105,7 @@ void main() {
     vec2 oP = vec2(radius - radius) / 2.;
 
 	float dist = distance(p, oP);  
-	c -= clamp(0.0, 0.5, smoothstep(0.01, 0.08, dist));
+	c -= clamp(smoothstep(0.01, 0.08, dist), 0.0, 0.5);
 	 
 	gl_FragColor = vec4(c, 1);
 }

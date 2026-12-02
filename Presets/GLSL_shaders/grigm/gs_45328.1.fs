@@ -11,6 +11,25 @@
 }
 */
 
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
 
 /*
  * Original shader from: https://www.shadertoy.com/view/MdSGDm
@@ -63,8 +82,8 @@ vec3 diskWithMotionBlur( vec3 col, in vec2 uv, in vec3 sph, in vec2 cd, in vec3 
 }
 
 
-vec3 hash3( float n ) { return fract(sin(vec3(n,n+1.0,n+2.0))*43758.5453123); }
-vec4 hash4( float n ) { return fract(sin(vec4(n,n+1.0,n+2.0,n+3.0))*43758.5453123); }
+vec3 hash3( float n ) { return hashFloat(vec3(n,n+1.0,n+2.0)); }
+vec4 hash4( float n ) { return hashFloat(vec4(n,n+1.0,n+2.0,n+3.0)); }
 
 const float speed = 8.0;
 vec2 getPosition( float time_, vec4 id ) { return vec2(       0.9*sin((speed*(0.75+0.5*id.z))*time_+20.0*id.x),        0.75*cos(speed*(0.75+0.5*id.w)*time_+20.0*id.y) ); }

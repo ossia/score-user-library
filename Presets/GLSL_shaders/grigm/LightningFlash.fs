@@ -44,12 +44,12 @@
     {
       "NAME": "X2",
       "TYPE": "bool",
-      "DEFAULT": 1
+      "DEFAULT": true
     },
     {
       "NAME": "constant",
       "TYPE": "bool",
-      "DEFAULT": 0
+      "DEFAULT": false
     },
     {
       "NAME": "flash",
@@ -58,13 +58,42 @@
   ]
 }*/
 
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
+vec4 hashFloat(vec4 value, float salt)
+{
+  uvec4 bits = floatBitsToUint(value) ^ hashBits(uvec4(floatBitsToUint(salt)));
+  return vec4(hashBits(bits) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value, float salt) { return hashFloat(vec4(value, 0.0), salt).xyz; }
+vec2 hashFloat(vec2 value, float salt) { return hashFloat(vec4(value, 0.0, 0.0), salt).xy; }
+float hashFloat(float value, float salt) { return hashFloat(vec4(value), salt).x; }
+
 
 // LightningFlash by mojovideotech
 // based on www.shadertoy.com/view/Mds3W7
 // rand,noise,fmb functions from www.shadertoy.com/view/Xsl3zN
 
 float rand(vec2 n) {
-    return fract(sin(dot(n, vec2(12.9898, 4.1414))) * 43758.5453*mash);
+    return hashFloat(dot(n, vec2(12.9898, 4.1414)), mash);
 }
 
 float noise(vec2 n) {

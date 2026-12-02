@@ -44,7 +44,7 @@
             "TYPE": "color"
         },
         {
-            "DEFAULT": 0,
+            "DEFAULT": false,
             "NAME": "lineMode",
             "TYPE": "bool"
         }

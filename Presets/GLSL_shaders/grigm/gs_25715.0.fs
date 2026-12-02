@@ -22,6 +22,25 @@
 }
 */
 
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
 
 #ifdef GL_ES
 precision mediump float;
@@ -36,7 +55,7 @@ precision mediump float;
 #define CORNER 16.
 
 float rand(vec2 n) { 
-	return fract(cos(dot(n, vec2(12.9898, 4.1414))) * 43758.5453);
+	return hashFloat(dot(n, vec2(12.9898, 4.1414)));
 }
 float noise(vec2 n) {
 	const vec2 d = vec2(0.0, 1.0);

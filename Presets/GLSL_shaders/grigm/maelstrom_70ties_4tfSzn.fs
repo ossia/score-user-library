@@ -37,6 +37,25 @@
 }
 */
 
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
 
 #define PI 3.1415927
 
@@ -49,7 +68,7 @@ const mat3 m = mat3( 0.00,  0.80,  0.60,
              		-0.60, -0.48,  0.64 );
 
 float hash( float n ) {
-    return fract(sin(n)*43758.5453);
+    return hashFloat(n);
 }
 
 float noise( in vec3 x ) { // in [0,1]
@@ -87,7 +106,7 @@ void main() {
 
 
     float t = TIME;
-    vec2 mouse = modx / RENDERSIZE.xy;
+    vec2 mouse = vec2(modx, mody) / RENDERSIZE.xy;
     if (modz<0.) 
          mouse = vec2(.9,.5)*vec2(cos(1.*t)+.5*sin(2.2*t),sin(1.1*t)+.5*cos(1.9*t))/1.5;   
     else 

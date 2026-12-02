@@ -6,10 +6,6 @@
 	"DESCRIPTION": "",
 	"INPUTS": [
 		{
-			"NAME": "inputImage",
-			"TYPE" : "image"
-		},
-		{
 			"NAME": "iZoom",
 			"TYPE" : "float",
 			"MIN" : 0.0,
@@ -19,24 +15,24 @@
 		{
 			"NAME": "iSteps",
 			"TYPE" : "float",
-			"MIN" : 2.0,
-			"MAX" : 75.0,
-			"DEFAULT" : 19.0
+			"MIN" : 1.0,
+			"MAX" : 200.0,
+			"DEFAULT" : 99.0
 		},
 		{
-			"NAME" :"iMouse",
+			"NAME" :"mouse",
 			"TYPE" : "point2D",
-			"DEFAULT" : [0.0, 0.0],
-			"MAX" : [640.0, 480.0],
+			"DEFAULT" : [0.5, 0.5],
+			"MAX" : [1.0, 1.0],
 			"MIN" : [0.0, 0.0]
 		},
 		{
 			"NAME": "iColor", 
 			"TYPE" : "color", 
 			"DEFAULT" : [
-				0.9, 
-				0.6, 
-				0.0, 
+				1.0, 
+				1.0, 
+				1.0, 
 				1.0
 			]
 		}
@@ -84,12 +80,12 @@
 
 void main(void)
 {
-    vec4 o = gl_FragCoord/RENDERSIZE.xyxx-.5, d=o, r, z=d-d;
+    vec4 o = (gl_FragCoord/RENDERSIZE.xyxx-vec4(mouse,.5,.5))*vec4(iZoom,iZoom,1,1), d=o, r, z=d-d;
     float t = TIME, c;
     o.xz += t;
-    for(int i=0;i<99;i++)
+    for(int i=0;i<iSteps;i++)
         c= dot( (r = cos(o + o.w*sin(t*.9)*.1)).xyz, r.xyz),
         o -= d* dot( (r = cos(r/c*7.)).zy, r.zy ) *c*.2,
         z += abs(sin(vec4(9,0,1,1)+(o.y + t + o.w)))*.12*c/(o.w*o.w+ 6.5);
-    gl_FragColor = z*z*z;
+    gl_FragColor = z*z*z*vec4(iColor.rgb,1);
 }

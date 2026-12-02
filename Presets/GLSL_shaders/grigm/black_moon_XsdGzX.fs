@@ -12,18 +12,49 @@
   "DESCRIPTION" : "Automatically converted from https:\/\/www.shadertoy.com\/view\/XsdGzX by DeMaCia.  diffuse simpleless test",
   "INPUTS" : [
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "DEFAULT" : [
+        0.5,
+        0.5
+      ],
+      "MIN" : [
+        0,
+        0
+      ],
+      "MAX" : [
+        1,
+        1
+      ]
     }
   ]
 }
 */
 
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
 
 
 float randomNoise(vec2 p)
 {
-	return fract(sin(p.x * (12.9898) + p.y * (4.1414)) * 43758.5453);
+	return hashFloat(p.x * (12.9898) + p.y * (4.1414));
 }
 
 float smoothNoise(vec2 p)
@@ -101,7 +132,7 @@ float diffuseSphere(vec2 p,vec2 c, float r,vec3 l)
 void main()
 {
     
-	vec2 pos = (isf_FragNormCoord)*2.-1.;
+	vec2 pos = (isf_FragNormCoord - (mouse - .5))*2.-1.;
     pos.x *= RENDERSIZE.x/RENDERSIZE.y;
 	float t = TIME;
     

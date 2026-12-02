@@ -26,8 +26,11 @@
   "INPUTS" : [
     
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "MIN": [0.0, 0.0],
+      "MAX": [1.0, 1.0],
+      "DEFAULT": [0.0, 0.0]
     },
     {
       "NAME" : "iChannel1",
@@ -120,11 +123,30 @@
     {
       "NAME": "showBackground",
       "TYPE": "bool",
-      "DEFAULT": 0
+      "DEFAULT": false
     }
   ]
 }
 */
+
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
 
 
 #define RAY_STEPS_COUNT 50
@@ -147,14 +169,14 @@
 
 float hash13(vec3 v)
 {
-    return fract(sin(dot(v, vec3(11.51721, 67.12511, 9.7561))) * 1551.4172);  
+    return hashFloat(dot(v, vec3(11.51721, 67.12511, 9.7561)));  
 }
 
 vec3 hash33(vec3 v)
 {
- 	return fract(sin(v * mat3(11.51721, 67.12511, 9.7561,
+ 	return hashFloat(v * mat3(11.51721, 67.12511, 9.7561,
                               85.1741, 7.4751, 9.4371,
-                              7.01641, 9.7561, 1.48141)) * 1551.4172);   
+                              7.01641, 9.7561, 1.48141));   
 }
 
 vec3 getNoise33(vec3 v)
@@ -272,17 +294,17 @@ void main() {
     vec2 uv = 2.0 * gl_FragCoord.xy - res;
     uv /= min(res.x, res.y);
     
-    vec2 mouse;
-    if(length(iMouse.xy) >= 1.0) mouse = (2.0 * iMouse.xy - RENDERSIZE.xy) / RENDERSIZE.xy;
-    else mouse = vec2(0, 0.2);
+    vec2 m;
+    if(length((mouse * RENDERSIZE)) >= 1.0) m = (2.0 * (mouse * RENDERSIZE) - RENDERSIZE.xy) / RENDERSIZE.xy;
+    else m = vec2(0, 0.2);
     
     
     float beat = getBeat(0.01, 0.01, 64.0);
     beat *= beat;
     beat = smoothstep(0.35, 0.6, beat) * 2.0;
     
-    float angleY = -mouse.x * 3.0 * PI + sin(ttime * CAMERA_ROTATION_SPEED * 0.2) * 5.0;
-    float angleX = -mouse.y * PI * 0.4 + PI * 0.5 + cos(ttime * CAMERA_ROTATION_SPEED * 0.97) * 0.1 - 0.6;
+    float angleY = -m.x * 3.0 * PI + sin(ttime * CAMERA_ROTATION_SPEED * 0.2) * 5.0;
+    float angleX = -m.y * PI * 0.4 + PI * 0.5 + cos(ttime * CAMERA_ROTATION_SPEED * 0.97) * 0.1 - 0.6;
     float angleZ = PI * 0.5 + 0. * 0.2; //PI * 0.5 + sin(ttime * CAMERA_ROTATION_SPEED * 0.5 * 0.891) * 0.2;
    
     mat3 rotation =   mat3(sin(angleY),  0, cos(angleY),

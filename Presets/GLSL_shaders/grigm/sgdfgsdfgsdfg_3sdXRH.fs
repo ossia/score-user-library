@@ -10,8 +10,11 @@
   "DESCRIPTION" : "Automatically converted from https:\/\/www.shadertoy.com\/view\/3sdXRH by lennyjpg.  sdfsdfgsdfgsdfgsdfg",
   "INPUTS" : [
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "MIN": [0.0, 0.0],
+      "MAX": [1.0, 1.0],
+      "DEFAULT": [0.0, 0.0]
     },
     {
       "NAME" : "mouseDown",
@@ -23,10 +26,29 @@
 }
 */
 
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
 
 # define PI 3.141592653589793
 float rand(vec2 co){
-    return fract(sin(dot(co.xy ,vec2(12.9898,78.233))) * 43758.5453);
+    return hashFloat(dot(co.xy ,vec2(12.9898,78.233)));
 }
 
 float r(vec2 uv, int f ){
@@ -51,7 +73,7 @@ void main() {
 
     vec2 uv = gl_FragCoord.xy/RENDERSIZE.y;
     vec2 u = uv*2.0;
-    u += iMouse.xy / RENDERSIZE.xy * 10.0;
+    u += mouse * 10.0;
     u.y+=TIME*0.5;
     
     if(mouseDown){

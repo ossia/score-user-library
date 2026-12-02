@@ -26,12 +26,43 @@
   ],
   "INPUTS" : [
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "DEFAULT" : [
+        0.5,
+        0.5
+      ],
+      "MIN" : [
+        0,
+        0
+      ],
+      "MAX" : [
+        1,
+        1
+      ]
     }
   ]
 }
 */
+
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
 
 
 #define MAXDIST 150.
@@ -68,7 +99,7 @@ float fractal(vec3 p)
 	float len = length(p);
     //vec2 m = iMouse.xy / RENDERSIZE.xy;
     vec2 f = vec2(0.1,0.1);
-	vec2 m = vec2(.525,0.6);
+	vec2 m = vec2(.525,0.6) + (mouse - .5);
 
     pR(p.yz,.5);
     
@@ -211,7 +242,7 @@ vec3 hue(vec3 color, float shift) {
 }
 float hash( float n )
 {
-    return fract(sin(n)*43758.5453123);
+    return hashFloat(n);
 }
 
 float noise( in vec2 x )

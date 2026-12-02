@@ -21,6 +21,25 @@
 }
 */
 
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
 
 // Tokyo Demo Fest 2014, 7 Lines GLSL Graphics Compo entry.
 // Lemonade by Pentan (@c5h12)
@@ -70,7 +89,7 @@ void main(void) {
         for(int i = -3; i < 4; i++) {
             u = p + vec2(ivec2(i, j));
             v = u - q;
-            n += (fract(sin(dot(u, vec2(1.0,57.0)))*43758.5)*2.-1.) * exp(dot(v, v) * -1.0) * cos(dot(v, a) * 3.0);
+            n += (hashFloat(dot(u, vec2(1.0,57.0)))*2.-1.) * exp(dot(v, v) * -1.0) * cos(dot(v, a) * 3.0);
         }
     }
 #else

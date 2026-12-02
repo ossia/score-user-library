@@ -5,18 +5,7 @@
   ],
   "DESCRIPTION" : "Automatically converted from http:\/\/glslsandbox.com\/e#34057.0",
   "INPUTS" : [
-    {
-      "NAME" : "mouse",
-      "TYPE" : "point2D",
-      "MAX" : [
-        1,
-        1
-      ],
-      "MIN" : [
-        0,
-        0
-      ]
-    }
+
   ],
   "PASSES" : [
     {

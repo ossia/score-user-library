@@ -104,17 +104,7 @@
       		"DEFAULT" : 1.0,
       		"MAX" : 5.0,
       		"MIN" : 0.2
-    	},
-    	
-    	
-    	
-     {
-      "NAME" : "scale",
-      "TYPE" : "float",
-      "DEFAULT" : 1.0,
-      "MAX" : 10.0,
-      "MIN" : 0.0
-    }
+    	}
     	
      
 

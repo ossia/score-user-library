@@ -11,6 +11,25 @@
 }
 */
 
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
 
 /*
  * Original shader from: https://www.shadertoy.com/view/MsGyWK
@@ -37,7 +56,7 @@ precision mediump float;
 int MOD = 1;  // type of Perlin noise
 #define rot(a) mat2(cos(a),-sin(a),sin(a),cos(a))
 
-#define hash31(p) fract(sin(dot(p,vec3(127.1,311.7, 74.7)))*43758.5453123)
+#define hash31(p) hashFloat(dot(p,vec3(127.1,311.7, 74.7)))
 float noise3(vec3 p) {
     vec3 i = floor(p);
     vec3 f = fract(p); f = f*f*(3.-2.*f); // smoothstep

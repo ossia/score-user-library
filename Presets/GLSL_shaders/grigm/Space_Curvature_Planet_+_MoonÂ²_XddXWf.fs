@@ -32,12 +32,34 @@
       "TYPE" : "image"
     },
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "MIN": [0.0, 0.0],
+      "MAX": [1.0, 1.0],
+      "DEFAULT": [0.0, 0.0]
     }
   ]
 }
 */
+
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
 
 
 // Created by inigo quilez - iq/2015
@@ -56,7 +78,7 @@ vec3 fancyCube( sampler2D sam, in vec3 d, in float s, in float b )
 }
 
 
-vec2 hash( vec2 p ) { p=vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3))); return fract(sin(p)*43758.5453); }
+vec2 hash( vec2 p ) { p=vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3))); return hashFloat(p); }
 
 vec2 voronoi( in vec2 x )
 {
@@ -316,7 +338,7 @@ void main()
 	vec2 p = (-RENDERSIZE.xy +2.0*gl_FragCoord.xy) / RENDERSIZE.y;
 
     float zo = 1.0 + smoothstep( 5.0, 15.0, abs(TIME-48.0) );
-    float an = 3.0 + 0.05*TIME + 6.0*iMouse.x/RENDERSIZE.x;
+    float an = 3.0 + 0.05*TIME + 6.0*mouse.x;
     vec3 ro = zo*vec3( 2.0*cos(an), 1.0, 2.0*sin(an) );
     vec3 rt = vec3( 1.0, 0.0, 0.0 );
     mat3 cam = setCamera( ro, rt, 0.35 );

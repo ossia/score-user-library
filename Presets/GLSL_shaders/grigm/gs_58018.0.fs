@@ -11,6 +11,25 @@
 }
 */
 
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
 
 //ru.porn.com/videos/tushy-bubble-butt-gets-dpd-and-cant-get-바이러스enough-5301863// Colorful Voronoi
 // By: Brandon Fogerty
@@ -28,7 +47,7 @@ vec2 hash(vec2 p)
                     99.41, 88.48
                 );
 
-    return fract(sin(m*p) * 46738.29);
+    return hashFloat(m*p);
 }
 
 float voronoi(vec2 p)

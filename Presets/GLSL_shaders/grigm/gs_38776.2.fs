@@ -13,13 +13,6 @@
 		"MAX": 4.0
 	},
 	{
-		"NAME": "TIMELINE",
-		"TYPE": "float",
-		"DEFAULT": 0.5,
-		"MIN": -1.0,
-		"MAX": 1.0
-	},
-	{
 		"NAME": "count",
 		"TYPE": "float",
 		"DEFAULT": 32.0,

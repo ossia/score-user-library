@@ -149,7 +149,7 @@
 			"NAME": "autoClear",
 			"LABEL": "Auto Clear",
 			"TYPE": "bool",
-			"DEFAULT": 1.0
+			"DEFAULT": true
 		}
 	],
 	"PASSES": [

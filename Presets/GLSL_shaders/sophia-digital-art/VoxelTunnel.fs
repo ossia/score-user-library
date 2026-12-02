@@ -6,10 +6,6 @@
 	"DESCRIPTION": "",
 	"INPUTS": [
 		{
-			"NAME": "inputImage",
-			"TYPE" : "image"
-		},
-		{
 			"NAME": "iZoom",
 			"TYPE" : "float",
 			"MIN" : 0.0,
@@ -19,24 +15,24 @@
 		{
 			"NAME": "iSteps",
 			"TYPE" : "float",
-			"MIN" : 2.0,
-			"MAX" : 75.0,
-			"DEFAULT" : 19.0
+			"MIN" : 1.0,
+			"MAX" : 200.0,
+			"DEFAULT" : 100.0
 		},
 		{
-			"NAME" :"iMouse",
+			"NAME" :"mouse",
 			"TYPE" : "point2D",
-			"DEFAULT" : [0.0, 0.0],
-			"MAX" : [640.0, 480.0],
+			"DEFAULT" : [0.5, 0.5],
+			"MAX" : [1.0, 1.0],
 			"MIN" : [0.0, 0.0]
 		},
 		{
 			"NAME": "iColor", 
 			"TYPE" : "color", 
 			"DEFAULT" : [
-				0.9, 
-				0.6, 
-				0.0, 
+				1.0, 
+				1.0, 
+				1.0, 
 				1.0
 			]
 		}
@@ -100,7 +96,7 @@ void main(void)
     vec3 ta = vec3(0, 0, dt);
 
     ro.xy += path(ro.z);
-    ta.xy += path(ta.z);
+    ta.xy += path(ta.z) + (mouse - .5) * 5.;
 
     vec3 fwd = normalize(ta - ro);
     vec3 right = cross(fwd, vec3(0, 1, 0));
@@ -121,7 +117,7 @@ void main(void)
     vec3 side = drd * (rd * (p - ro) + .5);
 
     float t = 0., ri = 0.;
-    for (float i = 0.; i < 1.; i += .01) {
+    for (float i = 0.; i < iSteps * .01; i += .01) {
         ri = i;
 
         /*
@@ -149,5 +145,5 @@ void main(void)
     c.r += sin(TIME)*.2 + sin(p.z*.5 - TIME * 6.);// red rings
     c = mix(c, vec3(.2, .1, .2), 1. - exp(-.001*t*t));// fog
 
-    gl_FragColor = vec4(c, 1.0);
+    gl_FragColor = vec4(c * iColor.rgb, 1.0);
 }

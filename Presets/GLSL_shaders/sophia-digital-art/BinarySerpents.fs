@@ -4,10 +4,6 @@
   "DESCRIPTION": "https://www.shadertoy.com/view/MslGRH",
   "INPUTS": [
     {
-      "NAME": "iChannel0",
-      "TYPE": "image"
-    },
-    {
       "NAME": "iZoom",
       "TYPE": "float",
       "MIN": 0.0,
@@ -15,10 +11,10 @@
       "DEFAULT": 1.0
     },
     {
-      "NAME": "iMouse",
+      "NAME": "mouse",
       "TYPE": "point2D",
-      "DEFAULT": [0.0, 0.0],
-      "MAX": [640.0, 480.0],
+      "DEFAULT": [0.5, 0.5],
+      "MAX": [1.0, 1.0],
       "MIN": [0.0, 0.0]
     },
     {
@@ -29,13 +25,33 @@
   ]
 }
 */
+
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
 // https://www.shadertoy.com/view/MslGRH
 
 // With tweaks by PauloFalcao
 
 float BinarySerpentsTexture3D(vec3 n, float res){
   n = floor(n*res+.5);
-  return fract(sin((n.x+n.y*1e5+n.z*1e7)*1e-4)*1e5);
+  return hashFloat((n.x+n.y*1e5+n.z*1e7)*1e-4);
 }
 
 float BinarySerpentsmap( vec3 p ){
@@ -47,7 +63,7 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
 { fragColor = vec4(0., 0., 0., 1.);
    vec2 uv = iZoom * fragCoord.xy/RENDERSIZE.xy * 2.0 - 0.5;
   	 vec3 camPos = vec3(cos(TIME*0.3), sin(TIME*0.3), 1.5);
-    vec3 camTarget = vec3(0.0, 0.0, 0.0);
+    vec3 camTarget = vec3((mouse - 0.5) * 2.0, 0.0);
 
     vec3 camDir = normalize(camTarget-camPos);
     vec3 camUp  = normalize(vec3(0.0, 1.0, 0.0));

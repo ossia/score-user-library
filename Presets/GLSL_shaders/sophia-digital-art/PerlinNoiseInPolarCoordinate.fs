@@ -6,10 +6,6 @@
 	"DESCRIPTION": "",
 	"INPUTS": [
 		{
-			"NAME": "inputImage",
-			"TYPE" : "image"
-		},
-		{
 			"NAME": "iZoom",
 			"TYPE" : "float",
 			"MIN" : 0.0,
@@ -19,41 +15,71 @@
 		{
 			"NAME": "iSteps",
 			"TYPE" : "float",
-			"MIN" : 2.0,
-			"MAX" : 75.0,
-			"DEFAULT" : 19.0
+			"MIN" : 1.0,
+			"MAX" : 20.0,
+			"DEFAULT" : 10.0
 		},
 		{
-			"NAME" :"iMouse",
+			"NAME" :"mouse",
 			"TYPE" : "point2D",
-			"DEFAULT" : [0.0, 0.0],
-			"MAX" : [640.0, 480.0],
+			"DEFAULT" : [0.5, 0.5],
+			"MAX" : [1.0, 1.0],
 			"MIN" : [0.0, 0.0]
 		},
 		{
 			"NAME": "iColor", 
 			"TYPE" : "color", 
 			"DEFAULT" : [
-				0.9, 
-				0.6, 
-				0.0, 
+				1.0, 
+				1.0, 
+				1.0, 
 				1.0
 			]
 		}
 	]
 }
 */
+
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
+vec4 hashFloat(vec4 value, float salt)
+{
+  uvec4 bits = floatBitsToUint(value) ^ hashBits(uvec4(floatBitsToUint(salt)));
+  return vec4(hashBits(bits) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value, float salt) { return hashFloat(vec4(value, 0.0), salt).xyz; }
+vec2 hashFloat(vec2 value, float salt) { return hashFloat(vec4(value, 0.0, 0.0), salt).xy; }
+float hashFloat(float value, float salt) { return hashFloat(vec4(value), salt).x; }
+
 // https://www.shadertoy.com/view/ltGfRG
   #define PI 3.141592
 
 float random1(vec3 p){
-    return fract(sin(dot(p.xyz,vec3(12.9898,46.2346,78.233)))*43758.5453123)*2.0-1.0;
+    return hashFloat(dot(p.xyz,vec3(12.9898,46.2346,78.233)), 43758.5453123)*2.0-1.0;
 }
 float random2(vec3 p){
-    return fract(sin(dot(p.xyz,vec3(73.6134,21.6712,51.5781)))*51941.3781931)*2.0-1.0;
+    return hashFloat(dot(p.xyz,vec3(73.6134,21.6712,51.5781)), 51941.3781931)*2.0-1.0;
 }
 float random3(vec3 p){
-    return fract(sin(dot(p.xyz,vec3(39.1831,85.3813,16.2981)))*39183.4971731)*2.0-1.0;
+    return hashFloat(dot(p.xyz,vec3(39.1831,85.3813,16.2981)), 39183.4971731)*2.0-1.0;
 }
 float perlinNoise(vec3 p){
     vec3 i1=floor(p);    
@@ -88,7 +114,7 @@ float perlinNoise(vec3 p){
 float octavePerlinNoise(vec3 p){
 float value=0.0;
 float maxValue=0.0;
-for(float i=0.0;i<10.0;i++){
+for(float i=0.0;i<iSteps;i++){
     value+=pow(0.5,i)*perlinNoise(vec3(p.x*pow(2.0,i),p.y*pow(2.0,i),p.z*pow(2.0,i)));
     maxValue+=pow(0.5,i);
 }
@@ -103,9 +129,9 @@ vec3 polarCoordinate(vec3 p){
 } 
 void main(void)
 {
-   vec2 p = iZoom*(gl_FragCoord.xy*2.0 - RENDERSIZE.xy);// / min(RENDERSIZE.x,RENDERSIZE.y);   
+   vec2 p = iZoom*(gl_FragCoord.xy*2.0 - 2.0*mouse*RENDERSIZE.xy);// / min(RENDERSIZE.x,RENDERSIZE.y);   
     p*=0.5; 
     vec3 c=polarCoordinate(vec3(p,TIME));
     vec3 color=vec3(octavePerlinNoise(c))*vec3(p,1.0);
-    gl_FragColor=vec4(color,1.0);
+    gl_FragColor=vec4(color*iColor.rgb,1.0);
 }
