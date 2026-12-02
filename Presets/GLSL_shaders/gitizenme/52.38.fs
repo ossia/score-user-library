@@ -47,8 +47,8 @@
         },
         {
             "DEFAULT": [
-                0,
-                0
+                0.01,
+                0.01
             ],
             "LABEL": "timeScale",
             "MAX": [
@@ -77,10 +77,10 @@
                 1
             ],
             "MIN": [
-                1,
-                1,
-                1,
-                1
+                0,
+                0,
+                0,
+                0
             ],
             "NAME": "materialColor",
             "TYPE": "color"
@@ -100,10 +100,10 @@
                 1
             ],
             "MIN": [
-                1,
-                1,
-                1,
-                1
+                0,
+                0,
+                0,
+                0
             ],
             "NAME": "keyLightColor",
             "TYPE": "color"
