@@ -186,7 +186,7 @@ void main() {
 
     
     
-    vec4 color;
+    vec4 color = vec4(0.0);
     vec2 st = (gl_FragCoord.xy - 0.5 * RENDERSIZE.xy) / RENDERSIZE.y;
     
     

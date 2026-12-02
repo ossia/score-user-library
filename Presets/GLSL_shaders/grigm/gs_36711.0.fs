@@ -116,7 +116,7 @@ void main( void ) {
 	//vec4 wave02 = Wave(wavePos,ampMove/8.0, 1.0);
 	
 	
-	vec4 outCol;// = sphere01.a > 0.0 ? sphere01 : sky();
+	vec4 outCol = vec4(0.0);// = sphere01.a > 0.0 ? sphere01 : sky();
 	vec4 waves;
 	const float waveSpacing = 20.0;
 	const float numWaves = 30.0;
