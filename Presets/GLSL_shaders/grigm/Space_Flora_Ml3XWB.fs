@@ -11,18 +11,40 @@
   "DESCRIPTION" : "Automatically converted from https:\/\/www.shadertoy.com\/view\/Ml3XWB by zackpudil.  Space Maintenance 2.  Sometimes the sequel is better than the original.",
   "INPUTS" : [
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "MIN": [0.0, 0.0],
+      "MAX": [1.0, 1.0],
+      "DEFAULT": [0.0, 0.0]
     }
   ]
 }
 */
 
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
 
 float time = TIME;
 
 float hash(float n) {
-	return fract(sin(n)*43578.5453);
+	return hashFloat(n);
 }
 
 float noise(float n) {
@@ -57,14 +79,14 @@ vec3 bump(vec2 p, float e) {
 }
 
 float lde(vec2 p) {
-    if(iMouse.x <= 0.0) {
+    if((mouse * RENDERSIZE).x <= 0.0) {
         float c = floor(time);
         c = 3.14159*noise(time);
 
         p *= mat2(cos(c), sin(c), -sin(c), cos(c));
         p.y += 2.0*cos(time);
     } else {
-        p -= (-RENDERSIZE.xy + 2.0*iMouse.xy)/RENDERSIZE.y;
+        p -= (-RENDERSIZE.xy + 2.0*(mouse * RENDERSIZE))/RENDERSIZE.y;
     }
 	return length(p) - 0.005;
 }

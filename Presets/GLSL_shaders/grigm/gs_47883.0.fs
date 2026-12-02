@@ -5,22 +5,30 @@
     "GLSLSandbox"
   ],
   "INPUTS" : [
-    {
-      "NAME" : "mouse",
-      "TYPE" : "point2D",
-      "MAX" : [
-        1,
-        1
-      ],
-      "MIN" : [
-        0,
-        0
-      ]
-    }
+
   ],
   "DESCRIPTION" : "Automatically converted from http:\/\/glslsandbox.com\/e#47883.0"
 }
 */
+
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
 
 
 // The Universe Within - by Martijn Steinrucken aka BigWings 2018
@@ -56,7 +64,7 @@ precision mediump float;
 #define S(a, b, t) smoothstep(a, b, t)
 
 float N21(vec2 p) {
-	return fract(sin(p.x*123.+p.y*3456.)*3524.);
+	return hashFloat(p.x*123.+p.y*3456.);
 }
 
 vec2 N22(vec2 p) {
@@ -124,7 +132,6 @@ void main( void ) {
 
 	vec2 uv = ( gl_FragCoord.xy-.5*RENDERSIZE.xy) / RENDERSIZE.y;
 
-	float d = step(mouse.y, 0.);
 	
 	//if(uv.y<0.)
 	//	uv.y = abs(uv.y);

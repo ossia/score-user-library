@@ -11,6 +11,25 @@
 }
 */
 
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
 
 #ifdef GL_ES
 precision highp float;   /// iOS needs high?
@@ -23,11 +42,11 @@ precision highp float;   /// iOS needs high?
 // License Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported License.
 // Based on https://www.shadertoy.com/view/lscGRl
 
-#define N(h) fract(sin(vec4(6,9,1,0)*h) * 9e2)
+#define N(h) hashFloat(vec4(6,9,1,0)*h)
 
 void main(void)
 {
-  vec4 o; 
+  vec4 o = vec4(0.0);
   vec2 u = gl_FragCoord.xy/RENDERSIZE.y;
     
 // proper pixelate

@@ -22,13 +22,32 @@
 	]
 }*/
 
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
 float PI = 3.1415926;
 //#define CONSTRAINED_TO_CIRCLE //as opposed to filling the whole screen
 #define AA 1.0
 #define AA_SAMPS 64	
 
 //mmalex's random functions
-float srand(vec2 a) { return fract(sin(dot(a,vec2(1233.224,1743.335)))); }
+float srand(vec2 a) { return hashFloat(dot(a,vec2(1233.224,1743.335))); }
 vec2 rand(vec2 r) { return fract(3712.65*r+0.61432); }
 
 float easeWithSteps(float t, float steps)

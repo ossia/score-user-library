@@ -25,9 +25,9 @@
     {
       "NAME": "density",
       "TYPE": "float",
-      "DEFAULT": 1000,
-      "MIN": -900,
-      "MAX": 1800
+      "DEFAULT": 0.5,
+      "MIN": -0.5,
+      "MAX": 1.0
     },
     {
       "NAME": "rate",
@@ -74,6 +74,25 @@
   ]
 }*/
 
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
 ///////////////////////////////////////////
 // BitStreamer  by mojovideotech
 //
@@ -87,7 +106,7 @@
 ///////////////////////////////////////////
  
 float ranf(in float x) {
-    return fract(sin(x)*1e4);
+    return hashFloat(x);
 }
 
 float rant(in vec2 st) { 
@@ -111,9 +130,9 @@ void main() {
     vec2 off1 = vec2(offset1,0.);
     vec2 off2 = vec2(offset2,0.);
     vec3 color = vec3(0.);
-    color.r = pattern(st+off1,vel,0.5+density/RENDERSIZE.x);
-    color.g = pattern(st,vel,0.5+density/RENDERSIZE.x);
-    color.b = pattern(st-off2,vel,0.5+density/RENDERSIZE.x); 
+    color.r = pattern(st+off1,vel,0.5+density);
+    color.g = pattern(st,vel,0.5+density);
+    color.b = pattern(st-off2,vel,0.5+density); 
     color *= step(0.2,fpos.y);
 
     gl_FragColor = vec4(color,1.0);

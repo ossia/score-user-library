@@ -10,13 +10,39 @@
   ],
   "DESCRIPTION" : "Automatically converted from https:\/\/www.shadertoy.com\/view\/4tdSDX by otaviogood.  I had a lot of trouble getting the snow to look right. It's good enough, but it could still be better.",
   "INPUTS" : [
-    {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
-    }
+
   ]
 }
 */
+
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
+vec4 hashFloat(vec4 value, float salt)
+{
+  uvec4 bits = floatBitsToUint(value) ^ hashBits(uvec4(floatBitsToUint(salt)));
+  return vec4(hashBits(bits) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value, float salt) { return hashFloat(vec4(value, 0.0), salt).xyz; }
+vec2 hashFloat(vec2 value, float salt) { return hashFloat(vec4(value, 0.0, 0.0), salt).xy; }
+float hashFloat(float value, float salt) { return hashFloat(vec4(value), salt).x; }
 
 
 /*--------------------------------------------------------------------------------------
@@ -65,32 +91,32 @@ float v21(vec2 a)
 }
 float Hash11(float a)
 {
-    return fract(sin(a)*10403.9);
+    return hashFloat(a, 10403.9);
 }
 float Hash21(vec2 uv)
 {
     float f = uv.x + uv.y * 37.0;
-    return fract(sin(f)*104003.9);
+    return hashFloat(f, 104003.9);
 }
 vec2 Hash22(vec2 uv)
 {
     float f = uv.x + uv.y * 37.0;
-    return fract(cos(f)*vec2(10003.579, 37049.7));
+    return vec2(hashFloat(f, 10003.579), hashFloat(f, 37049.7));
 }
 vec2 Hash12(float f)
 {
-    return fract(cos(f)*vec2(10003.579, 37049.7));
+    return vec2(hashFloat(f, 10003.579), hashFloat(f, 37049.7));
 }
 // noise functions
 float Hash2d(vec2 uv)
 {
     float f = uv.x + uv.y * 37.0;
-    return fract(sin(f)*104003.9);
+    return hashFloat(f, 104003.9);
 }
 float Hash3d(vec3 uv)
 {
     float f = uv.x + uv.y * 37.0 + uv.z * 521.0;
-    return fract(sin(f)*110003.9);
+    return hashFloat(f, 110003.9);
 }
 float mixP(float f0, float f1, float a)
 {
@@ -449,8 +475,8 @@ vec3 RayTrace(in vec2 fragCoord )
 	camLookat=vec3(0,0,0);
 
     // debugging camera
-    float mx=-iMouse.x/RENDERSIZE.x*PI*2.0;
-	float my=iMouse.y/RENDERSIZE.y*3.14*0.95 + PI/2.0;
+    float mx=-0.0*PI*2.0;
+	float my=0.0*3.14*0.95 + PI/2.0;
 	camPos = vec3(cos(my)*cos(mx),sin(my),cos(my)*sin(mx))*5.0;
 #else
     // Do the camera fly-by animation and different scenes.

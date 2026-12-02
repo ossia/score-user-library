@@ -22,6 +22,25 @@
 }
 */
 
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
 
 //precision lowp float;
 
@@ -315,7 +334,7 @@ vec3 hsv(float h,float s,float v)
 
 float hash(vec2 uv)
 {
-	return clamp(fract(cos(uv.x+sin(uv.y))*12345.6789), pow(2., -16.), 1.-pow(2., -16.));
+	return clamp(hashFloat(uv.x+sin(uv.y)), pow(2., -16.), 1.-pow(2., -16.));
 }
 
 

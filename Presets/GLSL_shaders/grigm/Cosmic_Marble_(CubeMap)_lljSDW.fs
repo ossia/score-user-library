@@ -25,12 +25,34 @@
       "TYPE" : "cubemap"
     },
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "MIN": [0.0, 0.0],
+      "MAX": [1.0, 1.0],
+      "DEFAULT": [0.0, 0.0]
     }
   ]
 }
 */
+
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
 
 
 // a study on raymarching, soft-shadows, ao, etc
@@ -85,7 +107,7 @@ float opU( float d1, float d2 )
 }
 
 // noise func
-float hash( float n ) { return fract(sin(n)*753.5453123); }
+float hash( float n ) { return hashFloat(n); }
 float noise( in vec3 x )
 {
     vec3 p = floor(x);
@@ -319,7 +341,7 @@ void main() {
 
 
 	vec2 p = (-RENDERSIZE.xy + 2.0*gl_FragCoord.xy)/RENDERSIZE.y;
-    vec2 m = iMouse.xy/RENDERSIZE.xy;
+    vec2 m = mouse;
     
     // camera movement
     vec3 ro, ta;

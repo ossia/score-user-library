@@ -42,14 +42,6 @@
       "DEFAULT": 1,
       "MIN": 0,
       "MAX": 2
-    },
-    {
-      "NAME": "dir",
-      "TYPE": "point2D",
-      "DEFAULT": [
-        0,
-        0
-      ]
     }
   ]
 }*/

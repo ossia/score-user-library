@@ -18,6 +18,25 @@
 }
 */
 
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
 
 /*
 	Perspex Web Lattice
@@ -84,7 +103,7 @@ float n3D(vec3 p){
 	vec3 ip = floor(p); p -= ip; 
     vec4 h = vec4(0., s.yz, s.y + s.z) + dot(ip, s);
     p = p*p*(3. - 2.*p); //p *= p*p*(p*(p * 6. - 15.) + 10.);
-    h = mix(fract(sin(h)*43758.5453), fract(sin(h + s.x)*43758.5453), p.x);
+    h = mix(hashFloat(h), hashFloat(h + s.x), p.x);
     h.xy = mix(h.xz, h.yw, p.y);
     return mix(h.x, h.y, p.z); // Range: [0, 1].
 }

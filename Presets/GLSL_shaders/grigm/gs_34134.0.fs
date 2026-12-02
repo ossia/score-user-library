@@ -26,7 +26,8 @@
 			"MIN": 0.3,
 			"MAX": 8.0
 		},{
-			"NAME": "step",
+			"NAME": "steps",
+			"LABEL": "step",
 			"TYPE": "float",
 			"DEFAULT": 100,
 			"MIN": 2,
@@ -75,7 +76,7 @@ void main( void ) {
 	
 	vec2 a  = rot(abs(p), TIME*(speed/amplitude));
 	float m = max(a.x,a.y);
-	float s = stepped(m, step);
+	float s = stepped(m, steps);
 	float f = fract(-TIME*speed+repeat*s);
 	gl_FragColor += f * IMG_NORM_PIXEL(backbuffer,mod((isf_FragNormCoord),1.0)) + 0.1;
 	

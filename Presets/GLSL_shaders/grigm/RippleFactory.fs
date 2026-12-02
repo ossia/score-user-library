@@ -53,7 +53,7 @@
     },
         	{
       "MAX": 2.000,
-      "MIN": 0.001,
+      "MIN": 0.0,
       "DEFAULT":0.0,
       "NAME": "saturation",
       "TYPE": "float"

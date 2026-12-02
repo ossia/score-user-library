@@ -23,7 +23,7 @@ void main() {
 	vec4 fragCoordPos = gl_FragCoord;
 	
     float C,S, t=(TIME-11.)/1e3;
-    gl_FragColor-=gl_FragColor;
+    gl_FragColor = vec4(0.0);
     vec2 R = RENDERSIZE.xy, p;
 	fragCoordPos.xy = 6.3*(fragCoordPos.xy+fragCoordPos.xy-R)/R.y;
     

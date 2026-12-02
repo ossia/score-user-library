@@ -6,10 +6,6 @@
 	"DESCRIPTION": "",
 	"INPUTS": [
 		{
-			"NAME": "inputImage",
-			"TYPE" : "image"
-		},
-		{
 			"NAME": "iZoom",
 			"TYPE" : "float",
 			"MIN" : 0.0,
@@ -17,32 +13,45 @@
 			"DEFAULT" : 1.0
 		},
 		{
-			"NAME": "iSteps",
-			"TYPE" : "float",
-			"MIN" : 2.0,
-			"MAX" : 75.0,
-			"DEFAULT" : 19.0
-		},
-		{
-			"NAME" :"iMouse",
+			"NAME" :"mouse",
 			"TYPE" : "point2D",
-			"DEFAULT" : [0.0, 0.0],
-			"MAX" : [640.0, 480.0],
+			"DEFAULT" : [0.5, 0.5],
+			"MAX" : [1.0, 1.0],
 			"MIN" : [0.0, 0.0]
 		},
 		{
 			"NAME": "iColor", 
 			"TYPE" : "color", 
 			"DEFAULT" : [
-				0.9, 
-				0.6, 
-				0.0, 
+				1.0, 
+				1.0, 
+				1.0, 
 				1.0
 			]
 		}
 	]
 }
 */
+
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
 // https://www.shadertoy.com/view/lssGR7
 // fade to black
 const float TIME_INTR = 4.0;	// Intermission between in/out
@@ -61,7 +70,7 @@ mat3 m = mat3( 0.00,  0.80,  0.60,
               -0.60, -0.48,  0.64 );
 float hash( float n )
 {
-    return fract(sin(n)*43758.5453);
+    return hashFloat(n);
 }
 
 float noise( in vec3 x )
@@ -285,8 +294,8 @@ vec4 imageFunction(vec2 pos)
 void main(void)
 {
 	vec2 uv = iZoom * isf_FragNormCoord; 
-	uv.x -= 0.0;
-	uv.y -= 0.0;
+	uv.x -= mouse.x - 0.5;
+	uv.y -= mouse.y - 0.5;
 
     uv.x *= RENDERSIZE.x/ RENDERSIZE.y;	
 	vec4 res = imageFunction(uv);
@@ -294,5 +303,5 @@ void main(void)
 	color = (color+1.0)*0.5;	
 	color.w=1.0;
 
-	gl_FragColor = color;		
+	gl_FragColor = color * vec4(iColor.rgb, 1.0);		
 }

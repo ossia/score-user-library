@@ -6,14 +6,6 @@
 	"DESCRIPTION": "",
 	"INPUTS": [
 		{
-			"NAME": "inputImage",
-			"TYPE": "image"
-		},
-		{
-			"NAME": "blurAmount",
-			"TYPE": "float"
-		},
-		{
 			"NAME": "iZoom",
 			"TYPE" : "float",
 			"MIN" : 0.0,
@@ -23,30 +15,50 @@
 		{
 			"NAME": "iSteps",
 			"TYPE" : "float",
-			"MIN" : 2.0,
-			"MAX" : 75.0,
-			"DEFAULT" : 19.0
+			"MIN" : 1.0,
+			"MAX" : 44.0,
+			"DEFAULT" : 22.0
 		},
 		{
-			"NAME" :"iMouse",
+			"NAME" :"mouse",
 			"TYPE" : "point2D",
 			"DEFAULT" : [0.0, 0.0],
-			"MAX" : [640.0, 480.0],
+			"MAX" : [1.0, 1.0],
 			"MIN" : [0.0, 0.0]
 		},
 		{
 			"NAME": "iColor", 
 			"TYPE" : "color", 
 			"DEFAULT" : [
-				0.9, 
-				0.6, 
-				0.0, 
+				1.0, 
+				1.0, 
+				1.0, 
 				1.0
 			]
 		}
 	]
 }
 */
+
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
 // https://www.shadertoy.com/view/XdfXRj
 //Noise animation - 3D
 //by nimitz (twitter: @stormoid)
@@ -82,7 +94,7 @@ vec3 hash(vec3 p)
         dot(p, vec3(269.5, 183.3, 246.1)),
         dot(p, vec3(113.5, 271.9, 124.6)));
 
-    return -1.0 + 2.0*fract(sin(p)*43758.5453123);
+    return -1.0 + 2.0*hashFloat(p);
 }
 float noise(in vec3 p)
 {
@@ -165,7 +177,7 @@ vec4 raymarch( in vec3 ro, in vec3 rd )
 	vec4 sum = vec4(0);
 
 	float t = 2.1;
-	for(int i=0; i<STEPS; i++)
+	for(int i=0; i<iSteps; i++)
 	{
 		if( sum.a > 0.99 ) continue;
 
@@ -194,9 +206,9 @@ void main(void)
 	vec2 q = isf_FragNormCoord;
 	vec2 p = -1.0 + 2.0*q;
 	p.x *= RENDERSIZE.x/ RENDERSIZE.y*0.95;
-	vec2 mo = -1.0 + 2.0*iMouse.xy / RENDERSIZE.xy;
+	vec2 mo = -1.0 + 2.0*mouse;
 	mo.x += time*0.025;
-	p*= 2.5;
+	p*= 2.5 * iZoom;
 	
 	//camera
 	vec3 ro = 4.0*normalize(vec3(cos(2.75-3.0*mo.x), -mo.y, sin(2.75-3.0*mo.x)));
@@ -209,5 +221,5 @@ void main(void)
 	
 	vec4 col = raymarch(ro, rd);
 	    
-    gl_FragColor = vec4(col.rgb, 1.0);
+    gl_FragColor = vec4(col.rgb * iColor.rgb, 1.0);
 }

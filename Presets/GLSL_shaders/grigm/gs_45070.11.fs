@@ -8,6 +8,10 @@
     {
       "NAME" : "mouse",
       "TYPE" : "point2D",
+      "DEFAULT" : [
+        0.5,
+        0.5
+      ],
       "MAX" : [
         1,
         1
@@ -21,6 +25,25 @@
   "DESCRIPTION" : "Automatically converted from http:\/\/glslsandbox.com\/e#45070.11"
 }
 */
+
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
 
 
 //paint tunnel by @samloeschen
@@ -39,7 +62,7 @@ vec3 hash3( vec2 p ) {
     vec3 q = vec3( dot(p,vec2(127.1,311.7)), 
 				   dot(p,vec2(269.5,183.3)), 
 				   dot(p,vec2(419.2,371.9)) );
-	return fract(sin(q)*43758.5453);
+	return hashFloat(q);
 }
 
 
@@ -87,7 +110,7 @@ void main( void ) {
 	
 	vec2 point = isf_FragNormCoord;
 	//vec2 mouse = (mouse.xy - 0.5) * 0.1; mouse is kind of ugly?
-	vec2 center = vec2(0.5 - (sin(TIME * 0.5) * 0.05), 0.5 - (sin(TIME * 0.25) * 0.1));
+	vec2 center = vec2(0.5 - (sin(TIME * 0.5) * 0.05), 0.5 - (sin(TIME * 0.25) * 0.1)) + (mouse - 0.5);
 
 	//aspect ratio
 	float aspect = RENDERSIZE.x / RENDERSIZE.y;

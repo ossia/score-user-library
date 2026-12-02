@@ -25,8 +25,11 @@
       "TYPE" : "cubemap"
     },
         {
-            "NAME": "iMouse",
-            "TYPE": "point2D"
+            "NAME": "mouse",
+            "TYPE": "point2D",
+            "MIN": [0.0, 0.0],
+            "MAX": [1.0, 1.0],
+            "DEFAULT": [0.0, 0.0]
         }
     ],
     "PASSES": [
@@ -38,6 +41,25 @@
 }
 
 */
+
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
 
 
 #define MIN_FLOAT 1e-6
@@ -64,7 +86,7 @@ vec3 hash(vec3 x){
 			  dot(x,vec3(269.5,183.3,246.1)),
 			  dot(x,vec3(113.5,271.9,124.6)));
 
-	return fract(sin(x)*43758.5453123);
+	return hashFloat(x);
 }
 
 bool sphere_hit(const in Sphere sphere, const in Ray inray, float t_min, float t_max, inout HitRecord rec) {
@@ -128,7 +150,7 @@ float map(vec3 p){
 
 vec3 render(in vec2 fragCoord){
 	vec3 color = vec3(0.);
-    float a = (RENDERSIZE.x - iMouse.x) * .05;
+    float a = (RENDERSIZE.x - (mouse * RENDERSIZE).x) * .05;
     vec3 eye = vec3(4.5 * sin(a), 3., 4.5 * cos(a));
     vec3 viewDir = rayDirection(45., RENDERSIZE.xy, fragCoord);
     vec3 worldDir = viewMatrix(eye, vec3(0., 0., 0.), vec3(0., 1., 0.)) * viewDir;

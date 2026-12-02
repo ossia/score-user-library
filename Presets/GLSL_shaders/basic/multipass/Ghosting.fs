@@ -44,7 +44,7 @@
             "TYPE": "float"
         },
         {
-            "DEFAULT": 1,
+            "DEFAULT": true,
             "LABEL": "Additive Mode",
             "NAME": "uAdditive",
             "TYPE": "bool"

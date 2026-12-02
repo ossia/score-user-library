@@ -52,7 +52,7 @@
 	{
 		"NAME": "outAutoThreshold",
 		"TYPE": "bool",
-		"DEFAULT": 1
+		"DEFAULT": true
 	},
 	{
 		"NAME": "outThreshold",
@@ -89,9 +89,9 @@ float brightness(vec3 c)	{
 
 float minChannel (vec3 c)	{
 	float	tmpVal = c.r;
-	if (c.g > tmpVal)
+	if (c.g < tmpVal)
 		tmpVal = c.g;
-	if (c.b > tmpVal)
+	if (c.b < tmpVal)
 		tmpVal = c.b;
 	return tmpVal;
 }

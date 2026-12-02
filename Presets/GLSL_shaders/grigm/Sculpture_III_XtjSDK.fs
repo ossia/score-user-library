@@ -20,8 +20,11 @@
       "TYPE" : "image"
     },
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "MIN": [0.0, 0.0],
+      "MAX": [1.0, 1.0],
+      "DEFAULT": [0.0, 0.0]
     },
     {
 			"NAME": "speed",
@@ -76,6 +79,25 @@
 }
 */
 
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
 
 // Created by inigo quilez - iq/2015
 // License Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported License.
@@ -83,12 +105,12 @@
 
 float hash1( float n )
 {
-    return fract(sin(n)*43758.5453123);
+    return hashFloat(n);
 }
 
 float hash1( in vec2 f ) 
 { 
-    return fract(sin(f.x+131.1*f.y)*43758.5453123); 
+    return hashFloat(f.x+131.1*f.y); 
 }
 
 
@@ -192,7 +214,7 @@ void main()
 	vec2 q = isf_FragNormCoord;
 
     vec2 m = vec2(0.5);
-	if( iMouse.x>0.0 ) m = iMouse.xy/RENDERSIZE.xy;
+	if( (mouse * RENDERSIZE).x>0.0 ) m = mouse;
 
 
     

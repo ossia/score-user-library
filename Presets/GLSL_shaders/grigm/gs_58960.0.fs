@@ -11,6 +11,25 @@
 }
 */
 
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
 
 /*
  * Original shader from: https://www.shadertoy.com/view/wsGSRz
@@ -46,17 +65,17 @@ precision mediump float;
 
 float hash12(vec2 x)
 {
- 	return fract(sin(dot(x, vec2(42.2347, 43.4271))) * 342.324234);   
+ 	return hashFloat(dot(x, vec2(42.2347, 43.4271)));   
 }
 
 vec2 hash22(vec2 x)
 {
- 	return fract(sin(x * mat2x2(23.421, 24.4217, 25.3271, 27.2412)) * 342.324234);   
+ 	return hashFloat(x * mat2x2(23.421, 24.4217, 25.3271, 27.2412));   
 }
 
 vec3 hash33(vec3 x)
 {
- 	return fract(sin(x * mat3x3(23.421, 24.4217, 25.3271, 27.2412, 32.21731, 21.27641, 20.421, 27.4217, 22.3271)) * 342.324234);   
+ 	return hashFloat(x * mat3x3(23.421, 24.4217, 25.3271, 27.2412, 32.21731, 21.27641, 20.421, 27.4217, 22.3271));   
 }
 
 

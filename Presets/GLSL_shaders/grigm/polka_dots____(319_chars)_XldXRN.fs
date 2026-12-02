@@ -40,5 +40,5 @@ void main() {
     
     fragCoordPos.xy = 2.*fract(fragCoordPos.xy)-1.;                                            // dots
     fragCoordPos.y *= .866;
-	gl_FragColor += smoothstep(e,-e, length(fragCoordPos.xy)-.6) -gl_FragColor;
+	gl_FragColor = vec4(smoothstep(e,-e, length(fragCoordPos.xy)-.6));
 }

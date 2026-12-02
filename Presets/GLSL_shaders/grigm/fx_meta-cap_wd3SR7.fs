@@ -18,7 +18,7 @@
       
       "NAME" : "drawBack",
       "TYPE" : "bool",
-      "DEFAULT": 0
+      "DEFAULT": false
     },
     {
 			"NAME": "drawBackOpacity",
@@ -72,12 +72,31 @@
 }
 */
 
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
 
 const float PI = 3.14159265359;
 const float HALF_PI = 0.5*PI;
 const float TWO_PI = 2.0*PI;
 
-float hash(in float v) { return fract(sin(v)*43237.5324); }
+float hash(in float v) { return hashFloat(v); }
 vec3 hash3(in float v) { return vec3(hash(v), hash(v*99.), hash(v*9999.)); }
 
 float sphere(in vec3 p, in float r) { return length(p)-r; }

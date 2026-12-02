@@ -6,10 +6,6 @@
 	"DESCRIPTION": "",
 	"INPUTS": [
 		{
-			"NAME": "inputImage",
-			"TYPE" : "image"
-		},
-		{
 			"NAME": "iZoom",
 			"TYPE" : "float",
 			"MIN" : 0.0,
@@ -19,30 +15,50 @@
 		{
 			"NAME": "iSteps",
 			"TYPE" : "float",
-			"MIN" : 2.0,
-			"MAX" : 75.0,
-			"DEFAULT" : 19.0
+			"MIN" : 1.0,
+			"MAX" : 40.0,
+			"DEFAULT" : 20.0
 		},
 		{
-			"NAME" :"iMouse",
+			"NAME" :"mouse",
 			"TYPE" : "point2D",
-			"DEFAULT" : [0.0, 0.0],
-			"MAX" : [640.0, 480.0],
+			"DEFAULT" : [0.5, 0.5],
+			"MAX" : [1.0, 1.0],
 			"MIN" : [0.0, 0.0]
 		},
 		{
 			"NAME": "iColor", 
 			"TYPE" : "color", 
 			"DEFAULT" : [
-				0.9, 
-				0.6, 
-				0.0, 
+				1.0, 
+				1.0, 
+				1.0, 
 				1.0
 			]
 		}
 	]
 }
 */
+
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
 // https://www.shadertoy.com/view/XtX3DH
 //Oblivion by nimitz (twitter: @stormoid)
 
@@ -64,7 +80,7 @@
 #define VOLSTEPS 20
 
 
-float hash(in float n){ return fract(sin(n)*43758.5453); }
+float hash(in float n){ return hashFloat(n); }
 mat2 mm2(in float a){float c = cos(a), s = sin(a);return mat2(c,-s,s,c);}
 
 float tri(in float x){return abs(fract(x)-.5);}
@@ -130,7 +146,7 @@ vec4 marchVol( in vec3 ro, in vec3 rd )
     vec4 rz = vec4(0);
 
     float t = 0.3;
-    for(int i=0; i<VOLSTEPS; i++)
+    for(int i=0; i<iSteps; i++)
     {
         if(rz.a > 0.99)break;
 
@@ -184,7 +200,7 @@ float triNoise2d(in vec2 p)
 
 void main(void)
 {   
-    vec2 p = isf_FragNormCoord-0.5;
+    vec2 p = (isf_FragNormCoord-mouse)*iZoom;
     p.x*=RENDERSIZE.x/RENDERSIZE.y;
     p += vec2(hash(time),hash(time+1.))*0.008;
     float dz = sin(time*ROTSPEED)*8.+1.;
@@ -215,5 +231,5 @@ void main(void)
     col.rgb += flick*(step(mod(time*1.5,3.2),0.2))*.4;
     
  
-    gl_FragColor = vec4( col.rgb, 1.0 );
+    gl_FragColor = vec4( col.rgb * iColor.rgb, 1.0 );
 }

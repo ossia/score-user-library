@@ -117,6 +117,25 @@
 }
 */
 
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
 
 //Auroras by nimitz 2017 (twitter: @stormoid)
 
@@ -172,7 +191,7 @@ float triNoise2d(in vec2 p, float spd)
     return clamp(1./pow(rz*29., 1.3),0.,.55);
 }
 
-float hash21(in vec2 n){ return fract(sin(dot(n, vec2(12.9898, 4.1414))) * 43758.5453); }
+float hash21(in vec2 n){ return hashFloat(dot(n, vec2(12.9898, 4.1414))); }
 vec4 aurora(vec3 ro, vec3 rd)
 {
     vec4 col = vec4(0);

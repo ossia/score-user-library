@@ -50,10 +50,10 @@ vec2 m; // mouse
 
 
 float hash(vec2 uv)
-{	return IMG_NORM_PIXEL(inputImage,mod(.5*m.y*uv*RENDERSIZE.y/IMG_SIZE(inputImage).xy,1.0)).r; }
+{	return IMG_NORM_PIXEL(inputImage,mod(.5*m*uv*RENDERSIZE.y/IMG_SIZE(inputImage).xy,1.0)).r; }
 
 vec3 hashRGB(vec2 uv)
-{	return IMG_NORM_PIXEL(inputImage,mod(.5*m.y*uv*RENDERSIZE.y/IMG_SIZE(inputImage).xy,1.0)).rgb; }
+{	return IMG_NORM_PIXEL(inputImage,mod(.5*m*uv*RENDERSIZE.y/IMG_SIZE(inputImage).xy,1.0)).rgb; }
 
 mat2 rot(float a)	{ return mat2(cos(a), -sin(a), sin(a), cos(a)); }
 	   

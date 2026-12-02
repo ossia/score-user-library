@@ -22,6 +22,25 @@
 }
 */
 
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
 
 //some ugly clouds
 //testing just the godrays, 
@@ -37,7 +56,7 @@ mat2 m = mat2( 0.90,  0.110, -0.70,  1.00 );
 
 float hash( float n )
 {
-    return fract(sin(n)*758.5453);
+    return hashFloat(n);
 }
 
 float noise( in vec3 x )
@@ -128,7 +147,7 @@ void main( void ) {
 		gg=1.0-pow(gg,0.2);
 		if(i<50 )
 		{
-			gg*=1.0-clamp(0.0,q*9.0,1.0);
+			gg*=1.0-clamp(q*9.0,0.0,1.0);
 			//continue;
 		}
 		

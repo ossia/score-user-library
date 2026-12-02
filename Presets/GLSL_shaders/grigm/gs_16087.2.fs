@@ -58,7 +58,7 @@ void main( void ) {
 
 	vec2 p = ( isf_FragNormCoord ) - 0.5;
 	
-	vec4 color;
+	vec4 color = vec4(0.0);
 	
 	for (float i = 0.0; i < iter; i++)
 	{

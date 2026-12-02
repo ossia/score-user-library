@@ -16,12 +16,34 @@
   "DESCRIPTION" : "Automatically converted from https:\/\/www.shadertoy.com\/view\/Ml3XWX by TambakoJaguar.  A 3D, not really realistic but artistic presentation of falling snow... Please tell me what you think! :)\nUse the mouse to rotate around.\nI know if could be optimized to be faster...",
   "INPUTS" : [
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "MIN": [0.0, 0.0],
+      "MAX": [1.0, 1.0],
+      "DEFAULT": [0.0, 0.0]
     }
   ]
 }
 */
+
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
 
 
 /*
@@ -75,7 +97,7 @@ vec2 rotateVec(vec2 vect, float angle)
 // 1D hash function
 float hash(float n)
 {
-    return fract(sin(n)*753.5453123);
+    return hashFloat(n);
 }
 
 // From https://www.shadertoy.com/view/4sfGzS
@@ -225,10 +247,10 @@ const float aym = 1.5;
 void setCamera()
 {
    vec2 iMouse2;
-   if (iMouse.x==0. && iMouse.y==0.)
+   if ((mouse * RENDERSIZE).x==0. && (mouse * RENDERSIZE).y==0.)
       iMouse2 = vec2(0.5, 0.5);
    else
-      iMouse2 = iMouse.xy/RENDERSIZE.xy;
+      iMouse2 = mouse;
    
    campos = vec3(8.5, 0., 0.);
    campos.xy = rotateVec(campos.xy, -iMouse2.y*aym + aym*0.5);

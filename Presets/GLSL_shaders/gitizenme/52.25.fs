@@ -69,72 +69,6 @@
         {
             "DEFAULT": [
                 1,
-                0,
-                0.01568627450980392,
-                1
-            ],
-            "LABEL": "Ball 1 Color",
-            "NAME": "ball1Color",
-            "TYPE": "color"
-        },
-        {
-            "DEFAULT": [
-                0,
-                0,
-                1,
-                1
-            ],
-            "LABEL": "Ball 2 Color",
-            "NAME": "ball2Color",
-            "TYPE": "color"
-        },
-        {
-            "DEFAULT": [
-                0,
-                1,
-                0,
-                1
-            ],
-            "LABEL": "Ball 3 Color",
-            "NAME": "ball3Color",
-            "TYPE": "color"
-        },
-        {
-            "DEFAULT": [
-                1,
-                0.6666666666666666,
-                0,
-                1
-            ],
-            "LABEL": "Ball 4 Color",
-            "NAME": "ball4Color",
-            "TYPE": "color"
-        },
-        {
-            "DEFAULT": [
-                1,
-                0,
-                1,
-                1
-            ],
-            "LABEL": "Ball 5 Color",
-            "NAME": "ball5Color",
-            "TYPE": "color"
-        },
-        {
-            "DEFAULT": [
-                0.3333333333333333,
-                1,
-                1,
-                1
-            ],
-            "LABEL": "Ball 6 Color",
-            "NAME": "ball6Color",
-            "TYPE": "color"
-        },
-        {
-            "DEFAULT": [
-                1,
                 1,
                 1,
                 1
@@ -307,12 +241,12 @@ vec4 sceneSDF(vec3 samplePoint) {
     samplePoint = pointRotation * samplePoint;
 
     float ball1 = sphereSDF(samplePoint - vec3(ballOffset, 0.0, 0.0), ballRadius1);
-    vec4 balls = vec4(ball1Color.rgb, ball1);
-    balls = unionSDF(balls, vec4(ball2Color.rgb, sphereSDF(samplePoint + vec3(ballOffset, 0.0, 0.0), ballRadius2)));
-    balls = unionSDF(balls, vec4(ball3Color.rgb, sphereSDF(samplePoint - vec3(0.0, ballOffset, 0.0), ballRadius3)));
-    balls = unionSDF(balls, vec4(ball4Color.rgb, sphereSDF(samplePoint + vec3(0.0, ballOffset, 0.0), ballRadius4)));
-    balls = unionSDF(balls, vec4(ball5Color.rgb, sphereSDF(samplePoint - vec3(0.0, 0.0, ballOffset), ballRadius5)));
-    balls = unionSDF(balls, vec4(ball6Color.rgb, sphereSDF(samplePoint + vec3(0.0, 0.0, ballOffset), ballRadius6)));
+    vec4 balls = vec4(vec3(1, 0, 0.01568627450980392), ball1);
+    balls = unionSDF(balls, vec4(vec3(0, 0, 1), sphereSDF(samplePoint + vec3(ballOffset, 0.0, 0.0), ballRadius2)));
+    balls = unionSDF(balls, vec4(vec3(0, 1, 0), sphereSDF(samplePoint - vec3(0.0, ballOffset, 0.0), ballRadius3)));
+    balls = unionSDF(balls, vec4(vec3(1, 0.6666666666666666, 0), sphereSDF(samplePoint + vec3(0.0, ballOffset, 0.0), ballRadius4)));
+    balls = unionSDF(balls, vec4(vec3(1, 0, 1), sphereSDF(samplePoint - vec3(0.0, 0.0, ballOffset), ballRadius5)));
+    balls = unionSDF(balls, vec4(vec3(0.3333333333333333, 1, 1), sphereSDF(samplePoint + vec3(0.0, 0.0, ballOffset), ballRadius6)));
     
     return unionSDF(plane, balls);
     //return balls;
@@ -483,7 +417,7 @@ void main() {
     
     vec3 worldDir = viewToWorld * viewDir;
     
-    vec4 dColor = ball1Color;
+    vec4 dColor = vec4(1, 0, 0.01568627450980392, 1);
     float dist = raymarch(eye, worldDir, MIN_DIST, MAX_DIST, dColor);
     
     vec3 p = eye + dist * worldDir;

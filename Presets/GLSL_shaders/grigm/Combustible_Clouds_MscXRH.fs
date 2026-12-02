@@ -104,6 +104,25 @@
 }
 */
 
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
 
 /*
 
@@ -268,7 +287,7 @@ void main()
     // light directional and be done with it, but giving it some point-like qualities 
     // makes it a little more interesting. You could also rotate it in sync with the 
     // camera, like a light beam from a flying vehicle.
-    vec3 lp = vec3( sunPosX, sunPosY, 6.0);
+    vec3 lp = vec3( sunPosX, sunPosY, sunPosZ);
     //lp.xz = lp.xz*rM;
     lp += ro;
     
@@ -282,7 +301,7 @@ void main()
     // Randomizing the direction.
     rd = (rd + (hash33(rd.zyx)*0.004-0.002)); 
     // Randomizing the length also. 
-    rd *= (1. + fract(sin(dot(vec3(7, 157, 113), rd.zyx))*43758.5453)*0.04-0.02);  
+    rd *= (1. + hashFloat(dot(vec3(7, 157, 113), rd.zyx))*0.04-0.02);  
     
     //rd = rd*.5 + normalize(rd)*.5;    
     

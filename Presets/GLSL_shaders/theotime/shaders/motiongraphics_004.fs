@@ -107,7 +107,7 @@ void main() {
     // then, animate some values
     float sphere_radius = .3;
     vec2 ellipse_scale = vec2(1., 2.);
-    float mask;
+    float mask = 0.;
     for (float a = -pi_half; a < pi_half; a += samples_dx) {
         vec2 pos = vec2(
             cos(pi * .25 + 2. * a + t_pi) * position_x,

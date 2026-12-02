@@ -17,8 +17,11 @@
       "TYPE" : "image"
     },
         {
-            "NAME": "iMouse",
-            "TYPE": "point2D"
+            "NAME": "mouse",
+            "TYPE": "point2D",
+            "MIN": [0.0, 0.0],
+            "MAX": [1.0, 1.0],
+            "DEFAULT": [0.0, 0.0]
         }
     ]
 }
@@ -59,7 +62,7 @@ void main() {
 
     // Normalized pixel coordinates (from 0 to 1)
     vec2 uv = isf_FragNormCoord*2.0 - vec2(1.0,1.0);
-    vec2 mouse = iMouse.xy/RENDERSIZE.xy*2.0 - vec2(1.0,1.0);
+    vec2 mouse = mouse*2.0 - vec2(1.0,1.0);
     
     float m = dot(uv, mouse) *4.0;
     float n = floor(m);

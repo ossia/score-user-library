@@ -10,8 +10,20 @@
   "DESCRIPTION" : "Automatically converted from https:\/\/ww1.shadertoy.com\/view\/WtfSR8 by mosaic.  Variety of transforms on the coordinate system (uv)\nBonus effect: click & drag\n\nOriginal triangle pattern from https:\/\/www.shadertoy.com\/view\/ltjGWt",
   "INPUTS" : [
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "DEFAULT" : [
+        0.5,
+        0.5
+      ],
+      "MIN" : [
+        0,
+        0
+      ],
+      "MAX" : [
+        1,
+        1
+      ]
     }
   ]
 }
@@ -40,6 +52,7 @@ void main() {
 
 
 	vec2 uv = (gl_FragCoord.xy-.5*RENDERSIZE.xy) / RENDERSIZE.y; // Aspect Ratio adjustment
+	uv -= (mouse - .5) * RENDERSIZE.xy / RENDERSIZE.y;
     
     //if (iMouse.z <= 0.){
     

@@ -6,10 +6,6 @@
 	"DESCRIPTION": "",
 	"INPUTS": [
 		{
-			"NAME": "inputImage",
-			"TYPE" : "image"
-		},
-		{
 			"NAME": "iZoom",
 			"TYPE" : "float",
 			"MIN" : 0.0,
@@ -19,30 +15,50 @@
 		{
 			"NAME": "iSteps",
 			"TYPE" : "float",
-			"MIN" : 2.0,
-			"MAX" : 75.0,
-			"DEFAULT" : 19.0
+			"MIN" : 1.0,
+			"MAX" : 200.0,
+			"DEFAULT" : 100.0
 		},
 		{
-			"NAME" :"iMouse",
+			"NAME" :"mouse",
 			"TYPE" : "point2D",
-			"DEFAULT" : [0.0, 0.0],
-			"MAX" : [640.0, 480.0],
+			"DEFAULT" : [0.5, 0.5],
+			"MAX" : [1.0, 1.0],
 			"MIN" : [0.0, 0.0]
 		},
 		{
 			"NAME": "iColor", 
 			"TYPE" : "color", 
 			"DEFAULT" : [
-				0.9, 
-				0.6, 
-				0.0, 
+				1.0, 
+				1.0, 
+				1.0, 
 				1.0
 			]
 		}
 	]
 }
 */
+
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
 // https://www.shadertoy.com/view/MdyfRV
 // @lsdlive
 // CC-BY-NC-SA
@@ -132,7 +148,7 @@ vec3 hash(vec3 p) // replace this by something better
         dot(p, vec3(269.5, 183.3, 246.1)),
         dot(p, vec3(113.5, 271.9, 124.6)));
 
-    return -1.0 + 2.0*fract(sin(p)*43758.5453123);
+    return -1.0 + 2.0*hashFloat(p);
 }
 
 float noise(in vec3 p)
@@ -170,13 +186,13 @@ float fbm(vec3 p) {
 void main(void)
 {
     vec2 uv = iZoom * isf_FragNormCoord; 
-    vec3 ro = vec3(0, 0, -5.);//-nsin(TIME)*8.
+    vec3 ro = vec3((.5 - mouse) * 5., -5.);//-nsin(TIME)*8.
     vec3 rd = normalize(vec3(uv, 1));
 
     vec3 p;
     float t = 0.;
     float maxt = 30.;
-    for (float i = 0.; i < 1.; i += .01) {
+    for (float i = 0.; i < iSteps * .01; i += .01) {
         p = ro + rd * t;
         float d = de(p);
         if (d < .001 || t > maxt) break;
@@ -210,6 +226,6 @@ void main(void)
     col = pow(col, vec3(.8));
     col *= .8;
 
-    gl_FragColor = vec4(col, 1.0);
+    gl_FragColor = vec4(col * iColor.rgb, 1.0);
     
 }

@@ -9,10 +9,6 @@
     },
     "INPUTS": [
         {
-            "NAME": "iMouse",
-            "TYPE": "point2D"
-        },
-        {
             "NAME": "reset",
             "TYPE": "event"
         }
@@ -29,6 +25,35 @@
 }
 
 */
+
+uvec4 hashBits(uvec4 bits)
+{
+  bits ^= bits >> 16u;
+  bits *= 0x7feb352du;
+  bits ^= bits >> 15u;
+  bits *= 0x846ca68bu;
+  bits ^= bits >> 16u;
+  return bits;
+}
+
+vec4 hashFloat(vec4 value)
+{
+  return vec4(hashBits(floatBitsToUint(value)) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value) { return hashFloat(vec4(value, 0.0)).xyz; }
+vec2 hashFloat(vec2 value) { return hashFloat(vec4(value, 0.0, 0.0)).xy; }
+float hashFloat(float value) { return hashFloat(vec4(value)).x; }
+
+vec4 hashFloat(vec4 value, float salt)
+{
+  uvec4 bits = floatBitsToUint(value) ^ hashBits(uvec4(floatBitsToUint(salt)));
+  return vec4(hashBits(bits) >> 8u) / 16777216.0;
+}
+
+vec3 hashFloat(vec3 value, float salt) { return hashFloat(vec4(value, 0.0), salt).xyz; }
+vec2 hashFloat(vec2 value, float salt) { return hashFloat(vec4(value, 0.0, 0.0), salt).xy; }
+float hashFloat(float value, float salt) { return hashFloat(vec4(value), salt).x; }
 
 
 #define S 13
@@ -88,7 +113,7 @@ void main() {
 	if (PASSINDEX == 0)	{
 	    vec2 uv = isf_FragNormCoord;
 	    if(FRAMEINDEX <= 1 || reset || IMG_THIS_PIXEL(BufferA).a == 0.0) {
-	        bool alive = fract(sin(gl_FragCoord.x) * cos(gl_FragCoord.y) * 43758.5453123) < .22;
+	        bool alive = hashFloat(gl_FragCoord.x, gl_FragCoord.y) < .22;
 	        gl_FragColor = vec4(0., 0., 0., alive ? 1. : .5);
 	    } else {
 	        gl_FragColor = solu(gl_FragCoord.xy, uv);
