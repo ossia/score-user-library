@@ -274,6 +274,7 @@ Script {
     property real lastSentH: 0
     property real prevOpacity: -1
     property real prevWriteOn: -1
+    property string prevColor: ""
     property string prevText: ""
     property real elapsed: 0
     property real lastTickMs: 0
@@ -373,7 +374,9 @@ Script {
         };
         if (root.prevText)
             vals.text = root.prevText;
-        if (colorOverride.value && colorOverride.value.w > 0)
+        // The Colour port fill takes the colour of the Color inlet, which
+        // holds a colour (r, g, b, a); the other fills leave it alone.
+        if (root.renderState.fillType === "port" && colorOverride.value)
             vals.colorOverride = colorOverride.value;
         return vals;
     }
@@ -443,6 +446,11 @@ Script {
         }
         if (writeOn.value !== root.prevWriteOn) {
             root.prevWriteOn = writeOn.value;
+            changed = true;
+        }
+        var color = String(colorOverride.value);
+        if (color !== root.prevColor) {
+            root.prevColor = color;
             changed = true;
         }
         if (textStyleIn.value !== undefined && textStyleIn.value !== null) {

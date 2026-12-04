@@ -281,12 +281,13 @@ Score.ScriptUI {
                                 }
                                 S.SCombo {
                                     Layout.fillWidth: true
-                                    readonly property var options: ["solid", "linearGradient", "radialGradient", "texture"]
-                                    model: ["Solid", "Linear gradient", "Radial gradient", "Texture"]
+                                    readonly property var options: ["solid", "linearGradient", "radialGradient", "texture", "port"]
+                                    model: ["Solid", "Linear gradient", "Radial gradient", "Texture", "Colour port"]
                                     currentIndex: Math.max(0, options.indexOf(root.sty("fillType", "solid")))
                                     onActivated: root.setAndSave("fillType", options[currentIndex], "Change fill type")
-                                    ToolTip.visible: hovered && currentIndex === 3
-                                    ToolTip.text: "Texture uses the Fill Texture inlet."
+                                    ToolTip.visible: hovered && currentIndex >= 3
+                                    ToolTip.text: currentIndex === 3 ? "Texture uses the Fill Texture inlet."
+                                                                     : "Colour port uses the Color inlet."
                                 }
                             }
                             S.SColorRow {

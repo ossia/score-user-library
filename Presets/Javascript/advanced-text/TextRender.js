@@ -979,12 +979,12 @@ function paintText(ctx, w, h, state, inlet, texItem, ascentOf) {
     // Fill style
     var fillStyle;
     var gradScope = s.gradientScope || "fullText";
-    var hasColorOverride = inlet.colorOverride && inlet.colorOverride.w > 0;
+    var hasColorOverride = !!inlet.colorOverride;
     if (hasColorOverride) {
         var co = inlet.colorOverride;
-        fillStyle = "rgba(" + Math.round(co.x*255) + ","
-            + Math.round(co.y*255) + "," + Math.round(co.z*255)
-            + "," + co.w + ")";
+        fillStyle = "rgba(" + Math.round(co.r*255) + ","
+            + Math.round(co.g*255) + "," + Math.round(co.b*255)
+            + "," + co.a + ")";
     } else if ((s.fillType === "linearGradient" || s.fillType === "radialGradient")
                && gradScope === "fullText") {
         fillStyle = createScopedGradient(ctx, s, bx, by, blockW, blockH);
