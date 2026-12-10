@@ -1,5 +1,5 @@
 /*{
-  "DESCRIPTION": "Layer slabs: splits a volume into N images for N stacked transparent (additive) screens, laid out side by side (or in a grid) in one frame, so a multi-output Window can send each tile to its screen. Screen k shows the slab of the volume around its depth, projected straight along the stack axis (orthographic, like a swept-volume display: every member of the audience sees the content where it physically is). Depth blending: a point between two screens is shared by both, with weights that always add up to 1, so brightness stays constant as content moves in depth (depth-fused 3D, Suyama et al. 2004). Crossfade 0 puts every point on its nearest screen only; 1 blends linearly between neighbouring screens; in between, only points near the middle of the gap are shared. Combine: Sum adds the emission of the slab (premultiplied colour, scaled by Gain: glowing smoke), Maximum keeps its brightest point (crisp strokes). The volume is drawn emissive on black: black is transparent on additive screens. Tiles are numbered from the front (screen nearest the audience, at depth 0 of the stack axis) unless Back first. Show divider draws thin lines between tiles while aligning.",
+  "DESCRIPTION": "Layer slabs: splits a volume into N images for N stacked transparent (additive) screens, laid out side by side (or in a grid) in one frame, so a multi-output Window can send each tile to its screen. Screen k shows the slab of the volume around its depth, projected straight along the stack axis (orthographic, like a swept-volume display: every member of the audience sees the content where it physically is). Depth blending: a point between two screens is shared by both, with weights that always add up to 1, so brightness stays constant as content moves in depth (depth-fused 3D, Suyama et al. 2004). Crossfade 0 puts every point on its nearest screen only; 1 blends linearly between neighbouring screens; in between, only points near the middle of the gap are shared. Combine: Sum adds the emission of the slab (premultiplied colour, scaled by Gain: glowing smoke), Maximum keeps its brightest point (crisp strokes). The volume is drawn emissive on black: black is transparent on additive screens. Tiles are numbered from the front (screen nearest the audience, at depth 0 of the stack axis) unless Back first. Screen transmittance: the fraction of light a screen lets through (measure it); screen k is brightened by 1 / transmittance^k so content keeps its brightness seen through the screens in front. Show divider draws thin lines between tiles while aligning.",
   "CREDIT": "ossia 3D catalog",
   "ISFVSN": "2.0",
   "CATEGORIES": ["3D-VIEWER"],
@@ -16,6 +16,7 @@
     { "NAME": "gain", "TYPE": "float", "LABEL": "Gain", "DEFAULT": 1.0, "MIN": 0.0, "MAX": 20.0 },
     { "NAME": "front", "TYPE": "float", "LABEL": "Stack front (volume depth)", "DEFAULT": 0.0, "MIN": 0.0, "MAX": 1.0 },
     { "NAME": "back", "TYPE": "float", "LABEL": "Stack back (volume depth)", "DEFAULT": 1.0, "MIN": 0.0, "MAX": 1.0 },
+    { "NAME": "transmittance", "TYPE": "float", "LABEL": "Screen transmittance (1 = none lost)", "DEFAULT": 1.0, "MIN": 0.1, "MAX": 1.0 },
     { "NAME": "showDivider", "TYPE": "bool", "LABEL": "Show divider", "DEFAULT": false }
   ]
 }*/
@@ -75,7 +76,8 @@ void main()
     }
     // Sum: the slab's emission per unit depth (one screen gap = 1).
     vec3 col = combine == 0 ? sum * ds : peak;
-    col *= gain;
+    // Light from screen k passes through the k screens in front of it.
+    col *= gain * pow(transmittance, -float(k));
 
     if(showDivider)
     {
