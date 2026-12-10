@@ -12,7 +12,7 @@
     { "NAME": "flipX", "TYPE": "bool", "LABEL": "Mirror tiles horizontally", "DEFAULT": false },
     { "NAME": "crossfade", "TYPE": "float", "LABEL": "Crossfade (0 nearest, 1 linear)", "DEFAULT": 0.6, "MIN": 0.0, "MAX": 1.0 },
     { "NAME": "combine", "TYPE": "long", "LABEL": "Combine", "DEFAULT": 0, "VALUES": [0, 1], "LABELS": ["Sum (glow)", "Maximum (crisp)"] },
-    { "NAME": "samples", "TYPE": "long", "LABEL": "Samples per screen", "DEFAULT": 16, "MIN": 1, "MAX": 128 },
+    { "NAME": "samples", "TYPE": "long", "LABEL": "Samples per screen", "DEFAULT": 48, "MIN": 1, "MAX": 128 },
     { "NAME": "gain", "TYPE": "float", "LABEL": "Gain", "DEFAULT": 1.0, "MIN": 0.0, "MAX": 20.0 },
     { "NAME": "front", "TYPE": "float", "LABEL": "Stack front (volume depth)", "DEFAULT": 0.0, "MIN": 0.0, "MAX": 1.0 },
     { "NAME": "back", "TYPE": "float", "LABEL": "Stack back (volume depth)", "DEFAULT": 1.0, "MIN": 0.0, "MAX": 1.0 },
