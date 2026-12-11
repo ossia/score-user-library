@@ -40,12 +40,9 @@
 
 uvec4 hashBits(uvec4 bits)
 {
-  bits ^= bits >> 16u;
-  bits *= 0x7feb352du;
-  bits ^= bits >> 15u;
-  bits *= 0x846ca68bu;
-  bits ^= bits >> 16u;
-  return bits;
+  bits = (bits ^ (bits >> 16u)) * 0xe00332d3u;
+  bits = (bits ^ (bits >> 15u)) * 0x549a3597u;
+  return bits ^ (bits >> 15u);
 }
 
 vec4 hashFloat(vec4 value)

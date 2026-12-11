@@ -418,12 +418,9 @@ float dh_luma(vec3 rgb)
 // Hash helpers (not cryptographic).
 uvec4 dh_hashBits(uvec4 bits)
 {
-    bits ^= bits >> 16u;
-    bits *= 0x7feb352du;
-    bits ^= bits >> 15u;
-    bits *= 0x846ca68bu;
-    bits ^= bits >> 16u;
-    return bits;
+    bits = (bits ^ (bits >> 16u)) * 0xe00332d3u;
+    bits = (bits ^ (bits >> 15u)) * 0x549a3597u;
+    return bits ^ (bits >> 15u);
 }
 
 float dh_hash11(float x)
