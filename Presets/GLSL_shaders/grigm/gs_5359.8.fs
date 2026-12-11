@@ -198,8 +198,8 @@ void main( void ) {
     	float lum = length(n);
     	float lum2 = length(n2);
 
-	vec3 tc = pow(vec3(1.0-lum),vec3(sin(position.x)+cos(TIME)+4.0,8.0+sin(TIME)+4.0,8.0));
-	vec3 tc2 = pow(vec3(1.1-lum2),vec3(5.0,position.y+cos(TIME)+7.0,sin(position.x)+sin(TIME)+2.0));
+	vec3 tc = pow(vec3(max(1.0-lum,0.0)),vec3(sin(position.x)+cos(TIME)+4.0,8.0+sin(TIME)+4.0,8.0));
+	vec3 tc2 = pow(vec3(max(1.1-lum2,0.0)),vec3(5.0,position.y+cos(TIME)+7.0,sin(position.x)+sin(TIME)+2.0));
 	vec3 curr_color = (tc*LIGHT_1_FADE) + (tc2*LIGHT_2_FADE);
 	
 	
