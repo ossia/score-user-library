@@ -13,13 +13,6 @@
 		"MAX": 5
 	},
 	{
-		"NAME": "timeLine",
-		"TYPE": "float",
-		"DEFAULT": 1.0,
-		"MIN": 0,
-		"MAX": 1
-	},
-	{
 		"NAME": "deform1Speed",
 		"TYPE": "float",
 		"DEFAULT": 1.0,

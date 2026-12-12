@@ -11,7 +11,7 @@
             "TYPE": "image"
         },
         {
-            "DEFAULT": 1,
+            "DEFAULT": true,
             "NAME": "autoScan",
             "TYPE": "bool"
         },
@@ -65,7 +65,7 @@
             "TYPE": "float"
         },
         {
-            "DEFAULT": 1,
+            "DEFAULT": true,
             "NAME": "scanFollow",
             "TYPE": "bool"
         },

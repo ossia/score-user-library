@@ -79,7 +79,7 @@
             "TYPE": "point2D"
         },
         {
-            "DEFAULT": 0,
+            "DEFAULT": false,
             "LABEL": "Invert Mask",
             "NAME": "invertMask",
             "TYPE": "bool"

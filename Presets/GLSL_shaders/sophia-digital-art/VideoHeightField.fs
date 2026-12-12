@@ -31,17 +31,10 @@
 			"DEFAULT" : 64.0
 		},
 		{
-			"NAME": "iTimeMultiplier",
-			"TYPE" : "float",
-			"MIN" : 0.01,
-			"MAX" : 10.0,
-			"DEFAULT" : 1.0
-		},
-		{
-			"NAME" :"iMouse",
+			"NAME" :"mouse",
 			"TYPE" : "point2D",
 			"DEFAULT" : [0.0, 0.0],
-			"MAX" : [640.0, 480.0],
+			"MAX" : [1.0, 1.0],
 			"MIN" : [0.0, 0.0]
 		},
 		{
@@ -60,7 +53,7 @@
 // https://www.shadertoy.com/view/Xss3zr
 // @simesgreen
 
-const int _Steps = 64;
+int _Steps = int(iSteps);
 const vec3 lightDir = vec3(0.577, 0.577, 0.577);
 
 // transforms
@@ -160,11 +153,10 @@ void main(void)
     vec3 rd = normalize(vec3(asp*pixel.x, pixel.y, -2.0));
     vec3 ro = vec3(0.0, 0.0, 2.0);
 		
-	vec2 mouse = iMouse.xy / RENDERSIZE.xy;
 
 	// rotate view
     float ax = -0.7;
-	if (iMouse.x > 0.0) {
+	if ((mouse * RENDERSIZE).x > 0.0) {
     	ax = -(1.0 - mouse.y)*2.0 - 1.0;
 	}
     rd = rotateX(rd, ax);

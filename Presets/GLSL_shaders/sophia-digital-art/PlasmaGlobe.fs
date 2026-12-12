@@ -6,10 +6,6 @@
 	"DESCRIPTION": "https://www.shadertoy.com/view/XsjXRm",
 	"INPUTS": [
 	{
-		"NAME": "iChannel0",
-		"TYPE" : "image"
-	},
-	{
 		"NAME": "iZoom",
 		"TYPE" : "float",
 		"MIN" : 0.0,
@@ -22,18 +18,18 @@
 		"MAX" : 75.0,
 		"DEFAULT" : 35.0},
 	{
-		"NAME" :"iMouse",
+		"NAME" :"mouse",
 		"TYPE" : "point2D",
 		"DEFAULT" : [0.0, 0.0],
-		"MAX" : [640.0, 480.0],
+		"MAX" : [1.0, 1.0],
 		"MIN" : [0.0, 0.0]},
 	{
 		"NAME": "iColor", 
 		"TYPE" : "color", 
 		"DEFAULT" : [
-			0.9, 
-			0.6, 
-			0.0, 
+			1.0, 
+			1.0, 
+			1.0, 
 			1.0
 		]}
 	]
@@ -218,7 +214,7 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
 	uv.y -= 0.0;
 
 	uv.x*=RENDERSIZE.x/RENDERSIZE.y;
-	vec2 um = iMouse.xy / RENDERSIZE.xy-.5;
+	vec2 um = mouse-.5;
     
 	//camera
 	vec3 ro = vec3(0.,0.,5.);
@@ -262,7 +258,7 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
         col += (0.1*nz*nz* vec3(0.12,0.12,.5) + 0.05*nz2*nz2*vec3(0.55,0.2,.55))*0.8;
     }
     
-	fragColor = vec4(col*1.3, 1.0);
+	fragColor = vec4(col*1.3*iColor.rgb, 1.0);
 }
 
 void main(void) { mainImage(gl_FragColor, gl_FragCoord.xy); }

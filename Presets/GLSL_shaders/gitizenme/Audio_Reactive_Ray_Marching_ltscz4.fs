@@ -25,8 +25,11 @@
     },
     "INPUTS": [
         {
-            "NAME": "iMouse",
-            "TYPE": "point2D"
+            "NAME": "mouse",
+            "TYPE": "point2D",
+            "MIN": [0.0, 0.0],
+            "MAX": [1.0, 1.0],
+            "DEFAULT": [0.0, 0.0]
         },
         { "NAME": "iChannel0", "TYPE": "cubemap" },
         { "NAME": "iChannel1", "TYPE": "image" }
@@ -145,8 +148,8 @@ void main() {
     float marchPrecision = 0.5; // ray marching tolerance precision
     
     /////////////////////////////////////////////////////////
-    if ( iMouse.x > 0.) cam_e = iMouse.x/RENDERSIZE.x * 10.; // mouse x axis 
-    if ( iMouse.x > 0.) cam_d = iMouse.y/RENDERSIZE.y * 50.; // mouse y axis 
+    if ( (mouse * RENDERSIZE).x > 0.) cam_e = mouse.x * 10.; // mouse x axis 
+    if ( (mouse * RENDERSIZE).x > 0.) cam_d = mouse.y * 50.; // mouse y axis 
     /////////////////////////////////////////////////////////
     
 	vec2 uv = isf_FragNormCoord * 2. -1.;

@@ -9,8 +9,11 @@
     },
     "INPUTS": [
         {
-            "NAME": "iMouse",
-            "TYPE": "point2D"
+            "NAME": "mouse",
+            "TYPE": "point2D",
+            "MIN": [0.0, 0.0],
+            "MAX": [1.0, 1.0],
+            "DEFAULT": [0.0, 0.0]
         },
         {
             "NAME": "iChannel1",
@@ -143,8 +146,8 @@ float fftB(float f){
 // Fork of "Pinwheel Vizu" by ttoinou. https://shadertoy.com/view/XsBfDm
 // 2019-07-09 14:03:16
 
-#define dx iMouse.x/RENDERSIZE.x
-#define dy iMouse.y/RENDERSIZE.y
+#define dx mouse.x
+#define dy mouse.y
 
 #define PI (3.14159265359)
 #define TWOPI (3.14159265359*2.0)

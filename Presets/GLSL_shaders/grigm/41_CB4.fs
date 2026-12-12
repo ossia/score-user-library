@@ -16,7 +16,7 @@
 		    {
 	      "NAME": "invert",
 	      "TYPE": "bool",
-	      "DEFAULT":1
+	      "DEFAULT":true
 	    },
 		{
 		"NAME" : "spread",

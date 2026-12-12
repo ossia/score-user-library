@@ -18,10 +18,6 @@
   "DESCRIPTION" : "Automatically converted from https:\/\/www.shadertoy.com\/view\/llsGW7 by Dave_Hoskins.  A fractal mountain range in 264 chars.",
   "INPUTS" : [
     {
-      "NAME" : "iChannel1",
-      "TYPE" : "audio"
-    },
-    {
 		"NAME": "speed",
 		"TYPE": "float",
 		"DEFAULT": 20.0,
@@ -50,7 +46,7 @@
 		"MAX": 4.0
 	},
 	{
-		"NAME": "noise1",
+		"NAME": "noiseScale",
 		"TYPE": "float",
 		"DEFAULT": 0.007,
 		"MIN": 0.003,
@@ -160,7 +156,7 @@ void main() {
         }else if (lightMovePattern == 3){
         	gl_FragColor = vec4(1,1.,.9,9)+tan(TIME*(d.x-t*i));
         }
-        if(t.x>p.y*noise1+camYpos)break;
+        if(t.x>p.y*noiseScale+camYpos)break;
         p += d;
     }
     

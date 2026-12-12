@@ -37,7 +37,7 @@
 			"NAME": "ZOOM",
 			"TYPE": "float",
 			"DEFAULT": 2.0,
-			"MIN": 7.0,
+			"MIN": 0.0,
 			"MAX": 10.0
 		},
 		{

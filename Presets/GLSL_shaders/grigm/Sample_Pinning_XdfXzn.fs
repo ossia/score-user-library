@@ -22,8 +22,11 @@
       "TYPE" : "image"
     },
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "MIN": [0.0, 0.0],
+      "MAX": [1.0, 1.0],
+      "DEFAULT": [0.0, 0.0]
     }
   ]
 }
@@ -81,7 +84,7 @@ SOFTWARE.
 
 #define SAMPLE_COUNT 32
 #define DIST_MAX 128.
-#define MOUSEY (3.*iMouse.y/RENDERSIZE.y)
+#define MOUSEY (3.*mouse.y)
 #define SAMPLES_ADAPTIVITY 0.2
 
 // mouse toggle
@@ -105,7 +108,7 @@ float noise( in vec3 x )
     f = f*f*(3.0-2.0*f);
     
     vec2 uv = (p.xy+vec2(37.0,17.0)*p.z) + f.xy;
-    vec2 rg = IMG_PIXEL( iChannel0, (uv+ 1.0)/0.0).yx;
+    vec2 rg = IMG_NORM_PIXEL( iChannel0, mod((uv+ 0.5)/256.0, 1.0)).yx;
     return mix( rg.x, rg.y, f.z );
 }
 
@@ -168,7 +171,7 @@ bool on_boundary( float x, float y )
 void firstT( out float t, out float dt, out float wt, out bool even )
 {
     dt = exp2(floor(log2(spacing(0.))));
-    t = dt - mov_mod(t,dt);
+    t = dt - mov_mod(0.,dt);
     even = on_boundary(t,2.*dt);
     wt = 1.;
 }
@@ -266,13 +269,13 @@ void main() {
 
 
 
-    if( iMouse.x > 0. )
+    if( (mouse * RENDERSIZE).x > 0. )
         useNewApproach = false;
     
     vec2 q = isf_FragNormCoord;
     vec2 p = -1.0 + 2.0*q;
     p.x *= RENDERSIZE.x/ RENDERSIZE.y;
-    vec2 mo = -1.0 + 2.0*iMouse.xy / RENDERSIZE.xy;
+    vec2 mo = -1.0 + 2.0*mouse;
    
     // camera
     vec3 ro = vec3(0.,1.9,0.) + TIME*camVel;

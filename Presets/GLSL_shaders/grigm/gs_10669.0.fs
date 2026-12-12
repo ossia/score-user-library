@@ -149,7 +149,7 @@ void main(void)
     vec2 p = -1.0 + 2.0*q;
     p.x *= RENDERSIZE.x/ RENDERSIZE.y;
 	
-    vec2 mo = mouse.xy / RENDERSIZE.xy;
+    vec2 mo = mouse;
     if( mouse.x<=0.00001 ) mo=vec2(0.0);
 	
     // camera

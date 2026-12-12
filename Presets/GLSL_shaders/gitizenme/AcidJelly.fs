@@ -86,7 +86,6 @@
 
 
 #define PI 3.141592
-#define orbs 20.
 
 
 vec4 orb(vec2 uv, float s, vec2 p, vec3 color, float c) {
@@ -98,6 +97,7 @@ mat2 rotate(float a) {
 }
 
 void main() {
+  gl_FragColor = vec4(0.);
   vec2 uv = (2. * gl_FragCoord.xy - RENDERSIZE.xy) / RENDERSIZE.y;
   uv *= zoom;
   uv /= dot(uv, uv);

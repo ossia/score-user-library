@@ -6,10 +6,6 @@
 	],
 	"INPUTS": [
 		{
-			"NAME": "inputImage",
-			"TYPE": "image"
-		},
-		{
 			"NAME": "size",
 			"TYPE": "float",
 			"DEFAULT": 0.27,

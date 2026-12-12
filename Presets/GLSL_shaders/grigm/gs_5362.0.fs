@@ -5,18 +5,7 @@
     "GLSLSandbox"
   ],
   "INPUTS" : [
-    {
-      "NAME" : "mouse",
-      "TYPE" : "point2D",
-      "MAX" : [
-        1,
-        1
-      ],
-      "MIN" : [
-        0,
-        0
-      ]
-    }
+
   ],
   "DESCRIPTION" : "Automatically converted from http:\/\/glslsandbox.com\/e#5362.0"
 }
@@ -210,11 +199,9 @@ void main() {
 
 	vec2 uv = 0.5 + (gl_FragCoord.xy * vec2(1./RENDERSIZE.x,1./RENDERSIZE.y) - 0.5)*aspect;
 
-	float mouseW = atan((mouse.y - 0.5)*aspect.y, (mouse.x - 0.5)*aspect.x);
+	vec2 mousePolar = vec2(0.,1.);
 
-	vec2 mousePolar = vec2(0.,1.); vec2(sin(mouseW), cos(mouseW));
-
-	vec2 offset = (mouse - 0.5)*0.;
+	vec2 offset = vec2(0.);
 
 	offset =  - complex_mul(offset, mousePolar) +TIME*0.0;
 

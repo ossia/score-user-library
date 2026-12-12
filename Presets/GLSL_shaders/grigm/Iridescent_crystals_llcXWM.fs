@@ -12,8 +12,11 @@
   "DESCRIPTION" : "Automatically converted from https:\/\/www.shadertoy.com\/view\/llcXWM by tdhooper.  I originally planed to add a radiolaria model in the middle, and experiment with refraction, but this looks pretty nice so those plans can wait until next time.\n\nI've had to limit the step distance as the chamfers are causing a lot of overshoots :(",
   "INPUTS" : [
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "MIN": [0.0, 0.0],
+      "MAX": [1.0, 1.0],
+      "DEFAULT": [0.0, 0.0]
     }
   ]
 }
@@ -336,7 +339,6 @@ mat3 sphericalMatrix(float theta, float phi) {
 
 mat3 mouseRotation(bool enable, vec2 xy) {
     if (enable) {
-    	vec2 mouse = iMouse.xy / RENDERSIZE.xy;
 
         if (mouse.x != 0. && mouse.y != 0.) {
 	    	xy.x = mouse.x;
@@ -499,7 +501,7 @@ void main()
     
     
     vec2 p = (-RENDERSIZE.xy + 2.0*gl_FragCoord.xy)/RENDERSIZE.y;
-    vec2 m = iMouse.xy / RENDERSIZE.xy;
+    vec2 m = mouse;
 
     vec3 camPos = vec3( 0., 0., 2.);
     vec3 camTar = vec3( 0. , 0. , 0. );

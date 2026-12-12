@@ -187,7 +187,7 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
     //col = smoothstep();
     
     //col = pow(col, vec3(1.9,1.1,1.7));
-    col = pow(col, vec3(1.0,1.9,1.0));
+    col = pow(max(col, 0.), vec3(1.0,1.9,1.0));
     //col.b *= 0.8;
     col = clamp(col, 0.01, 1.);
     col = smoothstep(0.,1.,col);

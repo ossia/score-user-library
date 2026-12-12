@@ -117,7 +117,7 @@ vec3 calcNormal(vec3 p) {
 }
 
 raymarch_result_t raymarch_shadow(vec3 origin, vec3 dir) {
-	raymarch_result_t result;
+	raymarch_result_t result = raymarch_result_t(false, vec3(0.0), vec3(0.0), vec3(0.0));
 	
 	vec3 pos = origin;
 	float totalDist = 0.0;
@@ -143,7 +143,7 @@ raymarch_result_t raymarch_shadow(vec3 origin, vec3 dir) {
 }
 
 raymarch_result_t raymarch(vec3 origin, vec3 dir) {
-	raymarch_result_t result;
+	raymarch_result_t result = raymarch_result_t(false, vec3(0.0), vec3(0.0), vec3(0.0));
 	
 	vec3 pos = origin;
 	float totalDist = 0.0;

@@ -26,7 +26,7 @@
             "DEFAULT": 0.01,
             "MAX": 1,
             "MIN": 0,
-            "NAME": "noise",
+            "NAME": "noiseAmount",
             "TYPE": "float"
         },
         {
@@ -77,10 +77,6 @@
             "MIN": 1,
             "NAME": "glow",
             "TYPE": "float"
-        },
-        {
-            "NAME": "tmpInputName",
-            "TYPE": "image"
         }
     ],
     "ISFVSN": "2"
@@ -110,8 +106,8 @@ float wave(vec2 v1, vec2 v2) { return sin(dot(normalize(v1), normalize(v2)*mult)
 vec3 circle (vec2 p, float rad, float wid) {
     vec2 diff = center-p; 
     float len = length(diff);
-    len += wave(diff, vec2(1.0,0.01+hash(sin(noise)))*r2d(T+sT))*cos(hash(sT)*noise);
-    len -= wave(diff, vec2(0.0,1.1-hash(cos(noise)))*r2d(T-sT))*hash(sin(float(FRAMEINDEX)*noise));
+    len += wave(diff, vec2(1.0,0.01+hash(sin(noiseAmount)))*r2d(T+sT))*cos(hash(sT)*noiseAmount);
+    len -= wave(diff, vec2(0.0,1.1-hash(cos(noiseAmount)))*r2d(T-sT))*hash(sin(float(FRAMEINDEX)*noiseAmount));
     return vec3(smoothstep(rad-wid, rad, len) - smoothstep(rad, rad+wid, len));
 }
 

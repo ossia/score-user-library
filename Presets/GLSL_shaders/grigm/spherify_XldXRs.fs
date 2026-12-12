@@ -14,8 +14,11 @@
       "NAME" : "inputImage"
     },
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "MIN": [0.0, 0.0],
+      "MAX": [1.0, 1.0],
+      "DEFAULT": [0.0, 0.0]
     }
   ]
 }
@@ -27,7 +30,7 @@ void main()
     float pi = 3.14;
     
     // mix factor (with mouse drag)
-    float m = (iMouse.x/RENDERSIZE.x-0.5)*2. ;
+    float m = (mouse.x-0.5)*2. ;
     m -= min(m,0.)/2.;
     
     // image ratio

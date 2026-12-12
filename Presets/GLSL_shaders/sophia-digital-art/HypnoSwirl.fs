@@ -6,21 +6,10 @@
 	"DESCRIPTION": "",
 	"INPUTS": [
 		{
-			"NAME": "inputImage",
-			"TYPE" : "image"
-		},
-		{
-			"NAME": "iSteps",
-			"TYPE" : "float",
-			"MIN" : 2.0,
-			"MAX" : 75.0,
-			"DEFAULT" : 19.0
-		},
-		{
-			"NAME" :"iMouse",
+			"NAME" :"mouse",
 			"TYPE" : "point2D",
-			"DEFAULT" : [0.0, 0.0],
-			"MAX" : [640.0, 480.0],
+			"DEFAULT" : [0.5, 0.5],
+			"MAX" : [1.0, 1.0],
 			"MIN" : [0.0, 0.0]
 		}
 ,
@@ -52,8 +41,8 @@
 
 void main(void) {
 	vec2 p = -1.0 +  iZoom * 2.0 * isf_FragNormCoord; 
-	p.x -= 0.0;
-	p.y -= 0.0;
+	p.x -= mouse.x - 0.5;
+	p.y -= mouse.y - 0.5;
 
 	float activeTime = TIME * speed_modifier;
 	vec3 col; 
