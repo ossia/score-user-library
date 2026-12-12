@@ -80,7 +80,7 @@
             "TYPE": "point2D"
         },
         {
-            "DEFAULT": 0,
+            "DEFAULT": false,
             "NAME": "invert",
             "TYPE": "bool"
         },

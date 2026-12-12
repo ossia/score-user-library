@@ -9,10 +9,7 @@
     {
       "NAME" : "mouse",
       "TYPE" : "point2D",
-      "MAX" : [
-        1000,
-        1000
-      ],
+      "MAX" : [1.0, 1.0],
       "MIN" : [
         0,
         0
@@ -70,14 +67,14 @@
 	{
 		"NAME": "showRain",
 		"TYPE": "bool",
-		"DEFAULT": 0,
+		"DEFAULT": false,
 		"MIN": 0,
 		"MAX": 1
 	},
 	{
 		"NAME": "showSky",
 		"TYPE": "bool",
-		"DEFAULT": 0,
+		"DEFAULT": false,
 		"MIN": 0,
 		"MAX": 1
 	},
@@ -445,7 +442,6 @@ void main( void ) {
     uv -= .5;
     uv.x *= RENDERSIZE.x/RENDERSIZE.y;
     
-    vec2 mouse = mouse.xy/RENDERSIZE.xy;
     
     vec3 pos = vec3(lookAtX, lookAtY, lookAtZ);
     

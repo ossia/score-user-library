@@ -72,14 +72,6 @@
             "TYPE": "float"
         },
         {
-            "DEFAULT": 0.095,
-            "LABEL": "blend",
-            "MAX": 1,
-            "MIN": 0,
-            "NAME": "blend",
-            "TYPE": "float"
-        },
-        {
             "DEFAULT": [
                 0.3333333333333333,
                 0.6666666666666666,
@@ -161,7 +153,7 @@ void main() {
     vec4 sColor = color;
     
     fColor += vec4(dist * sColor.r, dist * sColor.g, dist * sColor.b, 1.0);
-    fColor.rgb = clamp(vec3(0.01), vec3(0.85), fColor.rgb);
+    fColor.rgb = clamp(fColor.rgb, vec3(0.01), vec3(0.85));
 
 	gl_FragColor = fColor;
 }

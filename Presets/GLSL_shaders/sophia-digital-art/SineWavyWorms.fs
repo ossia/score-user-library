@@ -6,10 +6,6 @@
 	"DESCRIPTION": "",
 	"INPUTS": [
 		{
-			"NAME": "inputImage",
-			"TYPE" : "image"
-		},
-		{
 			"NAME": "iZoom",
 			"TYPE" : "float",
 			"MIN" : 0.0,
@@ -17,26 +13,12 @@
 			"DEFAULT" : 1.0
 		},
 		{
-			"NAME": "iSteps",
-			"TYPE" : "float",
-			"MIN" : 2.0,
-			"MAX" : 75.0,
-			"DEFAULT" : 19.0
-		},
-		{
-			"NAME" :"iMouse",
-			"TYPE" : "point2D",
-			"DEFAULT" : [0.0, 0.0],
-			"MAX" : [640.0, 480.0],
-			"MIN" : [0.0, 0.0]
-		},
-		{
 			"NAME": "iColor", 
 			"TYPE" : "color", 
 			"DEFAULT" : [
-				0.9, 
-				0.6, 
-				0.0, 
+				1.0, 
+				1.0, 
+				1.0, 
 				1.0
 			]
 		}
@@ -77,11 +59,11 @@ void main(void)
     vec2 scroll = vec2(2.0, -0.1) * TIME; //*6.0;
     float tilt = 0.0;
  
-	float c = clamp(worm(gl_FragCoord.xy, scroll, tilt), 0.0, 1.0);
-    c += clamp(worm(gl_FragCoord.xy, scroll+vec2(5.0, 3.0), tilt+0.01), 0.0, 1.0);
-    c += clamp(worm(gl_FragCoord.xy, scroll+vec2(50.0, 2.0), tilt+0.003), 0.0, 1.0);
+	float c = clamp(worm(iZoom * gl_FragCoord.xy, scroll, tilt), 0.0, 1.0);
+    c += clamp(worm(iZoom * gl_FragCoord.xy, scroll+vec2(5.0, 3.0), tilt+0.01), 0.0, 1.0);
+    c += clamp(worm(iZoom * gl_FragCoord.xy, scroll+vec2(50.0, 2.0), tilt+0.003), 0.0, 1.0);
 	
-	gl_FragColor = vec4(vec3(c), 1.0);
+	gl_FragColor = vec4(vec3(c) * iColor.rgb, 1.0);
 }
 
 

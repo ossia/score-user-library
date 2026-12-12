@@ -8,10 +8,6 @@
     "IMPORTED": {
     },
     "INPUTS": [
-        {
-            "NAME": "iMouse",
-            "TYPE": "point2D"
-        }
     ],
     "PASSES": [
         {
@@ -812,14 +808,6 @@ void main() {
 	    #endif
 	    
 	    gl_FragColor = mix(adv + vec4(VELOCITY_SCALE * (delta_v + pump), offset), init, UPDATE_SMOOTHING);
-	    
-	    if (iMouse.x > 0.0) {
-	        vec4 mouseUV = vec4(iMouse, iMouse) / RENDERSIZE.xyxy;
-	        vec2 delta = normz(mouseUV.zw - mouseUV.xy);
-	        vec2 md = (mouseUV.xy - uv) * vec2(1.0,tx.x/tx.y);
-	        float amp = exp(max(-12.0,-dot(md,md)/MOUSE_RADIUS));
-	        gl_FragColor.xy += VELOCITY_SCALE * MOUSE_AMP * clamp(amp * delta,-1.0,1.0);
-	    }
 	    
 	    // Adding a very small amount of noise on init fixes subtle numerical precision blowup problems
 	    if (FRAMEINDEX==0) gl_FragColor=1e-6*rand4(gl_FragCoord.xy, RENDERSIZE.xy, FRAMEINDEX);

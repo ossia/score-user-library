@@ -10,19 +10,19 @@
 			"TYPE" : "image"
 		},
 		{
-			"NAME" :"iMouse",
+			"NAME" :"mouse",
 			"TYPE" : "point2D",
-			"DEFAULT" : [0.0, 0.0],
-			"MAX" : [640.0, 480.0],
+			"DEFAULT" : [0.5, 0.5],
+			"MAX" : [1.0, 1.0],
 			"MIN" : [0.0, 0.0]
 		},
 		{
 			"NAME": "iColor", 
 			"TYPE" : "color", 
 			"DEFAULT" : [
-				0.9, 
-				0.6, 
-				0.0, 
+				1.0, 
+				1.0, 
+				1.0, 
 				1.0
 			]
 		}
@@ -156,7 +156,7 @@ void main(void)
 {
     // screen coord -1..1
     float aspect=RENDERSIZE.y/RENDERSIZE.x;
-    vec2 sc = (isf_FragNormCoord)*2.-1.;
+    vec2 sc = (isf_FragNormCoord-mouse)*2.;
     // viewer position
     float phi = TIME*.08;
     vec3 pos = 17.*vec3(cos(phi),sin(phi),.3);
@@ -211,5 +211,5 @@ void main(void)
     // vignetting
     float vign = (1.1-.35*dot(sc.xy,sc.xy));
     
-	gl_FragColor = vec4(c*vign,1);
+	gl_FragColor = vec4(c*vign*iColor.rgb,1);
 }

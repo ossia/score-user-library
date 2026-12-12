@@ -13,8 +13,11 @@
   "DESCRIPTION" : "Automatically converted from https:\/\/www.shadertoy.com\/view\/MtfSWr by FabriceNeyret2.  Here, I fix a limitation of the ultra-compact Trisomie21 ray-marcher:\nIf sphere-marching only takes into account the dist to geom in the current 3D tile, then passed an object we might enter to deep in the next tile. Thus the artifacts in my other demos.",
   "INPUTS" : [
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "MIN": [0.0, 0.0],
+      "MAX": [1.0, 1.0],
+      "DEFAULT": [0.5, 0.5]
     }
   ]
 }
@@ -35,10 +38,10 @@ vec4 bg = vec4(0); // vec4(0,0,.3,0); // vec4(0,0,.4,0);
 void main() {
 
     vec4 p = vec4(gl_FragCoord.xy,0,1)/RENDERSIZE.yyxy-.5, d,c; p.x-=.4; // init ray
+    p.xy += mouse - .5;
      r(p.xz,.13); r(p.yz,.2); r(p.xy,.1);   // camera rotations
     d = p;                                 // ray dir = ray0-vec3(0)
     p = vec4(.3,.5,5,0)*T+d;
-    vec2 mouse = iMouse.xy/RENDERSIZE.xy;
     float closest = 999.0;
     gl_FragColor = bg;
     float x1,x2,x3,l,x=1e9, R=4.;

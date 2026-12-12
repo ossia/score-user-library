@@ -18,8 +18,11 @@
   "DESCRIPTION" : "Automatically converted from https:\/\/www.shadertoy.com\/view\/llK3WR by TDM.  Terrain with procedural hydraulic erosion.",
   "INPUTS" : [
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "MIN": [0.0, 0.0],
+      "MAX": [1.0, 1.0],
+      "DEFAULT": [0.0, 0.0]
     }
   ]
 }
@@ -269,7 +272,7 @@ void main() {
     float time = TIME * 0.1;
         
     // ray
-    vec3 ang = vec3(sin(time*6.0)*0.1,0.1,-time + iMouse.x*0.01);
+    vec3 ang = vec3(sin(time*6.0)*0.1,0.1,-time + (mouse * RENDERSIZE).x*0.01);
 	mat3 rot = fromEuler(ang);
     
     vec3 ori = vec3(0.0,5.0,40.0);

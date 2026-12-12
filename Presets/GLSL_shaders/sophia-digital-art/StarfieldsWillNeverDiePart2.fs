@@ -6,10 +6,6 @@
 	"DESCRIPTION": "",
 	"INPUTS": [
 		{
-			"NAME": "inputImage",
-			"TYPE" : "image"
-		},
-		{
 			"NAME": "iZoom",
 			"TYPE" : "float",
 			"MIN" : 0.0,
@@ -19,24 +15,24 @@
 		{
 			"NAME": "iSteps",
 			"TYPE" : "float",
-			"MIN" : 2.0,
-			"MAX" : 75.0,
-			"DEFAULT" : 19.0
+			"MIN" : 1.0,
+			"MAX" : 10.0,
+			"DEFAULT" : 5.0
 		},
 		{
-			"NAME" :"iMouse",
+			"NAME" :"mouse",
 			"TYPE" : "point2D",
-			"DEFAULT" : [0.0, 0.0],
-			"MAX" : [640.0, 480.0],
+			"DEFAULT" : [0.5, 0.5],
+			"MAX" : [1.0, 1.0],
 			"MIN" : [0.0, 0.0]
 		},
 		{
 			"NAME": "iColor", 
 			"TYPE" : "color", 
 			"DEFAULT" : [
-				0.9, 
-				0.6, 
-				0.0, 
+				1.0, 
+				1.0, 
+				1.0, 
 				1.0
 			]
 		}
@@ -95,8 +91,8 @@ float rand(vec2 co){
 void main(void)
 {  
   vec3 colour = vec3(0.0);
-	for(float i = 0.0; i < 5.0; i++) {
-		vec2 p = iZoom * (2.0 * gl_FragCoord.xy - RENDERSIZE.xy) / min(RENDERSIZE.x, RENDERSIZE.y);
+	for(float i = 0.0; i < iSteps; i++) {
+		vec2 p = iZoom * (2.0 * gl_FragCoord.xy - 2.0 * mouse * RENDERSIZE.xy) / min(RENDERSIZE.x, RENDERSIZE.y);
 		vec3 v = vec3(p, 1.0 - length(p) * 0.2);
 	
 		float ta = TIME * 0.1;
@@ -122,5 +118,5 @@ void main(void)
 		float c = exp(-Z * 40.0 + 0.3) / (d * d + 1.0);
 		colour += starColour(hue * 2.4 - 0.4, c * 2.0 * bright);
 	}
-	gl_FragColor = vec4(colour, 1.0);
+	gl_FragColor = vec4(colour * iColor.rgb, 1.0);
 }

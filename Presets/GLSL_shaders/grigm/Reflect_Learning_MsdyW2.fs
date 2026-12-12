@@ -24,11 +24,6 @@
       "TYPE" : "cubemap"
     },
   
-  	{
-			"NAME": "inputImage",
-			"TYPE": "image"
-		},
-  
     {
       "NAME" : "iChannel1",
       "TYPE" : "audio"

@@ -5,18 +5,7 @@
     "GLSLSandbox"
   ],
   "INPUTS" : [
-    {
-      "NAME" : "mouse",
-      "TYPE" : "point2D",
-      "MAX" : [
-        1,
-        1
-      ],
-      "MIN" : [
-        0,
-        0
-      ]
-    }
+
   ],
   "DESCRIPTION" : "Automatically converted from http:\/\/glslsandbox.com\/e#31149.0"
 }
@@ -56,7 +45,6 @@ precision highp float;
 
 vec3   iResolution = vec3(RENDERSIZE, 1.0);
 float  iGlobalTime = TIME;
-vec4   iMouse = vec4(mouse, 0.0, 1.0);
 
 // srtuss, 2015
 // volumetric cloud tunnel, a single light source, lightning and something that is supposed

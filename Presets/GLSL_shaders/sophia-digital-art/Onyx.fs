@@ -6,10 +6,6 @@
 	"DESCRIPTION": "",
 	"INPUTS": [
 		{
-			"NAME": "inputImage",
-			"TYPE" : "image"
-		},
-		{
 			"NAME": "iZoom",
 			"TYPE" : "float",
 			"MIN" : 0.0,
@@ -19,24 +15,24 @@
 		{
 			"NAME": "iSteps",
 			"TYPE" : "float",
-			"MIN" : 2.0,
-			"MAX" : 75.0,
-			"DEFAULT" : 19.0
+			"MIN" : 1.0,
+			"MAX" : 60.0,
+			"DEFAULT" : 30.0
 		},
 		{
-			"NAME" :"iMouse",
+			"NAME" :"mouse",
 			"TYPE" : "point2D",
-			"DEFAULT" : [0.0, 0.0],
-			"MAX" : [640.0, 480.0],
+			"DEFAULT" : [0.5, 0.5],
+			"MAX" : [1.0, 1.0],
 			"MIN" : [0.0, 0.0]
 		},
 		{
 			"NAME": "iColor", 
 			"TYPE" : "color", 
 			"DEFAULT" : [
-				0.9, 
-				0.6, 
-				0.0, 
+				1.0, 
+				1.0, 
+				1.0, 
 				1.0
 			]
 		}
@@ -190,7 +186,7 @@ vec4 rayMarch(in vec3 from, in vec3 dir, in vec2 pix) {
 	float distance;
 	int steps = 0;
 	vec3 pos;
-	for (int i=0; i < MaxSteps; i++) {
+	for (int i=0; i < iSteps; i++) {
 		pos = from + totalDistance * dir;
 		distance = DE(pos)*FudgeFactor;
 		totalDistance += distance;
@@ -201,7 +197,7 @@ vec4 rayMarch(in vec3 from, in vec3 dir, in vec2 pix) {
 	// 'AO' is based on number of steps.
 	// Try to smooth the count, to combat banding.
 	float smoothStep = float(steps) + distance/MinimumDistance;
-	float ao = 1.0-smoothStep/float(MaxSteps);
+	float ao = 1.0-smoothStep/iSteps;
 
 	// Since our distance field is not signed,
     // backstep when calc'ing normal
@@ -226,11 +222,11 @@ void main(  )
 	camUp = normalize(camUp-dot(camDir,camUp)*camDir); // orthogonalize
 	vec3 camRight = normalize(cross(camDir,camUp));
 	
-	vec2 coord =-1.0+2.0*isf_FragNormCoord;
+	vec2 coord =2.0*(isf_FragNormCoord-mouse)*iZoom;
 	coord.x *= RENDERSIZE.x/RENDERSIZE.y;
 	
 	// Get direction for this pixel
 	vec3 rayDir = normalize(camDir + (coord.x*camRight + coord.y*camUp)*FieldOfView);
 	
-	gl_FragColor = rayMarch(camPos, rayDir, gl_FragCoord.xy );
+	gl_FragColor = rayMarch(camPos, rayDir, gl_FragCoord.xy ) * vec4(iColor.rgb, 1.0);
 }

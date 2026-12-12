@@ -4,10 +4,6 @@
   "DESCRIPTION": "https://www.shadertoy.com/view/Xsl3DM",
   "INPUTS": [
     {
-      "NAME": "iChannel0",
-      "TYPE": "image"
-    },
-    {
       "NAME": "iZoom",
       "TYPE": "float",
       "MIN": 0.0,
@@ -15,16 +11,16 @@
       "DEFAULT": 1.0
     },
     {
-      "NAME": "iMouse",
+      "NAME": "mouse",
       "TYPE": "point2D",
-      "DEFAULT": [0.0, 0.0],
-      "MAX": [640.0, 480.0],
+      "DEFAULT": [0.5, 0.5],
+      "MAX": [1.0, 1.0],
       "MIN": [0.0, 0.0]
     },
     {
       "NAME": "iColor",
       "TYPE": "color",
-      "DEFAULT": [0.7, 0.5, 0.0, 1.0]
+      "DEFAULT": [1.0, 1.0, 1.0, 1.0]
     }
   ]
 }
@@ -32,7 +28,7 @@
 
 void mainImage(out vec4 fragColor, in vec2 fragCoord)
 { fragColor = vec4(0., 0., 0., 1.);
-	vec2 p = fragCoord.xy / RENDERSIZE.xy * 2.0 - 1.0;
+	vec2 p = (fragCoord.xy / RENDERSIZE.xy - mouse) * 2.0 * iZoom;
 	p.x *= RENDERSIZE.x / RENDERSIZE.y;
 	vec2 c = p;
 	float iter = 0.0;
@@ -49,5 +45,5 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
     		iter++;
 		}
 	}
-	fragColor = vec4(color / 40.0 + max(0.75 - iter / 40.0, 0.0));
+	fragColor = vec4(color / 40.0 + max(0.75 - iter / 40.0, 0.0)) * vec4(iColor.rgb, 1.0);
 }void main(void) { mainImage(gl_FragColor, gl_FragCoord.xy); }
