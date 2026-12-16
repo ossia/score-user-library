@@ -63,7 +63,7 @@
     {
       "NAME" : "relativeShift",
       "TYPE" : "bool",
-      "DEFAULT" : 0
+      "DEFAULT" : false
     }
   ],
   "CREDIT" : "by @colin_movecraft"

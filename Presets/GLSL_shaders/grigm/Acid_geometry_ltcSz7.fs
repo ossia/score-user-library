@@ -14,8 +14,11 @@
   "DESCRIPTION" : "Automatically converted from https:\/\/www.shadertoy.com\/view\/ltcSz7 by xorxor.  Animgif remake of davidope's work\nhttp:\/\/dvdp.tumblr.com\/post\/96924050968\/testing-toon-shaders-for-an-illustration-project\n\nStill learning distance field modelling and animation.\n",
   "INPUTS" : [
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "MIN": [0.0, 0.0],
+      "MAX": [1.0, 1.0],
+      "DEFAULT": [0.0, 0.0]
     }
   ]
 }
@@ -281,7 +284,7 @@ vec3 generateRay( vec2 fragCoord, vec3 eye, vec3 target )
 
 void main()
 {
-    float mo = 2.0 + 0.5 * iMouse.x / RENDERSIZE.x;
+    float mo = 2.0 + 0.5 * mouse.x;
     vec3 target = vec3( 1.0, 0.0, 0.0 );
     vec3 eye = vec3( 20.0 * cos( mo ), 6.0, 20.0 * sin( mo ) );
     vec3 rd = generateRay( gl_FragCoord.xy, eye, target );

@@ -33,13 +33,13 @@
  	{
       "NAME" : "horizontalSort",
       "TYPE" : "bool",
-      "DEFAULT" : 1,
+      "DEFAULT" : true,
       "LABEL" : "H Sort"
     },
  	{
       "NAME" : "verticalSort",
       "TYPE" : "bool",
-      "DEFAULT" : 1,
+      "DEFAULT" : true,
       "LABEL" : "V Sort"
     }
   ],

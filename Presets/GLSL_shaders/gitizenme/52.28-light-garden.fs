@@ -9,8 +9,11 @@
     },
     "INPUTS": [
         {
-            "NAME": "iMouse",
-            "TYPE": "point2D"
+            "NAME": "mouse",
+            "TYPE": "point2D",
+            "MIN": [0.0, 0.0],
+            "MAX": [1.0, 1.0],
+            "DEFAULT": [0.0, 0.0]
         },
         {
             "NAME": "iChannel1",
@@ -84,7 +87,7 @@ void main() {
 	        if (addr == ivec2(0)) {
 	            gl_FragColor = vec4(getPosition(), 1.0);
 	
-	            vec2 viewDir = (iMouse.xy - 0.5 * RENDERSIZE.xy) / RENDERSIZE.y * PI;
+	            vec2 viewDir = ((mouse * RENDERSIZE) - 0.5 * RENDERSIZE.xy) / RENDERSIZE.y * PI;
 	            mat3 cam = getCamera(viewDir);
 	
 	            if (keyUpPressed()) gl_FragColor.xyz += cam[2] * 0.5;
@@ -101,7 +104,7 @@ void main() {
 	    gl_FragColor = vec4(0.0, 0.0, 0.0, 1.0);
 	
 	    // Camera ray
-	    vec2 viewDir = ivec2(iMouse.xy) == ivec2(0) ? vec2(0.0, -0.6) : (iMouse.xy - center) / RENDERSIZE.y * PI;
+	    vec2 viewDir = ivec2((mouse * RENDERSIZE)) == ivec2(0) ? vec2(0.0, -0.6) : ((mouse * RENDERSIZE) - center) / RENDERSIZE.y * PI;
 	    mat3 cam = getCamera(viewDir);
 	
 	    vec3 ro = getPosition();

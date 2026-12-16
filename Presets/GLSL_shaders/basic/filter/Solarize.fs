@@ -32,9 +32,9 @@
 			"DEFAULT": 0.0
 		},
 		{
-			"NAME": "inverse",
+			"NAME": "invert",
 			"TYPE": "bool",
-			"DEFAULT": 1.0
+			"DEFAULT": true
 		}
 	]
 }*/
@@ -80,9 +80,9 @@ void main()
 	//	adjust the brightness curve
 	outColor.b = (outColor.b < centerBrightness) ? (1.0 - outColor.b / centerBrightness) : (outColor.b - centerBrightness) / centerBrightness;
 	outColor.b = pow(outColor.b, powerCurve);
-	outColor.b = (inverse) ? 1.0 - outColor.b : outColor.b;
+	outColor.b = (invert) ? 1.0 - outColor.b : outColor.b;
 	
-	outColor.g = (inverse) ? outColor.g * (1.0-hslColor.b) * colorize : outColor.g * hslColor.b * colorize;
+	outColor.g = (invert) ? outColor.g * (1.0-hslColor.b) * colorize : outColor.g * hslColor.b * colorize;
 	
 	//	convert back to rgb
 	outColor.rgb = hsv2rgb(outColor.rgb);

@@ -34,12 +34,12 @@
     {
       "NAME": "allow_flips_h",
       "TYPE": "bool",
-      "DEFAULT": 1
+      "DEFAULT": true
     },
     {
       "NAME": "allow_flips_v",
       "TYPE": "bool",
-      "DEFAULT": 0
+      "DEFAULT": false
     }
   ]
 }*/

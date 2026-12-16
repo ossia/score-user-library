@@ -8,6 +8,10 @@
     {
       "NAME" : "mouse",
       "TYPE" : "point2D",
+      "DEFAULT" : [
+        0.5,
+        0.5
+      ],
       "MAX" : [
         1,
         1
@@ -103,7 +107,7 @@ void main( void ) {
 	
 	vec2 point = isf_FragNormCoord;
 	//vec2 mouse = (mouse.xy - 0.5) * 0.1; mouse is kind of ugly?
-	vec2 center = vec2(0.5 - (sin(TIME * 0.5) * 0.05), 0.5 - (sin(TIME * 0.25) * 0.1));
+	vec2 center = vec2(0.5 - (sin(TIME * 0.5) * 0.05), 0.5 - (sin(TIME * 0.25) * 0.1)) + (mouse - 0.5);
 
 	//aspect ratio
 	float aspect = RENDERSIZE.x / RENDERSIZE.y;

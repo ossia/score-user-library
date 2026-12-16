@@ -22,8 +22,11 @@
       "TYPE" : "image"
     },
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "MIN": [0.0, 0.0],
+      "MAX": [1.0, 1.0],
+      "DEFAULT": [0.0, 0.0]
     }
   ]
 }
@@ -81,7 +84,7 @@ SOFTWARE.
 
 #define SAMPLE_COUNT 32
 #define DIST_MAX 128.
-#define MOUSEY (3.*iMouse.y/RENDERSIZE.y)
+#define MOUSEY (3.*mouse.y)
 #define SAMPLES_ADAPTIVITY 0.2
 
 // mouse toggle
@@ -266,13 +269,13 @@ void main() {
 
 
 
-    if( iMouse.x > 0. )
+    if( (mouse * RENDERSIZE).x > 0. )
         useNewApproach = false;
     
     vec2 q = isf_FragNormCoord;
     vec2 p = -1.0 + 2.0*q;
     p.x *= RENDERSIZE.x/ RENDERSIZE.y;
-    vec2 mo = -1.0 + 2.0*iMouse.xy / RENDERSIZE.xy;
+    vec2 mo = -1.0 + 2.0*mouse;
    
     // camera
     vec3 ro = vec3(0.,1.9,0.) + TIME*camVel;

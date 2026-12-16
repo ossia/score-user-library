@@ -8,6 +8,10 @@
     {
       "NAME" : "mouse",
       "TYPE" : "point2D",
+      "DEFAULT" : [
+        0.5,
+        0.5
+      ],
       "MAX" : [
         1,
         1
@@ -66,7 +70,7 @@ bool alien(float x, float y) {
 void main(void)
 {
 	vec2 p = (-1.0 + 2.0 * ((gl_FragCoord.xy) / RENDERSIZE.xy));
-	//p -= (2.0 * mouse.xy) - vec2(1.0);
+	p -= 2.0 * (mouse - 0.5);
 	p.x *= (RENDERSIZE.x / RENDERSIZE.y);
 	vec2 uv;
 

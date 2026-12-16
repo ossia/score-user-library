@@ -14,8 +14,11 @@
   "DESCRIPTION" : "Automatically converted from https:\/\/www.shadertoy.com\/view\/MtByRh by Ebanflo.  based on [url=https:\/\/www.shadertoy.com\/view\/XlfGRj] Star Nest by Kali [\/url]. I should probably mention that this isn't physically accurate. Fist implemented in my [url=https:\/\/www.shadertoy.com\/view\/lsXfRX]other shader[\/url]",
   "INPUTS" : [
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "MIN": [0.0, 0.0],
+      "MAX": [1.0, 1.0],
+      "DEFAULT": [0.0, 0.0]
     },
     {
 		"NAME" :	"speed",
@@ -99,7 +102,7 @@
 #define distfading 0.730
 #define saturation 1.0
 
-#define mo (2.0 * iMouse.xy - RENDERSIZE.xy) / RENDERSIZE.y
+#define mo (2.0 * (mouse * RENDERSIZE) - RENDERSIZE.xy) / RENDERSIZE.y
 #define blackholeCenter vec3(time*2.,time,-2.)
 //#define blackholeRadius 1.2
 //#define blackholeIntensity 1.0

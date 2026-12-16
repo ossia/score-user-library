@@ -50,7 +50,7 @@
             ]
         },
         {
-            "DEFAULT": 0,
+            "DEFAULT": false,
             "LABEL": "Anchor To Bottom",
             "NAME": "anchorToBottom",
             "TYPE": "bool"

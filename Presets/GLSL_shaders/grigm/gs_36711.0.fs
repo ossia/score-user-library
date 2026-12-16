@@ -5,18 +5,7 @@
     "GLSLSandbox"
   ],
   "INPUTS" : [
-    {
-      "NAME" : "mouse",
-      "TYPE" : "point2D",
-      "MAX" : [
-        1,
-        1
-      ],
-      "MIN" : [
-        0,
-        0
-      ]
-    }
+
   ],
   "DESCRIPTION" : "Automatically converted from http:\/\/glslsandbox.com\/e#36711.0"
 }
@@ -105,7 +94,6 @@ vec4 Wave(in vec3 pos, in float amp, in float freq, in float alpha, out bool out
 
 void main( void ) {
 
-	vec2 mousePos = mouse * RENDERSIZE.xy;// ( isf_FragNormCoord ) + mouse / 4.0;
 
 	
 

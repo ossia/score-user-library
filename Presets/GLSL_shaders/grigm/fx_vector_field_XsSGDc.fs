@@ -39,12 +39,12 @@
       "NAME" : "FLOW",
       "TYPE" : "bool",
       "IDENTITY" : 0,
-      "DEFAULT" : 0
+      "DEFAULT" : false
     },
     {
       "NAME" : "CONT",
       "TYPE" : "bool",
-      "DEFAULT" : 0
+      "DEFAULT" : false
     },
     
     {

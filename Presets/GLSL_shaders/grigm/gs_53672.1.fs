@@ -5,18 +5,7 @@
     "GLSLSandbox"
   ],
   "INPUTS" : [
-    {
-      "NAME" : "mouse",
-      "TYPE" : "point2D",
-      "MAX" : [
-        1,
-        1
-      ],
-      "MIN" : [
-        0,
-        0
-      ]
-    }
+
   ],
   "DESCRIPTION" : "Automatically converted from http:\/\/glslsandbox.com\/e#53672.1"
 }
@@ -31,7 +20,6 @@ precision mediump float;
 
 
 #define iTime TIME
-#define iMouse mouse
 #define iResolution RENDERSIZE 
 
 #define t (iTime*.5)

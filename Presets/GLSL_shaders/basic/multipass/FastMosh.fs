@@ -11,7 +11,7 @@
             "TYPE": "image"
         },
         {
-            "DEFAULT": 1,
+            "DEFAULT": true,
             "NAME": "update_keyframe",
             "TYPE": "bool"
         },

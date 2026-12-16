@@ -8,10 +8,6 @@
     "IMPORTED": {
     },
     "INPUTS": [
-        {
-            "NAME": "iChannel0",
-            "TYPE": "audio"
-        }
     ]
 }
 

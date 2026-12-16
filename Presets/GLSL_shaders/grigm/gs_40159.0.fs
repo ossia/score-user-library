@@ -8,10 +8,7 @@
     {
       "NAME" : "mouse",
       "TYPE" : "point2D",
-      "MAX" : [
-        1000,
-        1000
-      ],
+      "MAX" : [1.0, 1.0],
       "MIN" : [
         0,
         0
@@ -148,7 +145,7 @@ void main( void )
 {
 	float d = min(RENDERSIZE.x, RENDERSIZE.y);
     vec2 st = (gl_FragCoord.xy - (RENDERSIZE.xy / 2.0)) / d;
-    vec2 p =  (mouse.xy - (RENDERSIZE.xy / 2.0)) / d;
+    vec2 p =  (mouse * RENDERSIZE - (RENDERSIZE.xy / 2.0)) / d;
     vec3 color = vec3(0.0);
     float t = (TIME*speed)+TL;
     

@@ -16,8 +16,11 @@
   "DESCRIPTION" : "Automatically converted from https:\/\/www.shadertoy.com\/view\/Ml3XWX by TambakoJaguar.  A 3D, not really realistic but artistic presentation of falling snow... Please tell me what you think! :)\nUse the mouse to rotate around.\nI know if could be optimized to be faster...",
   "INPUTS" : [
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "MIN": [0.0, 0.0],
+      "MAX": [1.0, 1.0],
+      "DEFAULT": [0.0, 0.0]
     }
   ]
 }
@@ -241,10 +244,10 @@ const float aym = 1.5;
 void setCamera()
 {
    vec2 iMouse2;
-   if (iMouse.x==0. && iMouse.y==0.)
+   if ((mouse * RENDERSIZE).x==0. && (mouse * RENDERSIZE).y==0.)
       iMouse2 = vec2(0.5, 0.5);
    else
-      iMouse2 = iMouse.xy/RENDERSIZE.xy;
+      iMouse2 = mouse;
    
    campos = vec3(8.5, 0., 0.);
    campos.xy = rotateVec(campos.xy, -iMouse2.y*aym + aym*0.5);

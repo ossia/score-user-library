@@ -10,8 +10,11 @@
   "DESCRIPTION" : "Automatically converted from https:\/\/www.shadertoy.com\/view\/ws2GRm by Elyxian.  Raymarching a stepped noise function. Because the heightmap has infinitely steep sections, a maximum step size is enforced on the raymarching, with some interval bisection stuff to prevent overstepping. This gives pretty good (but imperfect) results.",
   "INPUTS" : [
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "MIN": [0.0, 0.0],
+      "MAX": [1.0, 1.0],
+      "DEFAULT": [0.0, 0.0]
     }
   ]
 }
@@ -295,7 +298,7 @@ void main() {
     vec3 rd = normalize(vec3(p, 1.4));
     // Rotates the ray depending on the mouse position. I lifted this from
     // https://www.shadertoy.com/view/XtGGRt, but it seems to be the common approach
-    vec2 mo = iMouse.xy / RENDERSIZE.xy-.5;
+    vec2 mo = mouse-.5;
     mo = (mo==vec2(-.5))?mo=vec2(0.16, -0.1):mo; // Default position of camera
     mo.x *= RENDERSIZE.x/RENDERSIZE.y;
     mo *= 3.0;

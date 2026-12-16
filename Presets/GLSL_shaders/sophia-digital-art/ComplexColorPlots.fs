@@ -4,10 +4,6 @@
   "DESCRIPTION": "https://www.shadertoy.com/view/lsycRW",
   "INPUTS": [
     {
-      "NAME": "iChannel0",
-      "TYPE": "image"
-    },
-    {
       "NAME": "iZoom",
       "TYPE": "float",
       "MIN": 0.0,
@@ -15,16 +11,16 @@
       "DEFAULT": 1.0
     },
     {
-      "NAME": "iMouse",
+      "NAME": "mouse",
       "TYPE": "point2D",
-      "DEFAULT": [0.0, 0.0],
-      "MAX": [640.0, 480.0],
+      "DEFAULT": [0.5, 0.5],
+      "MAX": [1.0, 1.0],
       "MIN": [0.0, 0.0]
     },
     {
       "NAME": "iColor",
       "TYPE": "color",
-      "DEFAULT": [0.7, 0.5, 0.0, 1.0]
+      "DEFAULT": [1.0, 1.0, 1.0, 1.0]
     }
   ]
 }
@@ -141,9 +137,9 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
     float SCALE = 8.0;
     
     // Normalized pixel coordinates (from 0 to 1)
-    vec2 uv = fragCoord.xy/RENDERSIZE.xy - vec2(.5);
+    vec2 uv = fragCoord.xy/RENDERSIZE.xy - mouse;
 	uv.x *= RENDERSIZE.x/RENDERSIZE.y;
-    uv *= SCALE;
+    uv *= SCALE * iZoom;
     
     vec2 o = f(uv);
     float h = atan(o.y, o.x);
@@ -164,6 +160,6 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
     	col = mix(col, vec3(1), smoothstep(.025, .0, abs(fract(sb + .5 + w) - .5 - w)));
     
     // Output to screen
-    fragColor = vec4(col,1.0);
+    fragColor = vec4(col * iColor.rgb,1.0);
 }
   void main(void) { mainImage(gl_FragColor, gl_FragCoord.xy); }

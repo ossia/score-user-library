@@ -79,62 +79,62 @@
     {
       "NAME" : "note0",
       "TYPE" : "bool",
-      "DEFAULT" : 0
+      "DEFAULT" : false
     },
     {
       "NAME" : "note1",
       "TYPE" : "bool",
-      "DEFAULT" : 0
+      "DEFAULT" : false
     },
     {
       "NAME" : "note2",
       "TYPE" : "bool",
-      "DEFAULT" : 0
+      "DEFAULT" : false
     },
     {
       "NAME" : "note3",
       "TYPE" : "bool",
-      "DEFAULT" : 0
+      "DEFAULT" : false
     },
     {
       "NAME" : "note4",
       "TYPE" : "bool",
-      "DEFAULT" : 0
+      "DEFAULT" : false
     },
     {
       "NAME" : "note5",
       "TYPE" : "bool",
-      "DEFAULT" : 0
+      "DEFAULT" : false
     },
     {
       "NAME" : "note6",
       "TYPE" : "bool",
-      "DEFAULT" : 0
+      "DEFAULT" : false
     },
     {
       "NAME" : "note7",
       "TYPE" : "bool",
-      "DEFAULT" : 0
+      "DEFAULT" : false
     },
     {
       "NAME" : "note8",
       "TYPE" : "bool",
-      "DEFAULT" : 0
+      "DEFAULT" : false
     },
     {
       "NAME" : "note9",
       "TYPE" : "bool",
-      "DEFAULT" : 0
+      "DEFAULT" : false
     },
     {
       "NAME" : "note10",
       "TYPE" : "bool",
-      "DEFAULT" : 0
+      "DEFAULT" : false
     },
     {
       "NAME" : "note11",
       "TYPE" : "bool",
-      "DEFAULT" : 0
+      "DEFAULT" : false
     }
   ],
   "CREDIT" : "VIDVOX"

@@ -58,13 +58,13 @@
             "TYPE": "float"
         },
         {
-            "DEFAULT": 1,
+            "DEFAULT": true,
             "LABEL": "Sinusoidal",
             "NAME": "doSin",
             "TYPE": "bool"
         },
         {
-            "DEFAULT": 1,
+            "DEFAULT": true,
             "LABEL": "Mirror",
             "NAME": "mirror",
             "TYPE": "bool"

@@ -30,7 +30,7 @@
             "TYPE": "float",
            "DEFAULT": 0.0087,
             "MIN": 0.0005,
-            "MAX": 0.0050
+            "MAX": 0.01
         },
                   {
             "NAME": "seed2",

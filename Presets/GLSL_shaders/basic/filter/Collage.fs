@@ -23,12 +23,12 @@
             "TYPE": "float"
         },
         {
-            "DEFAULT": 1,
+            "DEFAULT": true,
             "NAME": "allow_flips_h",
             "TYPE": "bool"
         },
         {
-            "DEFAULT": 0,
+            "DEFAULT": false,
             "NAME": "allow_flips_v",
             "TYPE": "bool"
         }

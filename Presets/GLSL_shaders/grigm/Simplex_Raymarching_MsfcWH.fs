@@ -11,8 +11,11 @@
   "DESCRIPTION" : "Automatically converted from https:\/\/www.shadertoy.com\/view\/MsfcWH by Tidensbarn.  Simplex noise raymarching\nMouse enabled",
   "INPUTS" : [
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "MIN": [0.0, 0.0],
+      "MAX": [1.0, 1.0],
+      "DEFAULT": [0.0, 0.0]
     }
   ]
 }
@@ -68,7 +71,7 @@ void main() {
 
 	vec2 uv = isf_FragNormCoord *2. - 1.;
 	
-    float len = length((iMouse.xy / RENDERSIZE.xy) * 2. - 1. - uv);
+    float len = length((mouse) * 2. - 1. - uv);
     float len2 = len * len;
     
     vec3 v = vec3(uv * 4.3 * len2, TIME * 3.61 );
@@ -79,7 +82,7 @@ void main() {
     
     float max = 6.;
     
-    float m = iMouse.x * 1. + RENDERSIZE.x /2.;
+    float m = (mouse * RENDERSIZE).x * 1. + RENDERSIZE.x /2.;
     
     
     for(float i = 0.01;i<1.;i+=.009) {
