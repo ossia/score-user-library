@@ -49,6 +49,7 @@ void main( void ) {
 	
 	
 	
+	gl_FragColor = vec4(0.0);
 	float x = gl_FragCoord.x - RENDERSIZE.x / 2.0;
 	float y = gl_FragCoord.y - RENDERSIZE.y / 2.0;
 	for (float i = 0.; i < iter; i++)

@@ -18,8 +18,11 @@
   "DESCRIPTION" : "Automatically converted from https:\/\/www.shadertoy.com\/view\/MtlSz8 by Xor.  Use the mouse to move scene.\nA simple 3D scene. The code definitely could be clean up.",
   "INPUTS" : [
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "MIN": [0.0, 0.0],
+      "MAX": [1.0, 1.0],
+      "DEFAULT": [0.0, 0.0]
     }
   ]
 }
@@ -72,9 +75,9 @@ float noisetile(vec2 n, vec2 s)
 void doCamera( out vec3 camPos, out vec3 camTar, in float time, in float mouseX )
 {
     vec2 dir = vec2(0.5,0.5) * 6.2831;
-    if (dot(iMouse.xy,vec2(1.0))>0.0)
+    if (dot((mouse * RENDERSIZE),vec2(1.0))>0.0)
     {
-    	dir = ((iMouse.xy/RENDERSIZE.xy-0.5) * vec2(1.0,0.5)) * 6.2831;
+    	dir = ((mouse-0.5) * vec2(1.0,0.5)) * 6.2831;
     }
     vec3 pos = vec3(noise(vec2(0.02,0.01)*TIME)*20.0,0.5,TIME*0.2);
 	camPos =  pos;
@@ -189,7 +192,7 @@ void main() {
 
 
     vec2 p = (-RENDERSIZE.xy + 2.0*gl_FragCoord.xy)/RENDERSIZE.y;
-    vec2 m = iMouse.xy/RENDERSIZE.xy;
+    vec2 m = mouse;
     
     // camera movement
     vec3 ro, ta;

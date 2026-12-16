@@ -107,7 +107,7 @@ void main()	{
 	vec4		inputPixelColor = vec4(0.0);
 	vec2		loc = gl_FragCoord.xy;
 	
-	if ((TIME < 0.1)||(restartNow))	{
+	if ((TIME < 0.1)||(restartNow)||(IMG_THIS_PIXEL(lastData).a == 0.0))	{
 		//	randomize the start conditions
 		float	alive = rand(vec2(TIME+1.0,2.1*TIME+0.1)*loc);
 		if (alive > 1.0 - startThresh)	{
@@ -166,5 +166,5 @@ void main()	{
 		}
 	}
 	
-	gl_FragColor = inputPixelColor;
+	gl_FragColor = vec4(inputPixelColor.rgb, 1.0);
 }

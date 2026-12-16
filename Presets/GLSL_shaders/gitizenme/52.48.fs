@@ -8,18 +8,9 @@
     },
     "INPUTS": [
         {
-            "DEFAULT": [
-                -231.55,
-                -124.32
-            ],
-            "MAX": [
-                360,
-                360
-            ],
-            "MIN": [
-                -360,
-                -360
-            ],
+            "DEFAULT": [-0.1206, -0.1151],
+            "MAX": [1.0, 1.0],
+            "MIN": [-1.0, -1.0],
             "NAME": "pos",
             "TYPE": "point2D"
         },
@@ -195,7 +186,7 @@ vec3 Bg(vec3 rd) {
 void main() {
 
     vec2 uv = (gl_FragCoord.xy-.5*RENDERSIZE.xy)/RENDERSIZE.y;
-	vec2 m = pos.xy/RENDERSIZE.xy;
+	vec2 m = pos;
     
     vec3 col = vec3(0);
     

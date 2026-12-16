@@ -9,10 +9,6 @@
     },
     "INPUTS": [
         {
-            "NAME": "iMouse",
-            "TYPE": "point2D"
-        },
-        {
             "NAME": "reset",
             "TYPE": "event"
         }

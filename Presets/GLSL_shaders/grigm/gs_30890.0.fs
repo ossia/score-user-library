@@ -120,12 +120,10 @@ void main() {
 	
 	float dist = 1e20;
 	
-	dist = min(dist, abs_dist(position, point0));
-	dist = min(dist, abs_dist(position, point1));
-	dist = min(dist, abs_dist(position, point2));
-	dist = min(dist, abs_dist(position, point3));
-	
-	dist *= dist_p_1;
+	dist = min(dist, abs_dist(position, point0)*dist_p_1);
+	dist = min(dist, abs_dist(position, point1)*dist_p_2);
+	dist = min(dist, abs_dist(position, point2)*dist_p_3);
+	dist = min(dist, abs_dist(position, point3)*dist_p_4);
 
 	
 	float f = floor(dist*steps_count)/steps_count;

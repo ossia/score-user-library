@@ -6,14 +6,6 @@
 	"DESCRIPTION": "",
 	"INPUTS": [
 		{
-			"NAME": "inputImage",
-			"TYPE" : "image"
-		},
-			{
-		"NAME": "iChannel0",
-		"TYPE" : "image"
-		},
-		{
 			"NAME": "iZoom",
 			"TYPE" : "float",
 			"MIN" : 0.0,
@@ -23,24 +15,24 @@
 		{
 			"NAME": "iSteps",
 			"TYPE" : "float",
-			"MIN" : 2.0,
-			"MAX" : 75.0,
-			"DEFAULT" : 19.0
+			"MIN" : 1.0,
+			"MAX" : 200.0,
+			"DEFAULT" : 100.0
 		},
 		{
-			"NAME" :"iMouse",
+			"NAME" :"mouse",
 			"TYPE" : "point2D",
-			"DEFAULT" : [0.0, 0.0],
-			"MAX" : [640.0, 480.0],
+			"DEFAULT" : [0.5, 0.5],
+			"MAX" : [1.0, 1.0],
 			"MIN" : [0.0, 0.0]
 		},
 		{
 			"NAME": "iColor", 
 			"TYPE" : "color", 
 			"DEFAULT" : [
-				0.9, 
-				0.6, 
-				0.0, 
+				1.0, 
+				1.0, 
+				1.0, 
 				1.0
 			]
 		}
@@ -113,14 +105,14 @@ float de(vec3 p) {
 
 void main(void)
 {  
-    vec2 uv = -1. + 2. *iZoom * isf_FragNormCoord;
+    vec2 uv = 2. * (iZoom * isf_FragNormCoord - mouse);
  
     vec3 ro = vec3(0, -TIME * 6., -0);
     vec3 rd = normalize(vec3(uv, .4 - length(uv))); // fisheye learnt from xt95 & lamogui
     
     vec3 p;
     float t = 0., ri;
-    for (float i = 0.; i < 1.; i += .01) {
+    for (float i = 0.; i < iSteps * .01; i += .01) {
         ri = i;
         p = ro + rd * t;
         float d = de(p);
@@ -134,5 +126,5 @@ void main(void)
     c += g * .03; // glow trick from balkhan https://www.shadertoy.com/view/4t2yW1
     c = mix(c, vec3(.1, .1, .12), 1. - exp(-.07*t*t)); // fog
 
-    gl_FragColor = vec4(c, 1);
+    gl_FragColor = vec4(c * iColor.rgb, 1);
 }

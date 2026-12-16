@@ -153,12 +153,12 @@
             "TYPE": "point2D"
         },
         {
-            "DEFAULT": 1,
+            "DEFAULT": true,
             "NAME": "mirrorX",
             "TYPE": "bool"
         },
         {
-            "DEFAULT": 0,
+            "DEFAULT": false,
             "NAME": "mirrorY",
             "TYPE": "bool"
         }

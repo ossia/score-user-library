@@ -56,13 +56,13 @@
     {
     "NAME" : "Vmirror",
     "LABEL" : "Vert Mirror",
-    "DEFAULT": 1.0,
+    "DEFAULT": true,
     "TYPE" : "bool"
     },
     {
     "NAME" : "Hmirror",
     "LABEL" : "Hoz Mirror",
-    "DEFAULT": 1.0,
+    "DEFAULT": true,
     "TYPE" : "bool"
     },
     {

@@ -9,7 +9,7 @@
     {
       "NAME" : "color_invert",
       "TYPE" : "bool",
-      "DEFAULT" : 1
+      "DEFAULT" : true
     },
     {
       "NAME" : "iter",

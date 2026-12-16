@@ -9,19 +9,10 @@
     },
     "INPUTS": [
         {
-            "DEFAULT": [
-                0,
-                0
-            ],
+            "DEFAULT": [0.0, 0.0],
             "LABEL": "pos",
-            "MAX": [
-                100,
-                100
-            ],
-            "MIN": [
-                -100,
-                -1000
-            ],
+            "MAX": [1.0, 1.0],
+            "MIN": [0.0, 0.0],
             "NAME": "pos",
             "TYPE": "point2D"
         },
@@ -212,8 +203,8 @@ void main() {
   vec2 p = (-RENDERSIZE.xy + 2.0*gl_FragCoord.xy)/RENDERSIZE.y;
 
   // camera       
-  float theta	= radians(360.)*(pos.x/RENDERSIZE.x-0.5);
-  float phi	= radians(90.)*(pos.y/RENDERSIZE.y-0.5)-1.;
+  float theta	= radians(360.)*(pos.x-0.5);
+  float phi	= radians(90.)*(pos.y-0.5)-1.;
   vec3 ro = 6. * vec3( sin(phi)*cos(theta),cos(phi),sin(phi)*sin(theta));
   vec3 ta = vec3( 0 );
 

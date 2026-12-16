@@ -40,13 +40,13 @@
 			"NAME": "randomize_size",
 			"LABEL": "Randomize Size",
 			"TYPE": "bool",
-			"DEFAULT": 1.0
+			"DEFAULT": true
 		},
 		{
 			"NAME": "auto_time",
 			"LABEL": "Auto Time",
 			"TYPE": "bool",
-			"DEFAULT": 1.0
+			"DEFAULT": true
 		},
 		{
 			"NAME": "manual_time",
@@ -60,7 +60,7 @@
 			"NAME": "randomize_zoom",
 			"LABEL": "Randomize Zoom",
 			"TYPE": "bool",
-			"DEFAULT": 0.0
+			"DEFAULT": false
 		},
 		{
 			"NAME": "use_alt_image",

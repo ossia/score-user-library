@@ -5,18 +5,7 @@
     "GLSLSandbox"
   ],
   "INPUTS" : [
-    {
-      "NAME" : "mouse",
-      "TYPE" : "point2D",
-      "MAX" : [
-        1,
-        1
-      ],
-      "MIN" : [
-        0,
-        0
-      ]
-    }
+
   ],
   "DESCRIPTION" : "Automatically converted from http:\/\/glslsandbox.com\/e#36711.0"
 }
@@ -105,7 +94,6 @@ vec4 Wave(in vec3 pos, in float amp, in float freq, in float alpha, out bool out
 
 void main( void ) {
 
-	vec2 mousePos = mouse * RENDERSIZE.xy;// ( isf_FragNormCoord ) + mouse / 4.0;
 
 	
 
@@ -128,7 +116,7 @@ void main( void ) {
 	//vec4 wave02 = Wave(wavePos,ampMove/8.0, 1.0);
 	
 	
-	vec4 outCol;// = sphere01.a > 0.0 ? sphere01 : sky();
+	vec4 outCol = vec4(0.0);// = sphere01.a > 0.0 ? sphere01 : sky();
 	vec4 waves;
 	const float waveSpacing = 20.0;
 	const float numWaves = 30.0;

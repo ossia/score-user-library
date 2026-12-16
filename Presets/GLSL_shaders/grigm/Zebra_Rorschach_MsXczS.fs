@@ -21,7 +21,7 @@ void main() {
 
 
 
-    gl_FragColor-=gl_FragColor;
+    gl_FragColor = vec4(0.0);
     vec2 R = RENDERSIZE.xy;
 	vec3 p = vec3((gl_FragCoord.xy+gl_FragCoord.xy-R.xy)/R.y, .5), z=normalize(p);
     for (float i = 1.; i > 0.; i-=.01)

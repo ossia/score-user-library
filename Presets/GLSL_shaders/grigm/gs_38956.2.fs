@@ -48,13 +48,6 @@
 		"MAX": 10.0
 	},
 	{
-		"NAME": "atanP3",
-		"TYPE": "float",
-		"DEFAULT": 2.0,
-		"MIN": -10.0,
-		"MAX": 10.0
-	},
-    {
       "NAME" : "color_1",
       "TYPE" : "color",
       "DEFAULT" : [

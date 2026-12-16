@@ -12,8 +12,11 @@
   "DESCRIPTION" : "Automatically converted from https:\/\/www.shadertoy.com\/view\/XlfGRj by Kali.  Sorry but I'm so in love with this formula, I'll be probably writing a lot of shaders based on it. I put the params on top to play with. Mouse enabled to explore different regions. It should work fine on full screen with a decent gpu",
   "INPUTS" : [
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "MIN": [0.0, 0.0],
+      "MAX": [1.0, 1.0],
+      "DEFAULT": [0.0, 0.0]
     },
     
 		
@@ -128,8 +131,8 @@ void main()
 	float time=TIME*speed+.25;
 
 	//mouse rotation
-	float a1=.5+iMouse.x/RENDERSIZE.x*2.;
-	float a2=.8+iMouse.y/RENDERSIZE.y*2.;
+	float a1=.5+mouse.x*2.;
+	float a2=.8+mouse.y*2.;
 	mat2 rot1=mat2(cos(a1),sin(a1),-sin(a1),cos(a1));
 	mat2 rot2=mat2(cos(a2),sin(a2),-sin(a2),cos(a2));
 	dir.xz*=rot1;

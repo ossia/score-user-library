@@ -24,6 +24,7 @@ precision mediump float;
 void main( void )
 {
 
+	gl_FragColor = vec4(0.0);
 	vec2 uv =  8.*( isf_FragNormCoord )-4.0  ;
 	
 	uv.x *= RENDERSIZE.x/RENDERSIZE.y;

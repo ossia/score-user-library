@@ -162,7 +162,7 @@ void main( void )
     	s+=0.05;
     }
     vt=normalize(vt);
-    float n=clamp(0.5,70.8,abs(dot(rayDir*e,nrm(vt*ht))/((s*s)))); 
+    float n=min(abs(dot(rayDir*e,nrm(vt*ht))/((s*s))),70.8); 
     vec3 clr =float(show)*(vec3(vt.z*vt.x*vt.z)+vt)*(n);	
     gl_FragColor = vec4(clr, 1.0);
 }

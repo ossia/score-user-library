@@ -5,14 +5,6 @@
     "GLSLSandbox"
   ],
   "INPUTS" : [
-	{
-			"NAME": "AMOUNT_1",
-			"TYPE": "float",
-			"DEFAULT": 0.0,
-			"MIN": 0.0,
-			"MAX": 50.0
-			
-		}
   ],
   "DESCRIPTION" : "Automatically converted from http:\/\/glslsandbox.com\/e#54364.0"
 }

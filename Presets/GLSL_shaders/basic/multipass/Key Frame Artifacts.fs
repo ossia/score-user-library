@@ -13,7 +13,7 @@
     {
       "NAME" : "updateKeyFrame",
       "TYPE" : "bool",
-      "DEFAULT" : 0,
+      "DEFAULT" : false,
       "LABEL" : "Update Key Frame"
     },
     {

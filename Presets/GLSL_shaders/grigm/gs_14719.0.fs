@@ -79,7 +79,7 @@ void main( void ) {
 	vec2 position = ( isf_FragNormCoord);
 	
 	vec2 p = vec2(position.x+position.y,position.x-position.y);
-	float dist;
+	float dist = 0.0;
 	for(int i=1;i<50;i++){
 		vec2 newp=p;
 		newp.x+=(0.11/float(i))*sin(float(i)*p.y*4.0+TIME*0.3)*2.2+1.2;

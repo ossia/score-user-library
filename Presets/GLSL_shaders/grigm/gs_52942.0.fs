@@ -54,6 +54,7 @@ void main( void ) {
 	
 	//vec4 color = IMG_NORM_PIXEL(backbuffer,mod(gl_FragCoord.xy,1.0));
 	
+	gl_FragColor = vec4(0.0);
 	for(int i = 0; i < 60; i++){
 		float a = TIME * 1.5 + float(i) * 95.471234987234;
 		float x = line(a);

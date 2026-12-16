@@ -10,11 +10,6 @@
   "DESCRIPTION" : "Automatically converted from https:\/\/www.shadertoy.com\/view\/Mlf3DB by hughsk.  A tunnel is of course obligatory :)",
   "INPUTS" : [
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
-    },
-    
-    {
 			"NAME": "speed",
 			"TYPE": "float",
 			"DEFAULT": 1.0,
@@ -268,14 +263,13 @@ void main() {
 
 
     vec2 p = (-RENDERSIZE.xy + 2.0*gl_FragCoord.xy)/RENDERSIZE.y;
-    vec2 m = iMouse.xy/RENDERSIZE.xy;
     //-----------------------------------------------------
     // camera
     //-----------------------------------------------------
     
     // camera movement
     vec3 ro, ta;
-    doCamera( ro, ta, (TIME*speed), m.x );
+    doCamera( ro, ta, (TIME*speed), 0.0 );
     // camera matrix
     mat3 camMat = calcLookAtMatrix( ro, ta, 0.0 );  // 0.0 is the camera roll
     

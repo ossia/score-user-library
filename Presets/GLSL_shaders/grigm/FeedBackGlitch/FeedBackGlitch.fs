@@ -127,7 +127,7 @@ void main() {
   vec4 new_ = IMG_NORM_PIXEL(inputImage, pos);
   vec4 U = vec4(0.0);
   
-  U =IMG_NORM_PIXEL(one, isf_FragNormCoord+vec2(offset*0.01))*mix_var + IMG_NORM_PIXEL(one, isf_FragNormCoord-vec2(offset*0.01))*mix_var;
+  U =IMG_NORM_PIXEL(one, isf_FragNormCoord+vec2(offset*0.01)+vec2(offset_right, 0.0))*mix_var + IMG_NORM_PIXEL(one, isf_FragNormCoord-vec2(offset*0.01))*mix_var;
 
 
   gl_FragColor =(new_)+(U-old/2.0);

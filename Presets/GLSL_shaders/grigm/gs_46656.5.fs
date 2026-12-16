@@ -5,18 +5,7 @@
     "GLSLSandbox"
   ],
   "INPUTS" : [
-    {
-      "NAME" : "mouse",
-      "TYPE" : "point2D",
-      "MAX" : [
-        1,
-        1
-      ],
-      "MIN" : [
-        0,
-        0
-      ]
-    }
+
   ],
   "DESCRIPTION" : "Automatically converted from http:\/\/glslsandbox.com\/e#46656.5"
 }
@@ -31,8 +20,6 @@ precision highp float;
 
 
 #define SP (isf_FragNormCoord.xy)
-#define M (mouse.xy)
-#define I (M * 2.0 - 1.0)
 #define F (gl_FragCoord.xy)
 #define R (RENDERSIZE.xy)
 #define Rmin min(R.x,R.y)

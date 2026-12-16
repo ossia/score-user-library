@@ -25,8 +25,11 @@
       "TYPE" : "image"
     },
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "MIN": [0.0, 0.0],
+      "MAX": [1.0, 1.0],
+      "DEFAULT": [0.0, 0.0]
     }
   ]
 }
@@ -49,7 +52,7 @@ void main()
     vec2 coord = vec2(dx*floor(uv.x/dx), dy*floor(uv.y/dy)) + dx/2.0;
     vec4 noise = IMG_NORM_PIXEL(iChannel0,mod(coord,1.0));
     
-    vec2 m = vec2(iMouse.x, iMouse.y);
+    vec2 m = vec2((mouse * RENDERSIZE).x, (mouse * RENDERSIZE).y);
     float dist = 1.-distance(m/RENDERSIZE.xy, coord)*3.5;
     dist = step(0.6, dist);
 

@@ -14,14 +14,6 @@
 		
 	},
 	{
-		"NAME": "rot_sin_amp",
-		"TYPE": "float",
-		"DEFAULT": 0.8,
-		"MIN": 0.5,
-		"MAX": 1.2
-		
-	},
-	{
 		"NAME": "CUBE_SIZE",
 		"TYPE": "float",
 		"DEFAULT": 4,
@@ -35,22 +27,6 @@
 		"DEFAULT": 1,
 		"MIN": 0,
 		"MAX": 3.0
-		
-	},
-	{
-		"NAME": "center_line_dr1",
-		"TYPE": "float",
-		"DEFAULT": 0,
-		"MIN": 0,
-		"MAX": 2
-		
-	},
-	{
-		"NAME": "center_line_dr2",
-		"TYPE": "float",
-		"DEFAULT": 1,
-		"MIN": 0,
-		"MAX": 2
 		
 	}
   ],
@@ -85,7 +61,7 @@ vec3  iResolution;
                                                  // draw segment [a,b]
 #define D(m)  3e-3/length( m.x*v - u+a )
 #define L   ; m.x= dot(u-a,v=b-a)/dot(v,v); o.z += D(m); o += D(clamp(m,0.,2.));
-#define P     b=c= vec2(r.x,1)/(4.+r.y) L   b=a*I L   a=c*I L   a=c; r= I*r.yx;
+#define P     b=c= vec2(r.x,CUBE_H)/(CUBE_SIZE+r.y) L   b=a*I L   a=c*I L   a=c; r= I*r.yx;
 
 void mainImage(out vec4 o, vec2 U)
 {   vec2 v,m, I=vec2(2,-1), a,b,c=iResolution.xy, 
