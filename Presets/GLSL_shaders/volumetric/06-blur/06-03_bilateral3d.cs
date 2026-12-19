@@ -60,26 +60,28 @@ void main()
     ivec3 pos = ivec3(gl_GlobalInvocationID.xyz);
     ivec3 size = imageSize(volOut);
     if(any(greaterThanEqual(pos, size))) return;
-    vec3 p  = (vec3(pos) + 0.5) / vec3(size);
-    vec3 pc = p * 2.0 - 1.0;
 
-    vec3 invSize = 1.0 / vec3(size);
-    vec4 center = texture(volIn, (vec3(pos)+0.5)*invSize);
+    // Taps sit on voxel centres, so texelFetch on the clamped index reads
+    // what the clamp-to-edge sampler returned, without the filtering cost.
+    vec4 center = texelFetch(volIn, pos, 0);
     vec4 acc = vec4(0.0);
     float W = 0.0;
     float ss = sigmaSpace*sigmaSpace;
     float sc = sigmaColor*sigmaColor;
+    // exp(-(i^2+j^2+k^2)/2ss) = g[i] g[j] g[k]: 3 exps instead of 125.
+    float g1 = exp(-1.0/(2.0*ss)), g2 = exp(-4.0/(2.0*ss));
+    float g[5] = float[5](g2, g1, 1.0, g1, g2);
+    float invTwoSc = 1.0/(2.0*sc);
     const int R = 2;
     for(int k=-R;k<=R;k++)
     for(int j=-R;j<=R;j++)
     for(int i=-R;i<=R;i++){
-        vec3 uvw = (vec3(pos)+0.5+vec3(i,j,k))*invSize;
-        vec4 s = texture(volIn, uvw);
-        float ws = exp(-float(i*i+j*j+k*k)/(2.0*ss));
-        float wc = exp(-dot(s-center,s-center)/(2.0*sc));
+        vec4 s = texelFetch(volIn, clamp(pos + ivec3(i,j,k), ivec3(0), size - 1), 0);
+        float ws = g[i+R]*g[j+R]*g[k+R];
+        vec4 d = s - center;
+        float wc = exp(-dot(d,d)*invTwoSc);
         acc += ws*wc*s;
         W   += ws*wc;
     }
     imageStore(volOut, pos, acc/max(W,1e-6));
-
 }
