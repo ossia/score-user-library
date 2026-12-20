@@ -10,8 +10,11 @@
   "DESCRIPTION" : "Automatically converted from https:\/\/www.shadertoy.com\/view\/WtXXDf by jeyko.  function visualization technique and directional derivative shadows borrowed from IQ's two tweet derivative shader - https:\/\/www.shadertoy.com\/view\/MsfGzM",
   "INPUTS" : [
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "MIN": [0.0, 0.0],
+      "MAX": [1.0, 1.0],
+      "DEFAULT": [0.0, 0.0]
     }
   ]
 }
@@ -37,7 +40,7 @@ float hashFloat(float value) { return hashFloat(vec4(value)).x; }
 #define pi acos(-1.)
 
 
-//#define iMouse.x (iMouse.x + sin(TIME))
+//#define (mouse * RENDERSIZE).x ((mouse * RENDERSIZE).x + sin(TIME))
 
 
 mat2 rot(float d){return mat2(cos(d),-sin(d), sin(d), cos(d));}
@@ -61,7 +64,7 @@ float valueNoise (float z){
 vec3 background(vec2 uv){
     vec3 c = vec3(0);
     
-    uv += 0.2*iMouse.x/RENDERSIZE.y;
+    uv += 0.2*(mouse * RENDERSIZE).x/RENDERSIZE.y;
     uv *= 9.;
     
     vec2 id = floor(uv);
@@ -118,8 +121,8 @@ float map(vec3 p){
 	float h = 10e9;
     vec3 q = p;
     p.y += sin(p.z*1.)*0.3;
-    p.x -= p.z*(1. + sin(iMouse.x/RENDERSIZE.y)*0.1);
-    //p.z += 10.*iMouse.x/RENDERSIZE.y;
+    p.x -= p.z*(1. + sin((mouse * RENDERSIZE).x/RENDERSIZE.y)*0.1);
+    //p.z += 10.*(mouse * RENDERSIZE).x/RENDERSIZE.y;
     for (int i = 0; i < 2; i++){
     	p.z -= 0.2;
         p.xy *= rot(0.4*pi );
@@ -160,7 +163,7 @@ void main() {
     vec3 ro = vec3(0);
    	vec3 rd= normalize(vec3(uv, 1.));
     
-    //ro.z  += 100.*iMouse.x/RENDERSIZE.y;
+    //ro.z  += 100.*(mouse * RENDERSIZE).x/RENDERSIZE.y;
     ro.z +=30.2;
     
     vec3 p = ro;

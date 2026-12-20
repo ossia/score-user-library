@@ -14,8 +14,11 @@
   "DESCRIPTION" : "Automatically converted from https:\/\/www.shadertoy.com\/view\/ltfXWr by Flyguy.  Testing ray-marched heightmap terrain made up of vertical triangular prisms to mimic the look of low-poly, flat-shaded mesh terrain. \nIncrease\/decrease QUAD_SIZE to make the terrain less\/more detailed.",
   "INPUTS" : [
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "MIN": [0.0, 0.0],
+      "MAX": [1.0, 1.0],
+      "DEFAULT": [0.0, 0.0]
     }
   ]
 }
@@ -190,7 +193,7 @@ void main()
     vec2 res = RENDERSIZE.xy / RENDERSIZE.y;
 	vec2 uv = gl_FragCoord.xy / RENDERSIZE.y;
     
-    vec3 angles = vec3((iMouse.xy/RENDERSIZE.xy)*pi,0);
+    vec3 angles = vec3((mouse)*pi,0);
     
     angles.xy *= vec2(2.0,1.0);
     angles.y = clamp(angles.y,0.0,tau/4.0);

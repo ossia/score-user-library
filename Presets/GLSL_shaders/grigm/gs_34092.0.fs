@@ -39,7 +39,7 @@
 				"floor",
 				"fract"
 			],
-			"DEFAULT": 8
+			"DEFAULT": 6
 		},
 		{
 			"NAME": "colomn",

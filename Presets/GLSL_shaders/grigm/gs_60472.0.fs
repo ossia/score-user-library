@@ -5,18 +5,7 @@
     "GLSLSandbox"
   ],
   "INPUTS" : [
-    {
-      "NAME" : "mouse",
-      "TYPE" : "point2D",
-      "MAX" : [
-        1,
-        1
-      ],
-      "MIN" : [
-        0,
-        0
-      ]
-    }
+
   ],
   "DESCRIPTION" : "Automatically converted from http:\/\/glslsandbox.com\/e#60472.0"
 }
@@ -59,7 +48,6 @@ void main( void )
     vec3 ray = normalize(vec3(pos, 0.0) - cameraPos);
     vec3 cur = cameraPos;
 
-    vec2 mouseNorm = mouse * 2.0 - 1.0;
     float size = 1.0 - sin(TIME);
     for (int i = 0; i < 16; i++)
     {

@@ -6,10 +6,6 @@
 	"DESCRIPTION": "",
 	"INPUTS": [
 		{
-			"NAME": "inputImage",
-			"TYPE" : "image"
-		},
-		{
 			"NAME": "iZoom",
 			"TYPE" : "float",
 			"MIN" : 0.0,
@@ -17,26 +13,19 @@
 			"DEFAULT" : 1.0
 		},
 		{
-			"NAME": "iSteps",
-			"TYPE" : "float",
-			"MIN" : 2.0,
-			"MAX" : 75.0,
-			"DEFAULT" : 19.0
-		},
-		{
-			"NAME" :"iMouse",
+			"NAME" :"mouse",
 			"TYPE" : "point2D",
-			"DEFAULT" : [0.0, 0.0],
-			"MAX" : [640.0, 480.0],
+			"DEFAULT" : [0.5, 0.5],
+			"MAX" : [1.0, 1.0],
 			"MIN" : [0.0, 0.0]
 		},
 		{
 			"NAME": "iColor", 
 			"TYPE" : "color", 
 			"DEFAULT" : [
-				0.9, 
-				0.6, 
-				0.0, 
+				1.0, 
+				1.0, 
+				1.0, 
 				1.0
 			]
 		}
@@ -302,8 +291,8 @@ vec4 imageFunction(vec2 pos)
 void main(void)
 {
 	vec2 uv = iZoom * isf_FragNormCoord; 
-	uv.x -= 0.0;
-	uv.y -= 0.0;
+	uv.x -= mouse.x - 0.5;
+	uv.y -= mouse.y - 0.5;
 
     uv.x *= RENDERSIZE.x/ RENDERSIZE.y;	
 	vec4 res = imageFunction(uv);
@@ -311,5 +300,5 @@ void main(void)
 	color = (color+1.0)*0.5;	
 	color.w=1.0;
 
-	gl_FragColor = color;		
+	gl_FragColor = color * vec4(iColor.rgb, 1.0);		
 }

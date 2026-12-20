@@ -11,10 +11,10 @@
       "DEFAULT": 1.0
     },
     {
-      "NAME": "iMouse",
+      "NAME": "mouse",
       "TYPE": "point2D",
-      "DEFAULT": [0.0, 0.0],
-      "MAX": [640.0, 480.0],
+      "DEFAULT": [0.5, 0.5],
+      "MAX": [1.0, 1.0],
       "MIN": [0.0, 0.0]
     },
     {
@@ -78,7 +78,7 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
     //  AAIPalette[2]=vec3(000,000,255)/255.;
     //  AAIPalette[1]=vec3(075,000,130)/255.;
     //  AAIPalette[0]=vec3(143,000,255)/255.;
-   vec2 p=(uv-.5);
+   vec2 p=(uv-.5)-(mouse-.5);
    p.x*=RENDERSIZE.x/RENDERSIZE.y;
    
    // fractal

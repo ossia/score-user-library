@@ -43,6 +43,7 @@ void render (float a){
 #define PI acos(-1.)
 
 void main( void ) {
+	gl_FragColor = vec4(0.0);
 	if(invers){
 		gl_FragColor = vec4(1.0);
 	}

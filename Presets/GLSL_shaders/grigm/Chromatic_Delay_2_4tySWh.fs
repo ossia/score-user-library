@@ -21,13 +21,6 @@
 			"DEFAULT": 0.75
 		},
 		{
-			"NAME": "AB_SCALE",
-			"TYPE": "float",
-			"MIN": 0.0,
-			"MAX": 3.0,
-			"DEFAULT": 0.75
-		},
-		{
 			"NAME": "RED_SPEED",
 			"TYPE": "float",
 			"MIN": 0.0,
@@ -85,8 +78,8 @@ void main()
 	vec2 uv = (-RENDERSIZE.xy + 2.0 * gl_FragCoord.xy) / RENDERSIZE.y;
    	
     vec3 color = vec3(0);
-    color.r+=diskColorr(uv, vec2(0.00, 0.00) * AB_SCALE);
-    color.g+=diskColorg(uv, vec2(0.00, 0.00) * AB_SCALE);
-    color.b+=diskColorb(uv, vec2(0.00, 0.00) * AB_SCALE);
+    color.r+=diskColorr(uv, vec2(0.00, 0.00) * 0.75);
+    color.g+=diskColorg(uv, vec2(0.00, 0.00) * 0.75);
+    color.b+=diskColorb(uv, vec2(0.00, 0.00) * 0.75);
     gl_FragColor = vec4(color, 1.0);
 }

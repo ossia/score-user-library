@@ -16,8 +16,11 @@
   "DESCRIPTION" : "Automatically converted from https:\/\/www.shadertoy.com\/view\/4tlfDn by mhnewman.  Simple to reuse, fast voxel engine. Create your scene by filling in setCamera(), voxelHit(), and voxelColor().",
   "INPUTS" : [
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "MIN": [0.0, 0.0],
+      "MAX": [1.0, 1.0],
+      "DEFAULT": [0.0, 0.0]
     }
   ]
 }
@@ -43,8 +46,8 @@ float setCamera(out vec3 eye, out vec3 center) {
     
     // Fill in this function.
     vec2 m = vec2(0.1 * TIME, 0.7);
-    if (iMouse.x > 0.0)
-        m = iMouse.xy / RENDERSIZE.xy;
+    if ((mouse * RENDERSIZE).x > 0.0)
+        m = mouse;
     m *= 6.283185 * vec2(1.0, 0.25);    
     float dist = 20.0;
     center = vec3(0.5);

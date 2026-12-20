@@ -8,6 +8,10 @@
     {
       "NAME" : "mouse",
       "TYPE" : "point2D",
+      "DEFAULT" : [
+        0.5,
+        0.5
+      ],
       "MAX" : [
         1,
         1
@@ -60,7 +64,7 @@ float Koef(vec2 offset)
 void main( void ) {
 
 	vec2 pos = gl_FragCoord.xy - RENDERSIZE / 2.;
-	//vec2 mouseKoef = (mouse -.5);
+	pos -= (mouse - .5) * RENDERSIZE;
 	vec2 epsi = pos / 128.;
 	epsi = epsi*0.5;
 	gl_FragColor = vec4(Koef(pos - epsi), Koef(pos), Koef(pos + epsi), 1.0);

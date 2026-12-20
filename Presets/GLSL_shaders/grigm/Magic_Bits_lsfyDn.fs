@@ -12,10 +12,7 @@
   ],
   "DESCRIPTION" : "Automatically converted from https:\/\/www.shadertoy.com\/view\/lsfyDn by rls.  My first real shader. This is less daunting than I was expecting.",
   "INPUTS" : [
-    {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
-    }
+
   ]
 }
 */
@@ -28,7 +25,6 @@ void main() {
 	vec2 uv = isf_FragNormCoord;
     float ar = RENDERSIZE.x/RENDERSIZE.y;
     uv.x = uv.x*ar;
-    vec2 m = iMouse.xy/RENDERSIZE.xy;
     float t = TIME;
     
     float speed = 10.0;

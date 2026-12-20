@@ -43,7 +43,7 @@ void main() {
 
 	vec4 fragCoordPos = gl_FragCoord;
 
-    gl_FragColor -= gl_FragColor; R = RENDERSIZE.xy;
+    gl_FragColor = vec4(0.0); R = RENDERSIZE.xy;
 	fragCoordPos.xy =  15.* (fragCoordPos.xy-R/2.)/ R.y; 
     
     if (abs(fragCoordPos.x) < 7.5)  {

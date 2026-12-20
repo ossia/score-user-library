@@ -33,19 +33,19 @@
             "TYPE": "float"
         },
         {
-            "DEFAULT": 1,
+            "DEFAULT": true,
             "LABEL": "Randomize Size",
             "NAME": "randomize_size",
             "TYPE": "bool"
         },
         {
-            "DEFAULT": 0,
+            "DEFAULT": false,
             "LABEL": "Randomize Zoom",
             "NAME": "randomize_zoom",
             "TYPE": "bool"
         },
         {
-            "DEFAULT": 0,
+            "DEFAULT": false,
             "LABEL": "Use Alt Image",
             "NAME": "use_alt_image",
             "TYPE": "bool"

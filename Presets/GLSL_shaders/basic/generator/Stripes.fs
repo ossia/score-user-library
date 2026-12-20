@@ -15,7 +15,7 @@
             "TYPE": "float"
         },
         {
-            "DEFAULT": 0,
+            "DEFAULT": false,
             "NAME": "vertical",
             "TYPE": "bool"
         },

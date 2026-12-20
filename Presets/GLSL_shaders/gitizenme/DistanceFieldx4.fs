@@ -23,10 +23,16 @@
             "TYPE": "float"
         },
         {
+            "DEFAULT": 0,
+            "MAX": 1,
+            "MIN": -1,
             "NAME": "centerX",
             "TYPE": "float"
         },
         {
+            "DEFAULT": 0,
+            "MAX": 1,
+            "MIN": -1,
             "NAME": "centerY",
             "TYPE": "float"
         }
@@ -45,6 +51,7 @@ void main() {
 
   // Remap the space to -1. to 1.
   st = st *2.-1.;
+  st -= vec2(centerX, centerY);
 
   // Make the distance field
   d = length( abs(st)-.3 );
@@ -54,7 +61,7 @@ void main() {
   // Visualize the distance field
   vec3 colorIn = vec3(fract(d*10.0));
   colorIn.r = red;
-  //colorIn.g = green;
+  colorIn.g *= green;
   colorIn.b = blue;
   gl_FragColor = vec4(colorIn, alpha);
 

@@ -9,7 +9,7 @@
     {
       "NAME" : "iscolor",
       "TYPE" : "bool",
-      "DEFAULT" : 0,
+      "DEFAULT" : false,
       "LABEL" : "iscolor"
     }
   ],
