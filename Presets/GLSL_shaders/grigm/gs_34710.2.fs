@@ -4,18 +4,7 @@
     "Automatically Converted"
   ],
   "INPUTS" : [
-    {
-      "NAME" : "mouse",
-      "TYPE" : "point2D",
-      "MAX" : [
-        1,
-        1
-      ],
-      "MIN" : [
-        0,
-        0
-      ]
-    }
+
   ],
   "DESCRIPTION" : "Automatically converted from http:\/\/glslsandbox.com\/e#34710.2"
 }
@@ -99,7 +88,7 @@ float VolumetricExplosion(vec3 p)
 
 float map(vec3 p) 
 {
-	R(p.xz, mouse.x*0.008*pi+TIME*TIME*0.1);
+	R(p.xz, 0.5*0.008*pi+TIME*TIME*0.1);
 
 	float VolExplosion = VolumetricExplosion(p/0.5)*0.5; // scale
     

@@ -48,7 +48,7 @@
 			"TYPE": "float",
 			"DEFAULT": 1.0,
 			"MIN": -1.0,
-			"MAX": 0.0
+			"MAX": 1.0
 		},
 		{
 			"NAME": "lineThickness",

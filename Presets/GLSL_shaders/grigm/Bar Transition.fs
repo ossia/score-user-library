@@ -22,7 +22,7 @@
 			"DEFAULT": 2.0
 		},
 		{
-			"NAME": "noise",
+			"NAME": "noiseAmount",
 			"LABEL": "noise",
 			"TYPE": "float",
 			"MIN": 0.0,
@@ -94,7 +94,7 @@ float wave(int num) {
 }
 
 float pos(int num) {
-  return noise == 0.0 ? wave(num) : mix(wave(num), rand(num), noise);
+  return noiseAmount == 0.0 ? wave(num) : mix(wave(num), rand(num), noiseAmount);
 }
 
 void main() {

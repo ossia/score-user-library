@@ -9,8 +9,11 @@
     },
     "INPUTS": [
         {
-            "NAME": "iMouse",
-            "TYPE": "point2D"
+            "NAME": "mouse",
+            "TYPE": "point2D",
+            "MIN": [0.0, 0.0],
+            "MAX": [1.0, 1.0],
+            "DEFAULT": [0.0, 0.0]
         },
         {
             "NAME": "showVorticity",
@@ -188,9 +191,9 @@ void main() {
 	
 	    vec2 pressure = vec2(B(ppos+vec2(1,0)).z - B(ppos+vec2(-1,0)).z, B(ppos+vec2(0,1)).z - B(ppos+vec2(0,-1)).z);
 	    //mouse interaction
-	    if(iMouse.x>0.)
+	    if((mouse * RENDERSIZE).x>0.)
 	    {
-	        float k = gauss(ppos-iMouse.xy, 25.);
+	        float k = gauss(ppos-(mouse * RENDERSIZE), 25.);
 	        gl_FragColor.zw = gl_FragColor.zw*(1.-k) + k*0.2*vec2(cos(0.02*TIME*dt), sin(0.02*TIME*dt));
 	    }
 		

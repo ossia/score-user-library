@@ -24,7 +24,7 @@
 				"support",
 				"supported"
 			],
-			"DEFAULT": 0.5,
+			"DEFAULT": 0,
 			"TYPE": "long"
 		}
 	]

@@ -57,19 +57,19 @@
 			"NAME": "randomize_size",
 			"LABEL": "Randomize Size",
 			"TYPE": "bool",
-			"DEFAULT": 1.0
+			"DEFAULT": true
 		},
 		{
 			"NAME": "randomize_position",
 			"LABEL": "Randomize Position",
 			"TYPE": "bool",
-			"DEFAULT": 0.0
+			"DEFAULT": false
 		},
 		{
 			"NAME": "randomize_zoom",
 			"LABEL": "Randomize Zoom",
 			"TYPE": "bool",
-			"DEFAULT": 0.0
+			"DEFAULT": false
 		}
 	],
 	"PASSES": [

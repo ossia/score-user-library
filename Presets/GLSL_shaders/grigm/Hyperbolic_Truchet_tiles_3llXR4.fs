@@ -10,8 +10,11 @@
   "DESCRIPTION" : "Automatically converted from https:\/\/www.shadertoy.com\/view\/3llXR4 by mattz.  {4, 5} Truchet tiling of the hyperbolic plane in the Poincaré disk model. Click left of circle to auto-rotate, inside circle to scroll, right of circle to center. LMB down = B&W coloring",
   "INPUTS" : [
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "MIN": [0.0, 0.0],
+      "MAX": [1.0, 1.0],
+      "DEFAULT": [0.0, 0.0]
     },
     {
       "NAME" : "mouseDown",
@@ -355,7 +358,7 @@ void main() {
         edges[0] = geodesicFromPoints(verts[1], verts[2]);
         edges[1] = vec3(1, 0, 0);
         edges[2] = vec3(0, 1, 0);
-        vec2 m = (iMouse.xy - 0.5*RENDERSIZE.xy) * px;
+        vec2 m = ((mouse * RENDERSIZE) - 0.5*RENDERSIZE.xy) * px;
         bool scroll = false;
         if (dot(m, m) < 0.95) {
             scroll = true;

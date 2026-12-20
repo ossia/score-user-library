@@ -4,18 +4,6 @@
     "Automatically Converted"
   ],
   "INPUTS": [
-    {
-      "MAX": [
-        1,
-        1
-      ],
-      "MIN": [
-        0,
-        0
-      ],
-      "NAME": "mouse",
-      "TYPE": "point2D"
-    }
   ]
 }
 */

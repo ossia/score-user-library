@@ -12,7 +12,7 @@
 		{
 			"NAME": "vertical",
 			"TYPE": "bool",
-			"DEFAULT": 0.0
+			"DEFAULT": false
 		},
 		{
 			"NAME": "startColor",

@@ -17,8 +17,11 @@
       "TYPE" : "image"
     },
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "MIN": [0.0, 0.0],
+      "MAX": [1.0, 1.0],
+      "DEFAULT": [0.0, 0.0]
     },
     {
       "NAME" : "mode_5050",
@@ -69,7 +72,7 @@ void main() {
     //if (floor(gl_FragCoord.y)==floor(R.y/2.)) { gl_FragColor=vec4(1,0,0,0); return; }
 	vec2 U = (gl_FragCoord.xy-.5*R)/R.y;
     float T = .5*TIME;
-    float e = iMouse.y > 0. ? .5*iMouse.y/R.y: .2,                  // tunes transition
+    float e = (mouse * RENDERSIZE).y > 0. ? .5*mouse.y: .2,                  // tunes transition
           v = N(U, U*rot(T)+10.);
     gl_FragColor = hue(.7*smoothstep(.7-e,.7+e,v));
   //gl_FragColor = vec4( pow(smoothstep(.7-e,.7+e, v ),1./2.2) );  // antialiasing + to SRGB

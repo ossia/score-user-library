@@ -20,8 +20,11 @@
       "TYPE" : "image"
     },
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "MIN": [0.0, 0.0],
+      "MAX": [1.0, 1.0],
+      "DEFAULT": [0.0, 0.0]
     },
     {
 			"NAME": "speed",
@@ -208,7 +211,7 @@ void main()
 	vec2 q = isf_FragNormCoord;
 
     vec2 m = vec2(0.5);
-	if( iMouse.x>0.0 ) m = iMouse.xy/RENDERSIZE.xy;
+	if( (mouse * RENDERSIZE).x>0.0 ) m = mouse;
 
 
     

@@ -5,18 +5,7 @@
     "GLSLSandbox"
   ],
   "INPUTS" : [
-    {
-      "NAME" : "mouse",
-      "TYPE" : "point2D",
-      "MAX" : [
-        1,
-        1
-      ],
-      "MIN" : [
-        0,
-        0
-      ]
-    }
+
   ],
   "DESCRIPTION" : "Automatically converted from http:\/\/glslsandbox.com\/e#47883.0"
 }
@@ -140,7 +129,6 @@ void main( void ) {
 
 	vec2 uv = ( gl_FragCoord.xy-.5*RENDERSIZE.xy) / RENDERSIZE.y;
 
-	float d = step(mouse.y, 0.);
 	
 	//if(uv.y<0.)
 	//	uv.y = abs(uv.y);

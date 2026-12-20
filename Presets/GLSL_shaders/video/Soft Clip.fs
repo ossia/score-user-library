@@ -79,11 +79,8 @@ float softClipHighQ(float x, float onset, float ceiling) {
     if (x <= onset) return x;
     float d = ceiling - onset;
     if (d <= 0.0) return ceiling;
-    float t = (x - onset) / d;
-    // Quadratic: maps [onset, ∞) to [onset, ceiling)
-    // Formula: onset + d * (1 - 1/(1 + t))  -- this is the reciprocal form
-    // Quadratic form: onset + d * t / (1 + t) -- Reinhard-like
-    return onset + d * t / (1.0 + t);
+    float u = min(x - onset, 2.0 * d);
+    return onset + u - u * u / (4.0 * d);
 }
 
 // Quadratic soft clip: toe (for shadows)
@@ -91,8 +88,8 @@ float softClipLowQ(float x, float onset, float floor_val) {
     if (x >= onset) return x;
     float d = onset - floor_val;
     if (d <= 0.0) return floor_val;
-    float t = (onset - x) / d;
-    return onset - d * t / (1.0 + t);
+    float u = min(onset - x, 2.0 * d);
+    return onset - u + u * u / (4.0 * d);
 }
 
 // Reciprocal soft clip: shoulder

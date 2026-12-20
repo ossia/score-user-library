@@ -6,7 +6,7 @@
   ],
   "INPUTS": [
     {
-      "NAME": "noise",
+      "NAME": "noiseTex",
       "TYPE": "image"
     },
     {
@@ -102,7 +102,7 @@ vec3 filterPass() {
 	vec3 u = IMG_NORM_PIXEL(hexBuffer, isf_FragNormCoord.xy + vec2(delta.x, 0.)).xyz;
 	vec3 d = IMG_NORM_PIXEL(hexBuffer, isf_FragNormCoord.xy - vec2(delta.x, 0.)).xyz;
 
-	vec3 n = IMG_NORM_PIXEL(noise, fract(isf_FragNormCoord.xy * 2. + TIME )).xyz - 0.5;
+	vec3 n = IMG_NORM_PIXEL(noiseTex, fract(isf_FragNormCoord.xy * 2. + TIME )).xyz - 0.5;
 	
 	vec3 bloom = max(val, max(max(l, r), max( u, d))) * 1.5;
 	// bloom = bloom  + l + r + u + d;
@@ -204,10 +204,10 @@ vec3 palette( in float t)
 
 vec3 raycast() {
 	
-	vec3 camera = vec3( 0., 0., TIME * speed );
+	vec3 camera = vec3( offset_cam, 0., TIME * speed );
 	vec2 screenPos = -1.0 + 2.0 * isf_FragNormCoord;
 	screenPos.x *= RENDERSIZE.x / RENDERSIZE.y;
-	vec2 n = IMG_NORM_PIXEL(noise, fract(isf_FragNormCoord.xy + TIME * 10.)).xy - 0.5;
+	vec2 n = IMG_NORM_PIXEL(noiseTex, fract(isf_FragNormCoord.xy + TIME * 10.)).xy - 0.5;
 	
 	// screenPos += n/100.;
 	vec3 ray = normalize(vec3( screenPos, 1.0));

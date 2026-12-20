@@ -6,10 +6,6 @@
 	"DESCRIPTION": "",
 	"INPUTS": [
 		{
-			"NAME": "inputImage",
-			"TYPE" : "image"
-		},
-		{
 			"NAME": "iZoom",
 			"TYPE" : "float",
 			"MIN" : 0.1,
@@ -19,9 +15,9 @@
 		{
 			"NAME": "iSteps",
 			"TYPE" : "float",
-			"MIN" : 2.0,
-			"MAX" : 128.0,
-			"DEFAULT" : 64.0
+			"MIN" : 1.0,
+			"MAX" : 50.0,
+			"DEFAULT" : 25.0
 		},
 		{
 			"NAME": "iTimeMultiplier",
@@ -31,19 +27,19 @@
 			"DEFAULT" : 1.0
 		},
 		{
-			"NAME" :"iMouse",
+			"NAME" :"mouse",
 			"TYPE" : "point2D",
-			"DEFAULT" : [0.0, 0.0],
-			"MAX" : [640.0, 480.0],
+			"DEFAULT" : [0.5, 0.5],
+			"MAX" : [1.0, 1.0],
 			"MIN" : [0.0, 0.0]
 		},
 		{
 			"NAME": "iColor", 
 			"TYPE" : "color", 
 			"DEFAULT" : [
-				0.9, 
-				0.6, 
-				0.0, 
+				1.0, 
+				1.0, 
+				1.0, 
 				1.0
 			]
 		}
@@ -75,7 +71,7 @@ vec2 polar_norm(vec2 p) {
 	return cart_polar(polar_cart(p));
 }
 void main(void) {
-	vec2 uv = 2.0 * iZoom * (isf_FragNormCoord- 0.5);
+	vec2 uv = 2.0 * iZoom * (isf_FragNormCoord- mouse);
 	uv.x *= float(RENDERSIZE.x )/ float(RENDERSIZE.y);
 	uv.x -= 0.0;
 	uv.y -= 0.0;	
@@ -85,16 +81,16 @@ void main(void) {
 	vec2 start = cart_polar(vec2(0.0, 0.5));
 	vec2 last = start;
 	vec3 color = vec3(0.0, 0.0, 0.0);
-	for(int temp_2 = 0; temp_2 < 25; ++temp_2) {
+	for(int temp_2 = 0; temp_2 < iSteps; ++temp_2) {
 		vec2 cp = move(start, t);
 		vec2 h = vec2(0.01, 0.0);
 		float dist = (abs(min(point_distance_line(cp, last, p), point_distance_line(polar_cart(cp), polar_cart(last), polar_cart(p))))) / (length((vec2((min(point_distance_line(cp, last, (p) + (h)), point_distance_line(polar_cart(cp), polar_cart(last), polar_cart((p) + (h))))) - (min(point_distance_line(cp, last, (p) - (h)), point_distance_line(polar_cart(cp), polar_cart(last), polar_cart((p) - (h))))), (min(point_distance_line(cp, last, (p) + ((h).yx)), point_distance_line(polar_cart(cp), polar_cart(last), polar_cart((p) + ((h).yx))))) - (min(point_distance_line(cp, last, (p) - ((h).yx)), point_distance_line(polar_cart(cp), polar_cart(last), polar_cart((p) - ((h).yx))))))) / 2.0 * ((h).x)));
 		last = cp;
 		float hit = (smoothstep(0.0, 0.001, 0.1 / (dist))) * 10.0;
 		float high = (smoothstep(0.0, 0.001, 0.1 / (dist))) * 10.0;
-		color = (vec3(hit, (high) * (abs(sin((t) / 100.0))), (hit) * (mix(0.1, 1.2, (float(temp_2)) / 25.0)))) + (color);
+		color = (vec3(hit, (high) * (abs(sin((t) / 100.0))), (hit) * (mix(0.1, 1.2, (float(temp_2)) / iSteps)))) + (color);
 		t = (t) + 333.3333;
 	}
-	gl_FragColor = vec4((color) / 2.0, 1.0);
+	gl_FragColor = vec4((color) / 2.0 * iColor.rgb, 1.0);
 }
 

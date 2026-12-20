@@ -6,10 +6,6 @@
 	"DESCRIPTION": "",
 	"INPUTS": [
 		{
-			"NAME": "inputImage",
-			"TYPE" : "image"
-		},
-		{
 			"NAME": "iZoom",
 			"TYPE" : "float",
 			"MIN" : 0.0,
@@ -19,24 +15,24 @@
 		{
 			"NAME": "iSteps",
 			"TYPE" : "float",
-			"MIN" : 2.0,
-			"MAX" : 75.0,
-			"DEFAULT" : 19.0
+			"MIN" : 1.0,
+			"MAX" : 128.0,
+			"DEFAULT" : 64.0
 		},
 		{
-			"NAME" :"iMouse",
+			"NAME" :"mouse",
 			"TYPE" : "point2D",
-			"DEFAULT" : [0.0, 0.0],
-			"MAX" : [640.0, 480.0],
+			"DEFAULT" : [0.5, 0.5],
+			"MAX" : [1.0, 1.0],
 			"MIN" : [0.0, 0.0]
 		},
 		{
 			"NAME": "iColor", 
 			"TYPE" : "color", 
 			"DEFAULT" : [
-				0.9, 
-				0.6, 
-				0.0, 
+				1.0, 
+				1.0, 
+				1.0, 
 				1.0
 			]
 		}
@@ -82,7 +78,7 @@ vec3 raymarch( in vec3 ro, vec3 rd, vec2 tminmax , vec2 sctime)
     vec3 dt = vec3(.07, 0.02, 0.05);
     vec3 col= vec3(0.);
     vec3 c = one3 * 0.;
-    for( int i=0; i<64; i++ )
+    for( int i=0; i<iSteps; i++ )
 	{
      	vec3 s = vec3(2.0, 3.0, 4.0);   
         t+=dt*exp(-s*c);
@@ -108,7 +104,7 @@ void main(void)
     vec2 q = iZoom * isf_FragNormCoord;
     vec2 p = -1.0 + 2.0 * q;
     p.x *= RENDERSIZE.x/RENDERSIZE.y;
-    vec2 m = vec2(0.);
+    vec2 m = (mouse - .5) * 6.2832;
 
     vec3 ro = vec3(6.);
     vec3 ta = vec3( 0.0 , 0.0, 0.0 );
@@ -116,6 +112,10 @@ void main(void)
     vec3 uu = normalize( cross(ww,vec3(0.0,1.0,0.0) ) );
     vec3 vv = normalize( cross(uu,ww));
     vec3 rd = normalize( p.x*uu + p.y*vv + 4.0*ww );
+    mat2 mx = mat2(cos(m.x), sin(m.x), -sin(m.x), cos(m.x));
+    mat2 my = mat2(cos(m.y), sin(m.y), -sin(m.y), cos(m.y));
+    ro.xz *= mx; rd.xz *= mx;
+    ro.yz *= my; rd.yz *= my;
 
     
     vec2 tmm = iSphere( ro, rd, vec4(0.,0.,0.,2.) );
@@ -126,5 +126,5 @@ void main(void)
 	// shade    
     col =  .5 *(log(1.+col));
     col = clamp(col,0.,1.);
-    gl_FragColor = vec4( col, 1.0 );
+    gl_FragColor = vec4( col * iColor.rgb, 1.0 );
 }

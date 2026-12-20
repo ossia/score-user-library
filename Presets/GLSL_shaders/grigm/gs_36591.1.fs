@@ -7,6 +7,10 @@
     {
       "NAME" : "mouse",
       "TYPE" : "point2D",
+      "DEFAULT" : [
+        0.5,
+        0.5
+      ],
       "MAX" : [
         1,
         1
@@ -47,8 +51,8 @@ void main( void ) {
 	
 //	float thx = (mouse.x - 0.5) * 8.0;
 //	float thy = (mouse.y - 0.5) * 4.0;
-	float thx = TIME;
-	float thy = TIME;
+	float thx = TIME + (mouse.x - 0.5) * 8.0;
+	float thy = TIME + (mouse.y - 0.5) * 4.0;
 	
 	mat3 ry = mat3(
 		1,0,0,

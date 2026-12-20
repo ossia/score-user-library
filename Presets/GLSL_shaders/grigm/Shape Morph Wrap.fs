@@ -155,12 +155,12 @@
     {
       "NAME" : "mirrorX",
       "TYPE" : "bool",
-      "DEFAULT" : 1
+      "DEFAULT" : true
     },
     {
       "NAME" : "mirrorY",
       "TYPE" : "bool",
-      "DEFAULT" : 0
+      "DEFAULT" : false
     }
   ],
   "ISFVSN" : "2",

@@ -63,17 +63,17 @@
 		{
 			"NAME": "invert",
 			"TYPE": "bool",
-	        "DEFAULT": "FALSE"
+	        "DEFAULT": false
 		},
 		{
 			"NAME": "flip",
 			"TYPE": "bool",
-	        "DEFAULT": "FALSE"
+	        "DEFAULT": false
 		},
 		{
 			"NAME": "flop",
 			"TYPE": "bool",
-	        "DEFAULT": "FALSE"
+	        "DEFAULT": false
 		}
   ],
   "DESCRIPTION" : ""

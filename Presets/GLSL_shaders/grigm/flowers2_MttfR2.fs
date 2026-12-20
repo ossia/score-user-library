@@ -9,10 +9,7 @@
   ],
   "DESCRIPTION" : "Automatically converted from https:\/\/www.shadertoy.com\/view\/MttfR2 by wxs.  Different target",
   "INPUTS" : [
-    {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
-    }
+
   ]
 }
 */
@@ -194,7 +191,6 @@ void main() {
 
     // Normalized pixel coordinates (from 0 to 1)
     vec2 uv = isf_FragNormCoord;
-    vec2 mouseNorm = (iMouse.xy / RENDERSIZE.xy) - vec2(0.5, 0.5);
         uv.x *= RENDERSIZE.x / RENDERSIZE.y;
         uv.x -= ((RENDERSIZE.x / RENDERSIZE.y) - 1.) /2.;
     // Shifted to the form expected by the CPPN
