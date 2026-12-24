@@ -41,6 +41,9 @@ vec2 spirograph(float u, float n1, float n2, float n3, float a, float b, float y
   float b1 = pow(abs(sin(z * u / 4.) / b), n3);
   float ab = a1 + b1;
   float r = pow(abs(ab), -1. / n1);
+  // Beyond the frame in the same direction: the power overflows, and lines to
+  // infinity fill the frame with one colour on some drivers.
+  r = r < 1e4 ? r : 1e4;
 
   float c1 = cos(u) * r;
   float s1 = sin(u) * r;
