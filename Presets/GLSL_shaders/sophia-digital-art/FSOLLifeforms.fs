@@ -6,10 +6,6 @@
 	"DESCRIPTION": "",
 	"INPUTS": [
 		{
-			"NAME": "inputImage",
-			"TYPE" : "image"
-		},
-		{
 			"NAME": "iZoom",
 			"TYPE" : "float",
 			"MIN" : 0.0,
@@ -19,24 +15,24 @@
 		{
 			"NAME": "iSteps",
 			"TYPE" : "float",
-			"MIN" : 2.0,
-			"MAX" : 75.0,
-			"DEFAULT" : 19.0
+			"MIN" : 1.0,
+			"MAX" : 200.0,
+			"DEFAULT" : 100.0
 		},
 		{
-			"NAME" :"iMouse",
+			"NAME" :"mouse",
 			"TYPE" : "point2D",
-			"DEFAULT" : [0.0, 0.0],
-			"MAX" : [640.0, 480.0],
+			"DEFAULT" : [0.5, 0.5],
+			"MAX" : [1.0, 1.0],
 			"MIN" : [0.0, 0.0]
 		},
 		{
 			"NAME": "iColor", 
 			"TYPE" : "color", 
 			"DEFAULT" : [
-				0.9, 
-				0.6, 
-				0.0, 
+				1.0, 
+				1.0, 
+				1.0, 
 				1.0
 			]
 		}
@@ -187,13 +183,13 @@ float fbm(vec3 p) {
 void main(void)
 {
     vec2 uv = iZoom * isf_FragNormCoord; 
-    vec3 ro = vec3(0, 0, -5.);//-nsin(TIME)*8.
+    vec3 ro = vec3((.5 - mouse) * 5., -5.);//-nsin(TIME)*8.
     vec3 rd = normalize(vec3(uv, 1));
 
     vec3 p;
     float t = 0.;
     float maxt = 30.;
-    for (float i = 0.; i < 1.; i += .01) {
+    for (float i = 0.; i < iSteps * .01; i += .01) {
         p = ro + rd * t;
         float d = de(p);
         if (d < .001 || t > maxt) break;
@@ -227,6 +223,6 @@ void main(void)
     col = pow(col, vec3(.8));
     col *= .8;
 
-    gl_FragColor = vec4(col, 1.0);
+    gl_FragColor = vec4(col * iColor.rgb, 1.0);
     
 }

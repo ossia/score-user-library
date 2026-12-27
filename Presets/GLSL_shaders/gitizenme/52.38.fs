@@ -32,10 +32,7 @@
             "TYPE": "float"
         },
         {
-            "DEFAULT": [
-                0.1031,
-                0.11369
-            ],
+            "DEFAULT": [0.1031, 0.11369],
             "LABEL": "mod",
             "MAX": [
                 1,
@@ -45,13 +42,13 @@
                 0,
                 0
             ],
-            "NAME": "mod",
+            "NAME": "hashMod",
             "TYPE": "point2D"
         },
         {
             "DEFAULT": [
-                0,
-                0
+                0.01,
+                0.01
             ],
             "LABEL": "timeScale",
             "MAX": [
@@ -80,10 +77,10 @@
                 1
             ],
             "MIN": [
-                1,
-                1,
-                1,
-                1
+                0,
+                0,
+                0,
+                0
             ],
             "NAME": "materialColor",
             "TYPE": "color"
@@ -103,10 +100,10 @@
                 1
             ],
             "MIN": [
-                1,
-                1,
-                1,
-                1
+                0,
+                0,
+                0,
+                0
             ],
             "NAME": "keyLightColor",
             "TYPE": "color"
@@ -160,7 +157,7 @@ float p3Factor = 19.19;
 
 float hash31(vec3 p3)
 {
-    vec3 modLocal = vec3(mod.x, mod.y, mod.x * mod.y);
+    vec3 modLocal = vec3(hashMod.x, hashMod.y, hashMod.x * hashMod.y);
     modLocal.xy *= timeScale * 0.00001;
     // modLocal.yz *= timeScale * 0.00001;
 	p3  = fract(p3 * modLocal);

@@ -10,8 +10,11 @@
   "DESCRIPTION" : "Automatically converted from https:\/\/www.shadertoy.com\/view\/WltSWM by luluco250.  Simple trick with coordinates, I wanna try and do some lighting shading later.",
   "INPUTS" : [
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "MIN": [0.0, 0.0],
+      "MAX": [1.0, 1.0],
+      "DEFAULT": [0.0, 0.0]
     }
     ,
     
@@ -28,9 +31,9 @@ void main() {
 
     vec2 mouse = mix(
         vec2(TIME * 100.0),
-        iMouse.xy,
-        // step(0.0, iMouse.x)) * 0.01;
-        iMouse.x) * 0.01;
+        (mouse * RENDERSIZE),
+        // step(0.0, (mouse * RENDERSIZE).x)) * 0.01;
+        (mouse * RENDERSIZE).x) * 0.01;
     
     vec2 glass_offset = sin(gl_FragCoord.xy * 0.1 - mouse) * 10.0;
     vec2 glass_coord = gl_FragCoord.xy + glass_offset;

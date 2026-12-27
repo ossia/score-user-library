@@ -52,7 +52,7 @@
 		{
 			"NAME": "HORIZONTAL",
 			"TYPE": "bool",
-			"DEFAULT": 0.0
+			"DEFAULT": false
 		}
 		
 

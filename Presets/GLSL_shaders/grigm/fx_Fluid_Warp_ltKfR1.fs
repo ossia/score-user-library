@@ -147,7 +147,7 @@ void main() {
 	 
 	 	gl_FragColor.xy = fract((gl_FragColor.xy + T_A(gl_FragColor.xy).xy)/R)*R;
 	 	gl_FragColor.xy = fract((gl_FragColor.xy + T_A(gl_FragColor.xy).xy)/R)*R;
-	 	if (FRAMEINDEX < 1) {
+	 	if (FRAMEINDEX < 1 || P_C(gl_FragCoord.xy).w == 0.0) {
 	        vec2 u = uv.xy;
 	 		gl_FragColor = vec4(u,u);
 	 	}
@@ -181,6 +181,7 @@ void main() {
 	    R = RENDERSIZE.xy;
 	    gl_FragColor = P_D(gl_FragCoord.xy);
 	    gl_FragColor = gl_FragColor*(0.5+0.5*cos(gl_FragColor.w*vec4(1,2,3,4)));
+	    gl_FragColor.a = 1.0;
 	}
 
 }

@@ -12,8 +12,20 @@
   "DESCRIPTION" : "Automatically converted from https:\/\/www.shadertoy.com\/view\/XsdGzX by DeMaCia.  diffuse simpleless test",
   "INPUTS" : [
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "DEFAULT" : [
+        0.5,
+        0.5
+      ],
+      "MIN" : [
+        0,
+        0
+      ],
+      "MAX" : [
+        1,
+        1
+      ]
     }
   ]
 }
@@ -117,7 +129,7 @@ float diffuseSphere(vec2 p,vec2 c, float r,vec3 l)
 void main()
 {
     
-	vec2 pos = (isf_FragNormCoord)*2.-1.;
+	vec2 pos = (isf_FragNormCoord - (mouse - .5))*2.-1.;
     pos.x *= RENDERSIZE.x/RENDERSIZE.y;
 	float t = TIME;
     

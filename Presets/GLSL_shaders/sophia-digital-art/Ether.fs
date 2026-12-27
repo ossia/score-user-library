@@ -6,19 +6,19 @@
 	"DESCRIPTION": "",
 	"INPUTS": [
 		{
-			"NAME" :"iMouse",
+			"NAME" :"mouse",
 			"TYPE" : "point2D",
-			"DEFAULT" : [0.0, 0.0],
-			"MAX" : [640.0, 480.0],
+			"DEFAULT" : [0.5, 0.5],
+			"MAX" : [1.0, 1.0],
 			"MIN" : [0.0, 0.0]
 		},
 		{
 			"NAME": "iColor", 
 			"TYPE" : "color", 
 			"DEFAULT" : [
-				0.9, 
-				0.6, 
-				0.0, 
+				1.0, 
+				1.0, 
+				1.0, 
 				1.0
 			]
 		}
@@ -38,7 +38,7 @@ float map(vec3 p){
 void main(void)
 {
 	
-	vec2 p = gl_FragCoord.xy/RENDERSIZE.y - vec2(.9,.5);
+	vec2 p = gl_FragCoord.xy/RENDERSIZE.y - vec2(.9,.5) - (mouse - .5);
     vec3 cl = vec3(0.);
     float d = 2.5;
     for(int i=0; i<=5; i++)	{
@@ -49,5 +49,5 @@ void main(void)
         cl = cl*l + (1.-smoothstep(0., 2.5, rz))*.7*l;
 		d += min(rz, 1.);
 	}
-    gl_FragColor = vec4(cl, 1.);
+    gl_FragColor = vec4(cl * iColor.rgb, 1.);
 }

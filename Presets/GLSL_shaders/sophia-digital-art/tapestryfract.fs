@@ -19,10 +19,10 @@
 			"MAX": 1.0
 		},
 		{
-			"NAME" :"iMouse",
+			"NAME" :"mouse",
 			"TYPE" : "point2D",
 			"DEFAULT" : [0.0, 0.0],
-			"MAX" : [640.0, 480.0],
+			"MAX" : [1.0, 1.0],
 			"MIN" : [0.0, 0.0]
 		}
 	]
@@ -40,14 +40,14 @@ void main( void )
 	float f = 3.0;
 	float g = 3.0;
 	vec2 res = iResolution.xy;
-	vec2 mou = iMouse.xy;
+	vec2 mou = (mouse * RENDERSIZE);
 
-	//if (mouse.x < 0.5)
-	//{
+	if (mouse.x < 0.5)
+	{
 	mou.x = sin(gTime * .3)*sin(gTime * .17) * 1. + sin(gTime * .3);
 	mou.y = (1.0-cos(gTime * .632))*sin(gTime * .131)*1.0+cos(gTime * .3);
 	mou = (mou+1.0) * res;
-	//}
+	}
 	vec2 z = ((-res+2.0 * gl_FragCoord.xy) / res.y);
 	vec2 p = ((-res+2.0+mou) / res.y) * j;
 	for( int i = 0; i < 25; i++)

@@ -43,7 +43,7 @@ precision highp float;   /// iOS needs high?
 
 void main(void)
 {
-  vec4 o; 
+  vec4 o = vec4(0.0);
   vec2 u = gl_FragCoord.xy/RENDERSIZE.y;
     
 // proper pixelate

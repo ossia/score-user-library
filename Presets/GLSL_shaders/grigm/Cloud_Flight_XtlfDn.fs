@@ -23,10 +23,6 @@
       "TYPE" : "image"
     },
     {
-      "NAME" : "iChannel1",
-      "TYPE" : "image"
-    },
-	{
             "NAME": "flight_speed",
             "TYPE": "float",
             "DEFAULT": 2.0,

@@ -20,8 +20,11 @@
   ],
   "INPUTS" : [
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "MIN": [0.0, 0.0],
+      "MAX": [1.0, 1.0],
+      "DEFAULT": [0.0, 0.0]
     },
     
     {
@@ -60,7 +63,7 @@ void main() {
 	        return;
 	        }
 	    } else {
-	    if (length(iMouse.xy/RENDERSIZE.xy-uv) < .03) {
+	    if (length(mouse-uv) < .03) {
 	        gl_FragColor = vec4(1.,0.,1.,1.);
 	        return;
 	    }

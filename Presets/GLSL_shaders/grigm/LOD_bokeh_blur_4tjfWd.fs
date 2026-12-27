@@ -13,8 +13,11 @@
     },
     "INPUTS": [
         {
-            "NAME": "iMouse",
-            "TYPE": "point2D"
+            "NAME": "mouse",
+            "TYPE": "point2D",
+            "MIN": [0.0, 0.0],
+            "MAX": [1.0, 1.0],
+            "DEFAULT": [0.0, 0.0]
         },
         { "NAME": "iChannel0", "TYPE": "image" },
         { "NAME": "iChannel1", "TYPE": "image" }
@@ -140,8 +143,8 @@ void main() {
 	    //Day-night cycle
 	    float dayNightCycle = sin(TIME / 5.0) / 2.0 + 0.5;
 	    
-	    if (iMouse.x > 0.) {
-	     	dayNightCycle = 1.0 - iMouse.y / RENDERSIZE.y;
+	    if ((mouse * RENDERSIZE).x > 0.) {
+	     	dayNightCycle = 1.0 - mouse.y;
 	    }
 	    
 	    
@@ -197,8 +200,8 @@ void main() {
 	    //calculate the blur radius we want
 		float blurRadius = 1.6 - 1.6*cos(mod(TIME*.10 +.25, 3.0) * 6.283); 
 	    
-	    if (iMouse.x > 0.) {
-	     	blurRadius = iMouse.x / RENDERSIZE.x ;   
+	    if ((mouse * RENDERSIZE).x > 0.) {
+	     	blurRadius = mouse.x ;   
 	    	blurRadius *= 4.0 ;//* (RENDERSIZE.x / 512.0);
 	    }
 	    

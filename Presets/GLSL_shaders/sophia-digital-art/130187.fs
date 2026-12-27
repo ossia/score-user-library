@@ -6,10 +6,6 @@
 	"DESCRIPTION": "",
 	"INPUTS": [
 		{
-			"NAME": "inputImage",
-			"TYPE" : "image"
-		},
-		{
 			"NAME": "iZoom",
 			"TYPE" : "float",
 			"MIN" : 0.0,
@@ -19,24 +15,17 @@
 		{
 			"NAME": "iSteps",
 			"TYPE" : "float",
-			"MIN" : 2.0,
-			"MAX" : 75.0,
-			"DEFAULT" : 19.0
-		},
-		{
-			"NAME" :"iMouse",
-			"TYPE" : "point2D",
-			"DEFAULT" : [0.0, 0.0],
-			"MAX" : [640.0, 480.0],
-			"MIN" : [0.0, 0.0]
+			"MIN" : 1.0,
+			"MAX" : 16.0,
+			"DEFAULT" : 8.0
 		},
 		{
 			"NAME": "iColor", 
 			"TYPE" : "color", 
 			"DEFAULT" : [
-				0.9, 
-				0.6, 
-				0.0, 
+				1.0, 
+				1.0, 
+				1.0, 
 				1.0
 			]
 		}
@@ -62,7 +51,7 @@ void main() {
     //xpos -= 0.0;
     //ypos -= 0.0;isf_FragNormCoord
     x = xpos;
-    for (float i = 0.0; i < LINES; i += 1.0) {
+    for (float i = 0.0; i < iSteps; i += 1.0) {
         for(float j = 0.0; j < 2.0; j += 1.0){
             y = ypos
             + (0.30 * sin(x * 2.000 +( i * 1.5 + j) * 0.4 + t * 0.050)
@@ -80,5 +69,5 @@ void main() {
              ,(sin(t * 0.02) + 1.0) * 0.45
              ) * BRIGHTNESS;
     
-    gl_FragColor = vec4(c, 1.0);
+    gl_FragColor = vec4(c * iColor.rgb, 1.0);
 }

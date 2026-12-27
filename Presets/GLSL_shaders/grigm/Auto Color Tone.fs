@@ -107,6 +107,14 @@
       "DEFAULT": [
         0.5,
         0.5
+      ],
+      "MIN": [
+        0.0,
+        0.0
+      ],
+      "MAX": [
+        1.0,
+        1.0
       ]
     }
   ],
@@ -175,7 +183,7 @@ void main()
 			inColor.rgb = rgb2hsv(inColor.rgb);
 		}
 		else if (sampleMode == 1)	{
-			inColor = IMG_PIXEL(inputImage, pixelFollowLocation);
+			inColor = IMG_NORM_PIXEL(inputImage, pixelFollowLocation);
 			inColor.rgb = rgb2hsv(inColor.rgb);
 		}
 		else if (sampleMode == 2)	{

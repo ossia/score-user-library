@@ -13,22 +13,22 @@
 		{
 			"NAME": "r",
 			"TYPE": "bool",
-			"DEFAULT": 1.0
+			"DEFAULT": true
 		},
 		{
 			"NAME": "g",
 			"TYPE": "bool",
-			"DEFAULT": 1.0
+			"DEFAULT": true
 		},
 		{
 			"NAME": "b",
 			"TYPE": "bool",
-			"DEFAULT": 1.0
+			"DEFAULT": true
 		},
 		{
 			"NAME": "a",
 			"TYPE": "bool",
-			"DEFAULT": 0.0
+			"DEFAULT": false
 		},
 		{
 			"NAME": "strobeRates",

@@ -6,10 +6,6 @@
 	"DESCRIPTION": "",
 	"INPUTS": [
 		{
-			"NAME": "inputImage",
-			"TYPE" : "image"
-		},
-		{
 			"NAME": "iSteps",
 			"TYPE" : "float",
 			"MIN" : 2.0,
@@ -17,10 +13,10 @@
 			"DEFAULT" : 19.0
 		},
 		{
-			"NAME" :"iMouse",
+			"NAME" :"mouse",
 			"TYPE" : "point2D",
-			"DEFAULT" : [0.0, 0.0],
-			"MAX" : [640.0, 480.0],
+			"DEFAULT" : [0.5, 0.5],
+			"MAX" : [1.0, 1.0],
 			"MIN" : [0.0, 0.0]
 		},
 		{
@@ -84,7 +80,7 @@ void main(void)
 	vec4 mousePos = vec4(0.0, 0.0, 1.0, 1.0);
 
 	//vec2 screenPos = (isf_FragNormCoord) * 2.0 - 1.0;
-	vec2 uv = 2.0 * isf_FragNormCoord - 1.0; 
+	vec2 uv = 2.0 * (isf_FragNormCoord - mouse); 
 	uv.x -= 0.0;
 	uv.y -= 0.0;
 

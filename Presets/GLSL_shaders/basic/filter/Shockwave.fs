@@ -49,7 +49,7 @@
     {
       "NAME": "background",
       "TYPE": "bool",
-      "DEFAULT": 1
+      "DEFAULT": true
     }
   ]
 }*/

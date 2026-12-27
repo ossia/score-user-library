@@ -15,6 +15,10 @@
       "MIN" : [
         0,
         0
+      ],
+      "DEFAULT" : [
+        0.5,
+        0.5
       ]
     }
   ],
@@ -62,7 +66,7 @@ precision mediump float;
 // shadertoy emulation
 #define iTime TIME
 #define iResolution RENDERSIZE
-const vec4 iMouse = vec4(0.0);
+vec4 iMouse = vec4(mouse * RENDERSIZE, 1.0, 0.0);
 
 // --------[ Original ShaderToy begins here ]---------- //
 // Weird endless living creature

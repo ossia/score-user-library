@@ -6,10 +6,6 @@
 	"DESCRIPTION": "",
 	"INPUTS": [
 		{
-			"NAME": "inputImage",
-			"TYPE" : "image"
-		},
-		{
 			"NAME": "iZoom",
 			"TYPE" : "float",
 			"MIN" : 0.0,
@@ -19,15 +15,15 @@
 		{
 			"NAME": "iSteps",
 			"TYPE" : "float",
-			"MIN" : 2.0,
-			"MAX" : 75.0,
-			"DEFAULT" : 19.0
+			"MIN" : 1.0,
+			"MAX" : 40.0,
+			"DEFAULT" : 20.0
 		},
 		{
-			"NAME" :"iMouse",
+			"NAME" :"mouse",
 			"TYPE" : "point2D",
-			"DEFAULT" : [0.0, 0.0],
-			"MAX" : [640.0, 480.0],
+			"DEFAULT" : [0.5, 0.5],
+			"MAX" : [1.0, 1.0],
 			"MIN" : [0.0, 0.0]
 		},
 		{
@@ -206,7 +202,7 @@ float shade1(float d)
 
 void main(void)
 {
-    vec2 uv = 2.0 * iZoom * (isf_FragNormCoord - 0.5);
+    vec2 uv = 2.0 * iZoom * (isf_FragNormCoord - mouse);
     uv.x *= float(RENDERSIZE.x )/ float(RENDERSIZE.y); 
 	
 	// using an iq styled camera this time :)
@@ -280,7 +276,7 @@ void main(void)
 	}
 	
 	// draw the stream
-	for(int j = 0; j < 20; j ++)
+	for(int j = 0; j < iSteps; j ++)
 	{
 		float id = float(j);
 		

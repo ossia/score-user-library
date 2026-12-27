@@ -5,18 +5,7 @@
     "GLSLSandbox"
   ],
   "INPUTS" : [
-    {
-      "NAME" : "mouse",
-      "TYPE" : "point2D",
-      "MAX" : [
-        1,
-        1
-      ],
-      "MIN" : [
-        0,
-        0
-      ]
-    }
+
   ],
   "DESCRIPTION" : "Automatically converted from http:\/\/glslsandbox.com\/e#60918.0"
 }
@@ -55,6 +44,5 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
 
 void main(void)
 {
-    iMouse = vec4(mouse * RENDERSIZE, 0.0, 0.0);
     mainImage(gl_FragColor, gl_FragCoord.xy);
 }

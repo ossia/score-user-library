@@ -9,8 +9,11 @@
     },
     "INPUTS": [
         {
-            "NAME": "iMouse",
-            "TYPE": "point2D"
+            "NAME": "mouse",
+            "TYPE": "point2D",
+            "MIN": [0.0, 0.0],
+            "MAX": [1.0, 1.0],
+            "DEFAULT": [0.0, 0.0]
         }
     ]
 }
@@ -602,7 +605,7 @@ void main() {
 
 
 
-    vec2 mo = iMouse.xy/RENDERSIZE.xy;
+    vec2 mo = mouse;
 	float time = 32.0 + TIME*1.5;
     // camera	
     vec3 ta = vec3( 0.5, -0.5, -0.6 );

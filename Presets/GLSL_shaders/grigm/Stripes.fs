@@ -6,10 +6,6 @@
 	],
 	"INPUTS": [
 		{
-			"NAME": "inputImage",
-			"TYPE": "image"
-		},
-		{
 			"NAME": "sc",
 			"TYPE": "float",
 			"DEFAULT": 100.0,
@@ -36,14 +32,6 @@
 			"DEFAULT": 1.0,
 			"MIN": 0.0,
 			"MAX": 2.0
-		},
-		{
-			"NAME": "dir",
-			"TYPE": "point2D",
-			"DEFAULT": [
-				0,
-				0
-			]
 		}
 	]
 }*/

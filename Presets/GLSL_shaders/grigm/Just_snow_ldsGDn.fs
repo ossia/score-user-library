@@ -12,8 +12,11 @@
   "DESCRIPTION" : "Automatically converted from https:\/\/www.shadertoy.com\/view\/ldsGDn by baldand.  Simple (but not cheap) snow made from multiple parallax layers with randomly positioned flakes and directions. \nAlso includes a DoF effect. Pan around with mouse.",
   "INPUTS" : [
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "MIN": [0.0, 0.0],
+      "MAX": [1.0, 1.0],
+      "DEFAULT": [0.0, 0.0]
     }
   ]
 }
@@ -46,7 +49,7 @@ void main() {
 
 
 	const mat3 p = mat3(13.323122,23.5112,21.71123,21.1212,28.7312,11.9312,21.8112,14.7212,61.3934);
-	vec2 uv = iMouse.xy/RENDERSIZE.xy + vec2(1.,RENDERSIZE.y/RENDERSIZE.x)*isf_FragNormCoord;
+	vec2 uv = mouse + vec2(1.,RENDERSIZE.y/RENDERSIZE.x)*isf_FragNormCoord;
 	vec3 acc = vec3(0.0);
 	float dof = 5.*sin(TIME*.1);
 	for (int i=0;i<LAYERS;i++) {

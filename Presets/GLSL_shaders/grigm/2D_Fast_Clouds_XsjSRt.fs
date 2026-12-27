@@ -17,8 +17,11 @@
   "DESCRIPTION" : "Automatically converted from https:\/\/www.shadertoy.com\/view\/XsjSRt by Sinuousity.  Testing noise generation for 2D real time fbm clouds",
   "INPUTS" : [
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "MIN": [0.0, 0.0],
+      "MAX": [1.0, 1.0],
+      "DEFAULT": [0.0, 0.0]
     },
     { "NAME": "iChannel0", "TYPE": "image" }
   ]
@@ -84,10 +87,10 @@ void main() {
 	vec2 screenUv = isf_FragNormCoord;
     vec2 uv = gl_FragCoord.xy/(40000.0*cloudScale);
     
-    float mouseXAffect = (iMouse.x/RENDERSIZE.x);
+    float mouseXAffect = (mouse.x);
     
     float cover = mouseXAffect*1.1+0.1;
-    if( iMouse.x<=0.0001 ) cover = 0.5;
+    if( (mouse * RENDERSIZE).x<=0.0001 ) cover = 0.5;
     
     float bright = brightness*(1.8-cover);
     

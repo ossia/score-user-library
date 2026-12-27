@@ -31,16 +31,11 @@
             "MAX": 3.0
     },
     {
-     "NAME": "iMouse",
+     "NAME": "mouse",
             "TYPE": "point2D",
-             "DEFAULT": [
-				0,
-				0
-			],
-			"MAX": [
-				1,
-				1
-			]
+            "MIN": [0.0, 0.0],
+             "DEFAULT": [0.0, 0.0],
+			"MAX": [1.0, 1.0]
 
         }
   ]
@@ -52,11 +47,11 @@ void main()
 {
 	vec2 uv = isf_FragNormCoord;
 	
-    vec2 coords = (uv-iMouse);//* 2.0 - 1.0;						//Remap uv to cartesian coordinates. -1 to 1
+    vec2 coords = (uv-mouse);//* 2.0 - 1.0;						//Remap uv to cartesian coordinates. -1 to 1
     coords.x *= RENDERSIZE.x / RENDERSIZE.y;			//Account for aspect ratio
 	
 	
-	//vec2 offsetMoon = vec2(iMouse.x,iMouse.y);
+	//vec2 offsetMoon = vec2(mouse.x,mouse.y);
 	//color -= fill(circleSDF(st-offsetMoon),.5);
 	
 	

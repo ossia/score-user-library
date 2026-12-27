@@ -10,8 +10,11 @@
   "DESCRIPTION" : "Automatically converted from https:\/\/www.shadertoy.com\/view\/Xl3SzB by lomateron.  click to change pattern",
   "INPUTS" : [
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "MIN": [0.0, 0.0],
+      "MAX": [1.0, 1.0],
+      "DEFAULT": [0.0, 0.0]
     }
   ]
 }
@@ -30,7 +33,7 @@ void main()
     uv.x*=RENDERSIZE.x/RENDERSIZE.y;
     
     float e = TIME*.125;
-    float d = 128.*iMouse.x/RENDERSIZE.x+8.5;
+    float d = 128.*mouse.x+8.5;
     
     float zoom = 16.;
     vec2 g = uv*zoom;

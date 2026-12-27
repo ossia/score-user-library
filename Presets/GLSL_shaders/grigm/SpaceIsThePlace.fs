@@ -9,7 +9,7 @@
     {
       "NAME": "nebula",
       "TYPE": "bool",
-      "DEFAULT": 0
+      "DEFAULT": false
     },
     {
       "NAME": "brightness",

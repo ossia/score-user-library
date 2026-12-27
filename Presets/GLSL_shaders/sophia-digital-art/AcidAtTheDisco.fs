@@ -5,13 +5,6 @@
 		], 
 	"DESCRIPTION": "https://www.shadertoy.com/view/4sfXRB",
 	"INPUTS": [
-		{
-			"NAME" :"iMouse",
-			"TYPE" : "point2D",
-			"DEFAULT" : [0.0, 0.0],
-			"MAX" : [640.0, 480.0],
-			"MIN" : [0.0, 0.0]
-		}
 	]
 }*/
 	// https://www.shadertoy.com/view/4sfXRB

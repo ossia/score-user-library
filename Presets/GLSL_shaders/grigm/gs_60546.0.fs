@@ -8,7 +8,7 @@
 	{
             "NAME": "enable_stars",
             "TYPE": "bool",
-           "DEFAULT": 0
+           "DEFAULT": false
             
           }
   ],

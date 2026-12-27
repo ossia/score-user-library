@@ -40,12 +40,12 @@
             "TYPE": "float"
         },
         {
-            "DEFAULT": 1,
+            "DEFAULT": true,
             "NAME": "flipH",
             "TYPE": "bool"
         },
         {
-            "DEFAULT": 1,
+            "DEFAULT": true,
             "NAME": "flipV",
             "TYPE": "bool"
         }

@@ -42,13 +42,13 @@ void main() {
 
 
 
-	vec2 uv = isf_FragNormCoord + 0.01*TIME;
+	vec2 uv = isf_FragNormCoord + 0.01*TIME*speed;
     
     vec3 col = vec3(0.0);
     
     for( int i=0; i<35; i++ )
     {
-        vec2 off = 0.04*cos( 8.0*uv + 0.07*float(i) + 3.0*TIME + vec2(0.0,1.0));
+        vec2 off = 0.04*cos( 8.0*uv + 0.07*float(i) + 3.0*TIME*speed_2 + vec2(0.0,1.0));
         vec3 tmp = IMG_NORM_PIXEL(iChannel0,mod(uv + off,1.0)).yzx;
         col += tmp*tmp*tmp;
     }

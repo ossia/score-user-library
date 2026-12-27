@@ -54,6 +54,7 @@ void main() {
 
 
 
+	gl_FragColor = vec4(0.0);
 	vec2 uv = (gl_FragCoord.xy * 2.0 - RENDERSIZE.xy) / RENDERSIZE.y;
     
     vec3 start = vec3(0.0,0.37,TIME*0.1);

@@ -20,8 +20,8 @@
 			"NAME": "SYMMETRY",
 			"TYPE": "float",
 			"DEFAULT": 10.0,
-			"MAX": 8.0,
-			"MIN": -8.0
+			"MAX": 16.0,
+			"MIN": -16.0
 		},
 		{
 			"NAME": "SPIRALICITY",

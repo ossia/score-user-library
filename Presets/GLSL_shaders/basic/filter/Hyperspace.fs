@@ -39,7 +39,7 @@
             "TYPE": "float"
         },
         {
-            "DEFAULT": 1,
+            "DEFAULT": true,
             "NAME": "seamless",
             "TYPE": "bool"
         }

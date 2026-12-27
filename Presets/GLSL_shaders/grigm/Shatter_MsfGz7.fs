@@ -34,20 +34,23 @@
       "TYPE" : "cubemap"
     },
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "MIN": [0.0, 0.0],
+      "MAX": [1.0, 1.0],
+      "DEFAULT": [0.0, 0.0]
     },
     {
       "NAME": "auto_rotation",
       "TYPE": "bool",
-      "DEFAULT": "TRUE"
+      "DEFAULT": true
     },
     
     
     {
       "NAME": "auto_destruct",
       "TYPE": "bool",
-      "DEFAULT": "TRUE"
+      "DEFAULT": true
     },
 
     {
@@ -328,7 +331,6 @@ void main() {
     float asp = RENDERSIZE.x / RENDERSIZE.y;
     vec3 rd = normalize(vec3(asp*pixel.x, pixel.y, -2.0));
     vec3 ro = vec3(0.0, 0.0, camera_distance);
-	vec2 mouse = iMouse.xy / RENDERSIZE.xy;
 	float roty;
 	float rotx;
 	if (auto_rotation) {

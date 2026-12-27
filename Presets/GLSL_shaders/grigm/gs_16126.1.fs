@@ -34,7 +34,7 @@ void main( void ) {
 	vec2 p = ( uv * 2.0 - 1.0 ) * aspect;
 	p*=1.0;
 	vec2 mt = (mouse * 2.0 - 1.0) * aspect;	
-	vec3 c;
+	vec3 c = vec3(0.0);
 	float t2 = TIME*0.01+200.0;
 	
 	for(float i = 0.0; i < 100.0; i++)

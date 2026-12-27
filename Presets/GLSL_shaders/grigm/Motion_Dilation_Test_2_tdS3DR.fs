@@ -69,7 +69,7 @@ void main() {
 		const int mSize = 11;
 		const int kSize = (mSize-1)/2;
 		float kernel[mSize];
-	    float detect;
+	    float detect = 0.0;
 	    vec2 vector;
 		float sigma = 7.0;
 		float Z = 0.0;

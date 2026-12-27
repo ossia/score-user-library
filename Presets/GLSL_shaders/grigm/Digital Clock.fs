@@ -44,7 +44,7 @@
     {
       "NAME" : "blinkingColons",
       "TYPE" : "bool",
-      "DEFAULT" : 1,
+      "DEFAULT" : true,
       "LABEL" : "Blink"
     },
     {

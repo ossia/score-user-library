@@ -33,7 +33,7 @@ float CausticPatternFn(vec2 pos)
 		+pow(sin(pos.x*90.+TIME),2.)
 		+pow(sin(pos.x*12.+TIME),2.)
 		+pow(sin(pos.x*6.+TIME),2.)
-		+pow(sin(-pos.x*13.+TIME),5.))/2.;
+		+sign(sin(-pos.x*13.+TIME))*pow(abs(sin(-pos.x*13.+TIME)),5.))/2.;
 }
 
 vec2 CausticDistortDomainFn(vec2 pos)

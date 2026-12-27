@@ -280,7 +280,7 @@ vec3 shader(vec2 uv) {
 
         // Multiply the diffuse reflection value by an orange color and add a bit
         // of the background color to the sphere to blend it more with the background.
-        color = dif * co.color.rgb + lightColor.rgb * .002;
+        color = dif * co.color.rgb * lightColor.rgb * 2.0 + lightColor.rgb * .002;
 
     } else {
         color = mix(mixColor.rgb, backgroundColor.rgb, mixValue);

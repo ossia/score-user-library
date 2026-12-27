@@ -24,7 +24,7 @@
             "TYPE": "float"
         },
         {
-            "DEFAULT": 1,
+            "DEFAULT": true,
             "NAME": "useRGBA",
             "TYPE": "bool"
         }

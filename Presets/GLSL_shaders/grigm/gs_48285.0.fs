@@ -190,13 +190,13 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
         float rowWidth = 1.0 + floor(charMax * rowHash * rowHash);
         float rowIndent = charsPerTab * floor(tabMax * abs(fbm12(vec2(0.15 * row, id))));
 
-        float char = -0.5 + 4.0 * noise12(vec2(4.0 * col, 6.0 * y / charHeight));
-        char *= smoothstep(0.0, 0.4, charX) * smoothstep(1.0, 0.6, charX);
-        char *= smoothstep(0.1, 0.4, charY) * smoothstep(1.0, 0.7, charY);
-        char *= step(rowIndent, col);
-        char *= step(col, rowIndent + rowWidth);
+        float glyph = -0.5 + 4.0 * noise12(vec2(4.0 * col, 6.0 * y / charHeight));
+        glyph *= smoothstep(0.0, 0.4, charX) * smoothstep(1.0, 0.6, charX);
+        glyph *= smoothstep(0.1, 0.4, charY) * smoothstep(1.0, 0.7, charY);
+        glyph *= step(rowIndent, col);
+        glyph *= step(col, rowIndent + rowWidth);
         
-        green += clamp(char, 0.0, 1.0);
+        green += clamp(glyph, 0.0, 1.0);
     }
     fragColor = vec4(green, green, green, 1.0);
 }

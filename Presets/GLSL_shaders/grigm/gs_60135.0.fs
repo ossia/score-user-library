@@ -8,6 +8,10 @@
     {
       "NAME" : "mouse",
       "TYPE" : "point2D",
+      "DEFAULT" : [
+        0.5,
+        0.5
+      ],
       "MAX" : [
         1,
         1
@@ -72,6 +76,7 @@ void main(void)
 {
   vec2 pos = vec2(gl_FragCoord.x / RENDERSIZE.x, gl_FragCoord.y / RENDERSIZE.y);
   pos -= 0.5;
+  pos -= mouse - 0.5;
   pos /= vec2(RENDERSIZE.y / RENDERSIZE.x, 1);
 
   vec4 background = vec4(0,0.05,0.05,1);

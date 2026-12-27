@@ -12,12 +12,12 @@
 		{
 			"NAME": "bInvert",
 			"TYPE": "bool",
-			"DEFAULT": 1.0
+			"DEFAULT": true
 		},
 		{
 			"NAME": "bRotate",
 			"TYPE": "bool",
-			"DEFAULT": 0.0
+			"DEFAULT": false
 		},
 		{
 			"NAME": "rotate_speed",

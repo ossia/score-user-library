@@ -15,6 +15,10 @@
       "MIN" : [
         0,
         0
+      ],
+      "DEFAULT" : [
+        0.5,
+        0.5
       ]
     }
   ],
@@ -31,7 +35,7 @@ precision highp float;
 
 void main( void ) {
 
-	vec2 position = ( isf_FragNormCoord ) + mouse * 0.0;
+	vec2 position = ( isf_FragNormCoord ) + (mouse - 0.5);
 	position.y *= dot(position,position);
 	
 	float color1 = 0.0;

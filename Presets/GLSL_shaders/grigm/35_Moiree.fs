@@ -14,7 +14,7 @@
 			{
 			"NAME": "invert",
 			"TYPE": "bool",
-			"DEFAULT" : "0"
+			"DEFAULT" : false
 		},
 		{
 			"NAME": "zoom",

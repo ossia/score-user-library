@@ -19,7 +19,7 @@
 		{
 			"NAME": "invert",
 			"TYPE": "bool",
-			"DEFAULT": 0.0
+			"DEFAULT": false
 		},
 		{
 			"NAME": "tile",

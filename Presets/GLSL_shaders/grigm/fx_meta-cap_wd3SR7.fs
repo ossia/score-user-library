@@ -18,7 +18,7 @@
       
       "NAME" : "drawBack",
       "TYPE" : "bool",
-      "DEFAULT": 0
+      "DEFAULT": false
     },
     {
 			"NAME": "drawBackOpacity",

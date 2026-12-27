@@ -6,10 +6,6 @@
 	"DESCRIPTION": "",
 	"INPUTS": [
 		{
-			"NAME": "inputImage",
-			"TYPE" : "image"
-		},
-		{
 			"NAME": "iZoom",
 			"TYPE" : "float",
 			"MIN" : 0.0,
@@ -19,24 +15,24 @@
 		{
 			"NAME": "iSteps",
 			"TYPE" : "float",
-			"MIN" : 2.0,
-			"MAX" : 75.0,
-			"DEFAULT" : 19.0
+			"MIN" : 1.0,
+			"MAX" : 160.0,
+			"DEFAULT" : 80.0
 		},
 		{
-			"NAME" :"iMouse",
+			"NAME" :"mouse",
 			"TYPE" : "point2D",
 			"DEFAULT" : [0.0, 0.0],
-			"MAX" : [640.0, 480.0],
+			"MAX" : [1.0, 1.0],
 			"MIN" : [0.0, 0.0]
 		},
 		{
 			"NAME": "iColor", 
 			"TYPE" : "color", 
 			"DEFAULT" : [
-				0.9, 
-				0.6, 
-				0.0, 
+				1.0, 
+				1.0, 
+				1.0, 
 				1.0
 			]
 		}
@@ -109,7 +105,7 @@ vec4 march(in vec3 ro, in vec3 rd)
     float md = 1.;
     float id = 0.;;
     bool stp = false;
-    for( int i=0; i<ITR; i++ )
+    for( int i=0; i<iSteps; i++ )
     {
         if( abs(h)<precis || d.x>=FAR ) break;
         d.x += h;
@@ -142,9 +138,9 @@ vec3 normal(in vec3 p, in float d)
 void main(void)
 {   
     vec2 q = isf_FragNormCoord;
-    vec2 p = -1.0 + 2.0*q;
+    vec2 p = (-1.0 + 2.0*q) * iZoom;
     p.x*=RENDERSIZE.x/RENDERSIZE.y;
-    vec2 mo = iMouse.xy/RENDERSIZE.xy*2.-1.;
+    vec2 mo = mouse*2.-1.;
     mo = (mo==vec2(-1.))?mo=vec2(0.):mo;
     mo.x *= RENDERSIZE.x/RENDERSIZE.y;
     
@@ -184,5 +180,5 @@ void main(void)
     //vignetting from iq
     col *= 0.4 + 0.6*pow( 16.0*q.x*q.y*(1.0-q.x)*(1.0-q.y), 0.2 );
     
-    gl_FragColor = vec4( col, 1.0 );
+    gl_FragColor = vec4( col * iColor.rgb, 1.0 );
 }

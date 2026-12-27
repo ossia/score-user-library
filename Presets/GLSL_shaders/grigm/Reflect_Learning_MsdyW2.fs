@@ -24,11 +24,6 @@
       "TYPE" : "cubemap"
     },
   
-  	{
-			"NAME": "inputImage",
-			"TYPE": "image"
-		},
-  
     {
       "NAME" : "iChannel1",
       "TYPE" : "audio"
@@ -204,7 +199,7 @@ vec3 rend( vec3 ro, vec3 rd, float t )
     vec3 n = normalize( grad( ro + rd * t ) );
     vec3 lig = normalize( vec3( sin( TIME ), 0.8, cos( TIME ) ) );
     vec3 ref = reflect( rd, ro + rd * t );
-    vec3 col;
+    vec3 col = vec3(0.0);
     vec3 tex = IMG_CUBE(iChannel0,ref).rgb;
     
     //float rim = pow( clamp( 1.0 + dot( rd, ref ), 0.0, 1.0 ), 4.0 );

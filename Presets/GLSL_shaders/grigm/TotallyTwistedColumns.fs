@@ -15,7 +15,7 @@
 		{
 			"NAME": "UVSpace",
 			"TYPE": "bool",
-			"DEFAULT": 1.0
+			"DEFAULT": true
 		},
 			{
             "NAME": "rate",

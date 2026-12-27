@@ -37,7 +37,7 @@
           {	
             "NAME": "enable_circ",
             "TYPE": "bool",
-           	"DEFAULT": 0
+           	"DEFAULT": false
           }
 
 

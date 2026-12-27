@@ -72,7 +72,7 @@
   	{
       "NAME" : "use_mask",
       "TYPE" : "bool",
-      "DEFAULT" : 1
+      "DEFAULT" : true
     },
     {
       "NAME" : "mask_ang_numb",
