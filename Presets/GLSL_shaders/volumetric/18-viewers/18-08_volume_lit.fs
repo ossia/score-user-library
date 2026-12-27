@@ -86,6 +86,9 @@ void main()
         vec3 p = vec3(uv, z);
         vec4 s = textureLod(volume, p, 0.0);
         float a = clamp(s.a * density * invN * 32.0, 0.0, 1.0);
+        // An empty sample adds nothing and leaves trans unchanged: skip its
+        // shadow ray (Ns more fetches), the bulk of the cost in sparse volumes.
+        if(a <= 0.0) continue;
         // shadow ray
         float st = 1.0;
         for(int j=1; j<=Ns; j++){

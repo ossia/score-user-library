@@ -39,36 +39,30 @@
   ]
 }*/
 
+// Median by rank: the voxel with exactly 13 neighbours below it (ties broken
+// by index) is the median of the 27. Every loop has constant bounds and every
+// array index is constant once unrolled, so the 27 luminances stay in
+// registers; the winning voxel is fetched again (a cache hit) instead of
+// carrying 27 colours through a sort.
+ivec3 tapOffset(int n){ return ivec3(n % 3, (n / 3) % 3, n / 9) - 1; }
+
 void main()
 {
     ivec3 pos = ivec3(gl_GlobalInvocationID.xyz);
     ivec3 size = imageSize(volOut);
     if(any(greaterThanEqual(pos, size))) return;
-    vec3 p  = (vec3(pos) + 0.5) / vec3(size);
-    vec3 pc = p * 2.0 - 1.0;
 
-    vec3 invSize = 1.0 / vec3(size);
-    // Collect 27 samples with their luminance
-    vec4 samples[27];
     float lum[27];
-    int idx = 0;
-    for(int k=-1;k<=1;k++)
-    for(int j=-1;j<=1;j++)
-    for(int i=-1;i<=1;i++){
-        vec3 uvw = (vec3(pos)+0.5+vec3(i,j,k))*invSize;
-        vec4 s = texture(volIn, uvw);
-        samples[idx] = s;
-        lum[idx] = dot(s.rgb, vec3(0.2126, 0.7152, 0.0722));
-        idx++;
+    for(int n = 0; n < 27; n++){
+        vec4 s = texelFetch(volIn, clamp(pos + tapOffset(n), ivec3(0), size - 1), 0);
+        lum[n] = dot(s.rgb, vec3(0.2126, 0.7152, 0.0722));
     }
-    // Partial sort: find the 14th smallest (median of 27)
-    // Simple selection: for each slot in first 14, find min in rest
-    for(int a=0; a<14; a++){
-        int m = a;
-        for(int b=a+1; b<27; b++) if(lum[b] < lum[m]) m = b;
-        float tf = lum[a]; lum[a] = lum[m]; lum[m] = tf;
-        vec4 ts = samples[a]; samples[a] = samples[m]; samples[m] = ts;
+    int med = 13;
+    for(int a = 0; a < 27; a++){
+        int below = 0;
+        for(int b = 0; b < 27; b++)
+            below += (lum[b] < lum[a] || (lum[b] == lum[a] && b < a)) ? 1 : 0;
+        if(below == 13) med = a;
     }
-    imageStore(volOut, pos, samples[13]);
-
+    imageStore(volOut, pos, texelFetch(volIn, clamp(pos + tapOffset(med), ivec3(0), size - 1), 0));
 }
