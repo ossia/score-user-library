@@ -26,7 +26,7 @@
 		{
 			"NAME": "invert_lines",
 			"TYPE": "bool",
-			"DEFAULT": 0
+			"DEFAULT": false
 		}
 	]
 }*/

@@ -13,34 +13,6 @@
       "DEFAULT": 0.15,
       "MIN": 0,
       "MAX": 1
-    },
-    {
-      "NAME": "k",
-      "TYPE": "float",
-      "DEFAULT": 0.5,
-      "MIN": 0,
-      "MAX": 1
-    },
-    {
-      "NAME": "c0",
-      "TYPE": "float",
-      "DEFAULT": 0,
-      "MIN": 0,
-      "MAX": 8
-    },
-    {
-      "NAME": "c1",
-      "TYPE": "float",
-      "DEFAULT": 0,
-      "MIN": 0,
-      "MAX": 8
-    },
-    {
-      "NAME": "c2",
-      "TYPE": "float",
-      "DEFAULT": 0,
-      "MIN": 0,
-      "MAX": 8
     }
   ]
 }*/
@@ -79,7 +51,7 @@ vec2 rotate(in vec2 v, in float a) {
 }
 
 vec3 pal( in float t, in vec3 a, in vec3 b, in vec3 c, in vec3 d ){
-    return a + b*cos( 6.28318*(c*t+d +c1) );
+    return a + b*cos( 6.28318*(c*t+d) );
 }
 
 vec3 palette(float f ) {

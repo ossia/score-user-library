@@ -18,8 +18,11 @@
       "TYPE" : "image"
     },
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "MIN": [0.0, 0.0],
+      "MAX": [1.0, 1.0],
+      "DEFAULT": [0.0, 0.0]
     }
   ]
 	
@@ -209,7 +212,7 @@ void main(  )
 {	
 	vec2 p = isf_FragNormCoord-0.5;
 	p.x*=RENDERSIZE.x/RENDERSIZE.y;
-	vec2 um = iMouse.xy / RENDERSIZE.xy-.5;
+	vec2 um = mouse-.5;
     
 	//camera
 	vec3 ro = vec3(0.,0.,5.);

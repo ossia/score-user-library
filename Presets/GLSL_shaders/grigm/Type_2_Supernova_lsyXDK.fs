@@ -28,16 +28,15 @@
       "TYPE" : "image"
     },
     {
-      "NAME" : "iChannel1",
-      "TYPE" : "image"
-    },
-    {
       "NAME" : "iChannel2",
       "TYPE" : "image"
     },
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "MIN": [0.0, 0.0],
+      "MAX": [1.0, 1.0],
+      "DEFAULT": [0.0, 0.0]
     }
   ]
 }
@@ -125,7 +124,7 @@ float VolumetricExplosion(vec3 p)
 
 float map(vec3 p) 
 {
-	R(p.xz, iMouse.x*0.008*pi+TIME*0.1);
+	R(p.xz, (mouse * RENDERSIZE).x*0.008*pi+TIME*0.1);
 
 	float VolExplosion = VolumetricExplosion(p/(1.+mod(TIME * 0.1,-1.)))*(1.+mod(TIME * 0.1,-1.)); // scale
     

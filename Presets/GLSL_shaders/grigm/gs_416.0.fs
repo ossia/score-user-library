@@ -58,7 +58,7 @@ void main( void ) {
 
    vec2 p=(gl_FragCoord.xy/RENDERSIZE.x)*2.0-vec2(1.0,RENDERSIZE.y/RENDERSIZE.x);
 
-   p=p*2.0;
+   p=p*line_width;
    
    float x=p.x;
    float y=p.y;

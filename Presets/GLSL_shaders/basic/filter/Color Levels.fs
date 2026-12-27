@@ -97,7 +97,7 @@
 			"NAME": "levelsMode",
 			"LABEL": "Levels Mode",
 			"TYPE": "bool",
-			"DEFAULT": 0.0
+			"DEFAULT": false
 		}
 	]
 }*/

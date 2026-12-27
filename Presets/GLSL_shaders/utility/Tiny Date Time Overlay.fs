@@ -33,22 +33,22 @@
             "LABEL": "24 Hours",
             "NAME": "hours24",
             "TYPE": "bool",
-            "DEFAULT": 0
+            "DEFAULT": false
         },
         {
-            "DEFAULT": 1,
+            "DEFAULT": true,
             "LABEL": "Month First",
             "NAME": "showMonthFirst",
             "TYPE": "bool"
         },
         {
-            "DEFAULT": 0,
+            "DEFAULT": false,
             "LABEL": "Show at top",
             "NAME": "showAtTop",
             "TYPE": "bool"
         },
         {
-            "DEFAULT": 1,
+            "DEFAULT": true,
             "LABEL": "Show on right",
             "NAME": "showOnRight",
             "TYPE": "bool"

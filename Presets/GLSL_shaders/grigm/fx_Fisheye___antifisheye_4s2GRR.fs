@@ -13,8 +13,11 @@
   "DESCRIPTION" : "Automatically converted from https:\/\/www.shadertoy.com\/view\/4s2GRR by SanchYESS.  Input parameter: \"power\", output effect: fisheye or fisheye correction of input texture. Should work with different proportions.\nOrigins from http:\/\/stackoverflow.com\/questions\/6030814\/add-fisheye-effect-to-images-at-runtime-using-opengl-es",
   "INPUTS" : [
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "MIN": [0.0, 0.0],
+      "MAX": [1.0, 1.0],
+      "DEFAULT": [0.0, 0.0]
     },
     {
      		"NAME" : "inputImage",
@@ -38,7 +41,7 @@ void main() {
 	vec2 d = p - m;//vector from center to current fragment
 	float r = sqrt(dot(d, d)); // distance of pixel from center
 	float power = ( 2.0 * 3.141592 / (2.0 * sqrt(dot(m, m))) ) *
-				(iMouse.x / RENDERSIZE.x - 0.5);//amount of effect
+				(mouse.x - 0.5);//amount of effect
 	float bind;//radius of 1:1 effect
 	if (power > 0.0) bind = sqrt(dot(m, m));//stick to corners
 	else {if (prop < 1.0) bind = m.x; else bind = m.y;}//stick to borders

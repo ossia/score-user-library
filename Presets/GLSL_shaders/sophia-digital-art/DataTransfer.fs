@@ -6,10 +6,6 @@
 	"DESCRIPTION": "",
 	"INPUTS": [
 		{
-			"NAME": "inputImage",
-			"TYPE" : "image"
-		},
-		{
 			"NAME": "iZoom",
 			"TYPE" : "float",
 			"MIN" : 0.0,
@@ -19,15 +15,15 @@
 		{
 			"NAME": "iSteps",
 			"TYPE" : "float",
-			"MIN" : 2.0,
-			"MAX" : 75.0,
-			"DEFAULT" : 19.0
+			"MIN" : 1.0,
+			"MAX" : 180.0,
+			"DEFAULT" : 90.0
 		},
 		{
-			"NAME" :"iMouse",
+			"NAME" :"mouse",
 			"TYPE" : "point2D",
-			"DEFAULT" : [0.0, 0.0],
-			"MAX" : [640.0, 480.0],
+			"DEFAULT" : [0.5, 0.5],
+			"MAX" : [1.0, 1.0],
 			"MIN" : [0.0, 0.0]
 		},
 		{
@@ -95,17 +91,17 @@ void main(void)
 {
    vec2 uv = isf_FragNormCoord;
 
-	vec2 p = -1.0 + 2.0 * uv;
+	vec2 p = (-1.0 + 2.0 * uv) * iZoom;
 	vec3 dir = normalize(vec3(p * vec2(1.77, 1.0), 1.0));
 	
 	// camera
 	dir.zx = DataTransferrotate(dir.zx, sin(TIME * 0.5) * 0.4);
 	dir.xy = DataTransferrotate(dir.xy, TIME * 0.2);
-	vec3 ray = vec3(0.0, 0.0, 0.0 - TIME * 0.9);
+	vec3 ray = vec3((mouse - 0.5) * 2.0, 0.0 - TIME * 0.9);
 	
 	// raymarching
 	float t = 0.0;
-	for(int i = 0; i < 90; i ++)
+	for(int i = 0; i < iSteps; i ++)
 	{
 		float k = DataTransferscene(ray + dir * t);
 		t += k * 0.75;

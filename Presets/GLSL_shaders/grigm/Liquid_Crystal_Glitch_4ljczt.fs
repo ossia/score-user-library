@@ -21,10 +21,6 @@
     },
     "INPUTS": [
         {
-            "NAME": "iMouse",
-            "TYPE": "point2D"
-        },
-        {
             "NAME": "iChannel1",
             "TYPE": "image"
         },

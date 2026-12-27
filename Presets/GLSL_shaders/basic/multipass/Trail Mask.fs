@@ -47,7 +47,7 @@
             "TYPE": "float"
         },
         {
-            "DEFAULT": 1,
+            "DEFAULT": true,
             "NAME": "RGB_mode",
             "TYPE": "bool"
         }

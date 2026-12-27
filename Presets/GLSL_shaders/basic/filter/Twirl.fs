@@ -9,7 +9,7 @@
             "TYPE": "image"
         },
         {
-            "DEFAULT": 5,
+            "DEFAULT": 1.0,
             "MAX": 1,
             "MIN": 0,
             "NAME": "radius",

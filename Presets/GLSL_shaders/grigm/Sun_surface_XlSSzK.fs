@@ -19,8 +19,11 @@
       "TYPE" : "image"
     },
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "MIN": [0.0, 0.0],
+      "MAX": [1.0, 1.0],
+      "DEFAULT": [0.0, 0.0]
     }
   ]
 }
@@ -125,8 +128,8 @@ float SunSurface( in vec3 pos )
 
 float map(vec3 p) {
    p.z += 1.;
-   R(p.yz, -25.5);// -1.0+iMouse.y*0.003);
-   R(p.xz, iMouse.x*0.008*pi+TIME*0.1);
+   R(p.yz, -25.5);// -1.0+(mouse * RENDERSIZE).y*0.003);
+   R(p.xz, (mouse * RENDERSIZE).x*0.008*pi+TIME*0.1);
    return SunSurface(p) +  fpn(p*50.+TIME*25.) * 0.45;
 }
 

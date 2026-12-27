@@ -21,7 +21,7 @@
 		{
 			"NAME": "rate",
 			"TYPE": "float",
-			"DEFAULT": 0.05,
+			"DEFAULT": 1.0,
 			"MIN": -2.0,
 			"MAX": 2.0
 		},
@@ -35,7 +35,7 @@
 		},
 		
 		{
-			"NAME": "noise1",
+			"NAME": "noiseCurveA",
 			"TYPE": "float",
 			"DEFAULT": 3.0,
 			"MIN": 0.0,
@@ -44,7 +44,7 @@
 		,
 		
 		{
-			"NAME": "noise2",
+			"NAME": "noiseCurveB",
 			"TYPE": "float",
 			"DEFAULT": 2.0,
 			"MIN": 0.0,
@@ -60,7 +60,7 @@ float noise(in vec3 x)
 {
     vec3 p = floor(x);
     vec3 f = fract(x);
-	f = f*f*(noise1-noise2*f);
+	f = f*f*(noiseCurveA-noiseCurveB*f);
 	vec2 uv = (p.xy+vec2(37.0,17.0)*p.z) + f.xy;
 	vec2 rg = IMG_NORM_PIXEL(iChannel0,mod((uv+0.5)/256.0,1.0)).yx;
 	return mix( rg.x, rg.y, f.z );
@@ -81,11 +81,11 @@ float galaxyNoise(vec2 uv, float radius, float angle, float speed)
 {
     float dist = length(uv);    
     float percent = max(0., (radius - dist) / radius);
-    float theta = TIME * speed + percent * percent * angle;
+    float theta = TIME * rate * speed + percent * percent * angle;
     vec2 cs = vec2(cos(theta), sin(theta));
 	uv *= mat2(cs.x, -cs.y, cs.y, cs.x);
     
-    float n = abs(fbm(vec3(uv, 1. + TIME * 0.4) * 0.1) - 0.5) * 2.0;
+    float n = abs(fbm(vec3(uv, 1. + TIME * rate * 0.4) * 0.1) - 0.5) * 2.0;
     float nSmall = smoothstep(0.2, 0.0, n);
     
     float result = 0.;

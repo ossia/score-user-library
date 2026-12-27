@@ -41,7 +41,7 @@
             "TYPE": "float"
         },
         {
-            "DEFAULT": 1,
+            "DEFAULT": true,
             "LABEL": "Blink",
             "NAME": "blinkingColons",
             "TYPE": "bool"

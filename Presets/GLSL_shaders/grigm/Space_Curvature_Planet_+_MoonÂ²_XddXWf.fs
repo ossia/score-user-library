@@ -32,8 +32,11 @@
       "TYPE" : "image"
     },
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "MIN": [0.0, 0.0],
+      "MAX": [1.0, 1.0],
+      "DEFAULT": [0.0, 0.0]
     }
   ]
 }
@@ -332,7 +335,7 @@ void main()
 	vec2 p = (-RENDERSIZE.xy +2.0*gl_FragCoord.xy) / RENDERSIZE.y;
 
     float zo = 1.0 + smoothstep( 5.0, 15.0, abs(TIME-48.0) );
-    float an = 3.0 + 0.05*TIME + 6.0*iMouse.x/RENDERSIZE.x;
+    float an = 3.0 + 0.05*TIME + 6.0*mouse.x;
     vec3 ro = zo*vec3( 2.0*cos(an), 1.0, 2.0*sin(an) );
     vec3 rt = vec3( 1.0, 0.0, 0.0 );
     mat3 cam = setCamera( ro, rt, 0.35 );

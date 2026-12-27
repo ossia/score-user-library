@@ -10,8 +10,11 @@
   "DESCRIPTION" : "Automatically converted from https:\/\/www.shadertoy.com\/view\/4tGczD by yx.  Raytracing the floor plane instead of marching it - fewer iterations to reach the SDF surface, even for the other objects in the scene.",
   "INPUTS" : [
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "MIN": [0.0, 0.0],
+      "MAX": [1.0, 1.0],
+      "DEFAULT": [0.0, 0.0]
     }
   ]
 }
@@ -79,7 +82,7 @@ void main() {
     for(i=0;i<STEPS;++i)
     {
     	float k;
-        if (gl_FragCoord.x < (iMouse.y > 0. ? iMouse.x : RENDERSIZE.x * .5))
+        if (gl_FragCoord.x < ((mouse * RENDERSIZE).y > 0. ? (mouse * RENDERSIZE).x : RENDERSIZE.x * .5))
         	k = scene(p);
         else
             k = sceneFast(p,dir);

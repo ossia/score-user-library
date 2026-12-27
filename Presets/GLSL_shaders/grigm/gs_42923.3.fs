@@ -13,13 +13,6 @@
 		"MAX": 5
 	},
 	{
-		"NAME": "timeLine",
-		"TYPE": "float",
-		"DEFAULT": 1.0,
-		"MIN": 1,
-		"MAX": 5
-	},
-	{
 		"NAME": "hexCount",
 		"TYPE": "float",
 		"DEFAULT": 32.0,

@@ -30,28 +30,13 @@
             "TYPE": "float"
         },
         {
-            "DEFAULT": 0,
-            "NAME": "yMul",
-            "TYPE": "float"
-        },
-        {
             "DEFAULT": 0.28,
             "NAME": "xMul",
             "TYPE": "float"
         },
         {
             "DEFAULT": 0,
-            "NAME": "xSpeed",
-            "TYPE": "float"
-        },
-        {
-            "DEFAULT": 0,
             "NAME": "ySpeed",
-            "TYPE": "float"
-        },
-        {
-            "DEFAULT": 0.003,
-            "NAME": "gloop",
             "TYPE": "float"
         },
         {
@@ -171,7 +156,7 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord)
   uv /= dot(uv, uv);
   uv *= rotate(rotation * iTime / 10.);
   for (float i = 0.; i < orbs; i++) {
-    uv.x += sinMul * sin(uv.y * yMul + iTime * xSpeed) + cos(uv.y / yDivide - iTime);
+    uv.x += sinMul * sin(uv.y * 0. + iTime * 0.) + cos(uv.y / yDivide - iTime);
     uv.y += cosMul * cos(uv.x * xMul - iTime * ySpeed) - sin(uv.x / xDivide - iTime);
     float t = i * PI / orbs * 2.;
     float x = radius * tan(t);

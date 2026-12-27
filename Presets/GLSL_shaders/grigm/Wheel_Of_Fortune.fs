@@ -15,7 +15,7 @@
     {
       "NAME": "UVSpace",
       "TYPE": "bool",
-      "DEFAULT": 1
+      "DEFAULT": true
     },
     {
       "NAME": "phase2",

@@ -8,6 +8,10 @@
     {
       "NAME" : "mouse",
       "TYPE" : "point2D",
+      "DEFAULT" : [
+        0.5,
+        0.5
+      ],
       "MAX" : [
         1,
         1
@@ -91,7 +95,7 @@ void main()
 	
 	
   	//vec3 camPos = vec3(mouse*-10.0, mod(TIME,1000.0));
-	vec3 camPos = vec3(0.0, 1.0, -1.0);
+	vec3 camPos = vec3(0.0, 1.0, -1.0) + vec3((mouse - 0.5)*4.0, 0.0);
   	vec3 camDir = vec3(0.0, 0.0, -1.0);
   	vec3 camUp = vec3(0.0, 0.2, 0.0);
   	vec3 camSide = cross(camDir, camUp);

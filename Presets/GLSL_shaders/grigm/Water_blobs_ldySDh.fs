@@ -25,14 +25,17 @@
       "TYPE" : "cubemap"
     },
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "MIN": [0.0, 0.0],
+      "MAX": [1.0, 1.0],
+      "DEFAULT": [0.0, 0.0]
     },
     
     {
       "NAME": "showBackground",
       "TYPE": "bool",
-      "DEFAULT": 1
+      "DEFAULT": true
     }
   ]
 }
@@ -177,7 +180,7 @@ void main() {
     sphere1 = vec4(vs1.x, 0.0, vs1.y, 1.0);
 	sphere2 = vec4(vs1.z, vs1.w, vs2.z, 0.9);
 	sphere3 = vec4(vs2.x, vs2.y, vs2.w, 0.8);
-    vec2 r = -iMouse.yx / RENDERSIZE.yx * pi * 2.0;
+    vec2 r = -(mouse * RENDERSIZE).yx / RENDERSIZE.yx * pi * 2.0;
     vec4 cs = cos(vec4(r.y, r.x, r.y - pi * 0.5, r.x - pi * 0.5));
     vec3 forward = -vec3(cs.x * cs.y, cs.w, cs.z * cs.y);
 	vec3 up = vec3(cs.x * cs.w, -cs.y, cs.z * cs.w);

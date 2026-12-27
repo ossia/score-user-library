@@ -24,9 +24,9 @@
       {
             "NAME": "specularAmount",
             "TYPE": "float",
-           "DEFAULT": 0.0,
+           "DEFAULT": 1.0,
             "MIN": 0.0,
-            "MAX": 0.5
+            "MAX": 2.0
       },
        {
             "NAME": "refractionIn",
@@ -229,7 +229,7 @@ void main()
 		if (lambertTerm > 0.0) {
 			float w = pow(1.0 - max(0.0, dot(normalize(L+E), E)), 5.0);
 			
-			reflectColor += (1.0-w)*pow(max(0.0, dot(reflect(-L, E), E)), shininess);
+			reflectColor += specularAmount*(1.0-w)*pow(max(0.0, dot(reflect(-L, E), E)), shininess);
 		}
 		
 		//2) do Fresnel refraction to look up the appropriate Perlin noise color

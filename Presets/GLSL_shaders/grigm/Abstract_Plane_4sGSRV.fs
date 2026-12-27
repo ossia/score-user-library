@@ -13,8 +13,20 @@
   "DESCRIPTION" : "Automatically converted from https:\/\/www.shadertoy.com\/view\/4sGSRV by Shane.  Using a randomized 3D tile to add some pronounced surfacing to a warped plane.",
   "INPUTS" : [
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "DEFAULT" : [
+        0.5,
+        0.5
+      ],
+      "MIN" : [
+        0,
+        0
+      ],
+      "MAX" : [
+        1,
+        1
+      ]
     },
     { "NAME": "iChannel0", "TYPE": "image" }
   ]
@@ -335,6 +347,9 @@ void main() {
     // Swiveling the camera about the XY-plane (from left to right) when turning corners.
     // Naturally, it's synchronized with the path in some kind of way.
 	rd.xy *= rot2( path(lk.z).x/64. );
+    vec2 ms = 2.*(mouse - .5);
+    rd.xz *= mat2(cos(ms.x), sin(ms.x), -sin(ms.x), cos(ms.x));
+    rd.yz *= mat2(cos(ms.y), sin(ms.y), -sin(ms.y), cos(ms.y));
     
     /*    
     // Mouse controls, as per TambakoJaguar's suggestion.

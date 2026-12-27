@@ -72,8 +72,8 @@ float smin (float a, float b, float r) {
 }
 float rand(vec2 co) { return hashFloat(dot(co*0.123,vec2(12.9898,78.233))); }
 vec3 camera (vec3 p) {
-    p.yz *= rot((PI*(mouse.y/RENDERSIZE.y-.5)*mouse.x));
-    p.xz *= rot((PI*(mouse.x/RENDERSIZE.x-.5)*mouse.y));
+    p.yz *= rot((PI*(mouse.y-.5)*mouse.x));
+    p.xz *= rot((PI*(mouse.x-.5)*mouse.y));
     p.yz *= rot(-PI*.5);
     return p;
 }

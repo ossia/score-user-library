@@ -6,10 +6,6 @@
 	"DESCRIPTION": "",
 	"INPUTS": [
 		{
-			"NAME": "inputImage",
-			"TYPE" : "image"
-		},
-		{
 			"NAME": "iZoom",
 			"TYPE" : "float",
 			"MIN" : 0.1,
@@ -19,9 +15,9 @@
 		{
 			"NAME": "iSteps",
 			"TYPE" : "float",
-			"MIN" : 2.0,
-			"MAX" : 75.0,
-			"DEFAULT" : 19.0
+			"MIN" : 1.0,
+			"MAX" : 200.0,
+			"DEFAULT" : 100.0
 		},
 		{
 			"NAME": "iTimeMultiplier",
@@ -31,19 +27,19 @@
 			"DEFAULT" : 1.0
 		},
 		{
-			"NAME" :"iMouse",
+			"NAME" :"mouse",
 			"TYPE" : "point2D",
-			"DEFAULT" : [0.0, 0.0],
-			"MAX" : [640.0, 480.0],
+			"DEFAULT" : [0.5, 0.5],
+			"MAX" : [1.0, 1.0],
 			"MIN" : [0.0, 0.0]
 		},
 		{
 			"NAME": "iColor", 
 			"TYPE" : "color", 
 			"DEFAULT" : [
-				0.9, 
-				0.6, 
-				0.0, 
+				1.0, 
+				1.0, 
+				1.0, 
 				1.0
 			]
 		}
@@ -133,7 +129,7 @@ void main(void)
 
     float dt = TIME * iTimeMultiplier;
     vec3 ro = vec3(0, 0, -3. + dt);
-	vec3 ta = vec3(0, 0, dt);
+	vec3 ta = vec3((mouse - .5) * 3., dt);
 	ro.x += path(ro.z);
 	ta.x += path(ta.z);
 
@@ -146,7 +142,7 @@ void main(void)
 
 	vec3 p;
 	float t = 0., ri;
-	for (float i = 0.; i < 1.; i += .01) {
+	for (float i = 0.; i < iSteps * .01; i += .01) {
 		ri = i;
 		p = ro + rd*t;
 		float d = de(p);
@@ -161,5 +157,5 @@ void main(void)
     col.b += sin(p.z*.1)*.1;
 	col = mix(col, bg, 1. - exp(-.01*t*t));
     
-	gl_FragColor = vec4(col, 1.);
+	gl_FragColor = vec4(col * iColor.rgb, 1.);
 }

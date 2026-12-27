@@ -44,12 +44,12 @@
     {
       "NAME" : "flipH",
       "TYPE" : "bool",
-      "DEFAULT" : 1
+      "DEFAULT" : true
     },
     {
       "NAME" : "flipV",
       "TYPE" : "bool",
-      "DEFAULT" : 1
+      "DEFAULT" : true
     }
   ],
   "CREDIT" : "VIDVOX"

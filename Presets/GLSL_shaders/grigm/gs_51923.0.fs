@@ -8,6 +8,10 @@
     {
       "NAME" : "mouse",
       "TYPE" : "point2D",
+      "DEFAULT" : [
+        0.5,
+        0.5
+      ],
       "MAX" : [
         1,
         1
@@ -115,10 +119,10 @@ void main(void) {
     vec3 ro = vec3(0.0, 0.0, -4.0);
     
     const float rot = 0.01;
-    //R(rd.yz, -mouse*RENDERSIZE.xy.y*rot);
-    //R(rd.xz,  mouse*RENDERSIZE.xy.x*rot);
-    //R(ro.yz, -mouse*RENDERSIZE.xy.y*rot);
-    //R(ro.xz,  mouse*RENDERSIZE.xy.x*rot);
+    R(rd.yz, -(mouse.y - 0.5)*3.14);
+    R(rd.xz,  (mouse.x - 0.5)*6.28);
+    R(ro.yz, -(mouse.y - 0.5)*3.14);
+    R(ro.xz,  (mouse.x - 0.5)*6.28);
     
     int steps = 0;
     const int max_steps = 32;

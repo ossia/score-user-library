@@ -13,8 +13,11 @@
     },
     "INPUTS": [
         {
-            "NAME": "iMouse",
-            "TYPE": "point2D"
+            "NAME": "mouse",
+            "TYPE": "point2D",
+            "MIN": [0.0, 0.0],
+            "MAX": [1.0, 1.0],
+            "DEFAULT": [0.0, 0.0]
         },
         { "NAME": "iChannel0", "TYPE": "image" }
     ]
@@ -68,7 +71,7 @@ void main() {
 
 
 
-    float resolution = 10. * exp2(-3.*iMouse.x/RENDERSIZE.x);
+    float resolution = 10. * exp2(-3.*mouse.x);
 	vec2 uv = gl_FragCoord.xy / RENDERSIZE.y * resolution;
     vec2 p0 = floor(uv);
     vec2 circles = vec2(0.);

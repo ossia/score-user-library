@@ -8,18 +8,9 @@
     },
     "INPUTS": [
         {
-            "DEFAULT": [
-                300,
-                225
-            ],
-            "MAX": [
-                360,
-                360
-            ],
-            "MIN": [
-                -360,
-                -360
-            ],
+            "DEFAULT": [0.15625, 0.20833],
+            "MAX": [1.0, 1.0],
+            "MIN": [0.0, 0.0],
             "NAME": "pos",
             "TYPE": "point2D"
         },
@@ -183,7 +174,7 @@ float spm = (bbpm * (float(bpm) / 60.)); // seconds per measure
 void main() {
 
     vec2 uv = (gl_FragCoord.xy-.5*RENDERSIZE.xy)/RENDERSIZE.y;
-	vec2 M = (pos.xy-RENDERSIZE.xy*.5)/RENDERSIZE.y;
+	vec2 M = (pos-.5)*RENDERSIZE.xy/RENDERSIZE.y;
     
     float t = TIME * spm * 0.125;
 

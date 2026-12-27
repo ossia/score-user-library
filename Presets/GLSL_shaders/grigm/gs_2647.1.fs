@@ -8,7 +8,7 @@
 	{
       "NAME" : "color_invert",
       "TYPE" : "bool",
-      "DEFAULT" : 1
+      "DEFAULT" : true
     }
   ],
   "DESCRIPTION" : "Automatically converted from http:\/\/glslsandbox.com\/e#2647.1"

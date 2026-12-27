@@ -13,8 +13,11 @@
   "DESCRIPTION" : "Automatically converted from https:\/\/www.shadertoy.com\/view\/4tc3WB by tdhooper.  Offsetting the centre of the icosahedron-twist operation gives some fun results.",
   "INPUTS" : [
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "MIN": [0.0, 0.0],
+      "MAX": [1.0, 1.0],
+      "DEFAULT": [0.5, 0.5]
     }
   ]
 }
@@ -629,8 +632,8 @@ void doCamera(out vec3 camPos, out vec3 camTar, out float camRoll, in float time
     float x = mouse.x;
     float y = mouse.y;
     
-    x = .65;
-    y = .44;
+    x = .65 + (x - .5);
+    y = .44 + (y - .5);
     
     float dist = 3.3;
     float height = 0.;
@@ -694,7 +697,7 @@ void main()
     ffragCoord = gl_FragCoord.xy;
 
     vec2 p = (-RENDERSIZE.xy + 2.0*gl_FragCoord.xy)/RENDERSIZE.y;
-    vec2 m = iMouse.xy / RENDERSIZE.xy;
+    vec2 m = mouse;
 
     vec3 camPos = vec3( 0., 0., 2.);
     vec3 camTar = vec3( 0. , 0. , 0. );

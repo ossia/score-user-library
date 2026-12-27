@@ -284,7 +284,7 @@ void main()
     // light directional and be done with it, but giving it some point-like qualities 
     // makes it a little more interesting. You could also rotate it in sync with the 
     // camera, like a light beam from a flying vehicle.
-    vec3 lp = vec3( sunPosX, sunPosY, 6.0);
+    vec3 lp = vec3( sunPosX, sunPosY, sunPosZ);
     //lp.xz = lp.xz*rM;
     lp += ro;
     

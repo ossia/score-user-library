@@ -81,13 +81,7 @@
 			"MIN": 0,
 			"MAX": 0.1
 			
-		},
-
-		
-	{
-		"NAME": "COS_DEFORM",
-		"TYPE": "bool"
-	}
+		}
   ],
   "DESCRIPTION" : "Automatically converted from http:\/\/glslsandbox.com\/e#53580.2"
 }

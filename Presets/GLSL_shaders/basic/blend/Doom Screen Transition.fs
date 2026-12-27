@@ -28,7 +28,7 @@
             "TYPE": "float"
         },
         {
-            "NAME": "noise",
+            "NAME": "noiseAmount",
             "TYPE": "float"
         },
         {
@@ -101,7 +101,7 @@ float drip(int num) {
 }
 
 float pos(int num) {
-  return (noise == 0.0 ? wave(num) : mix(wave(num), rand(num), noise)) + (dripScale == 0.0 ? 0.0 : drip(num));
+  return (noiseAmount == 0.0 ? wave(num) : mix(wave(num), rand(num), noiseAmount)) + (dripScale == 0.0 ? 0.0 : drip(num));
 }
 
 vec4 transition(vec2 uv) {

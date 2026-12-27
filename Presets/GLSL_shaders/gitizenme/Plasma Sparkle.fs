@@ -5,7 +5,7 @@
     "INPUTS": [
         {
             "DEFAULT": 0.5,
-            "MAX": 0,
+            "MAX": 1.0,
             "MIN": 0,
             "NAME": "level",
             "TYPE": "float"

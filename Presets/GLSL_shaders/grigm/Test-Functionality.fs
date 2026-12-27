@@ -6,10 +6,6 @@
 		"TEST-GLSL FX"
 	],
 	"INPUTS": [
-		{
-			"NAME": "inputImage",
-			"TYPE": "image"
-		}
 	]
 }*/
 

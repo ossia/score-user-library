@@ -6,18 +6,7 @@
   ],
   "DESCRIPTION" : "Automatically converted from http:\/\/glslsandbox.com\/e#41868.9",
   "INPUTS" : [
-    {
-      "NAME" : "mouse",
-      "TYPE" : "point2D",
-      "MAX" : [
-        1,
-        1
-      ],
-      "MIN" : [
-        0,
-        0
-      ]
-    }
+
   ],
   "PASSES" : [
     {
@@ -36,7 +25,6 @@ precision lowp float;
 #extension GL_OES_standard_derivatives : enable
 
 
-#define rmouse mouse*RENDERSIZE
 
 float xx(float f)
 {	return sin(TIME * f) * .5 + .5;

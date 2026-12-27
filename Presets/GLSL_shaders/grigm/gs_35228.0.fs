@@ -76,7 +76,7 @@ void main( void ) {
 	
 	vec3 ray = normalize(vec3(myPos, 1.0));
 	
-	float radiansToRotateAlongYAxis = (mouse.x / RENDERSIZE.x) * 6.28;
+	float radiansToRotateAlongYAxis = mouse.x * 6.28;
 	ray.xz *= mat2(cos(radiansToRotateAlongYAxis), -sin(radiansToRotateAlongYAxis), sin(radiansToRotateAlongYAxis), cos(radiansToRotateAlongYAxis));
 	
 	float distanceToIntersectionPoint = trace(camPos, ray);

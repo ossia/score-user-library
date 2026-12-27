@@ -30,7 +30,7 @@
 			"NAME": "motionColor",
 			"LABEL": "Motion Color",
 			"TYPE": "bool",
-			"DEFAULT": 1.0
+			"DEFAULT": true
 		},
 		{
 			"NAME": "displayMode",

@@ -60,7 +60,7 @@
 			"TYPE" :	"float",
 			"DEFAULT" :	0.095,
 			"MIN" :	0.001,
-			"MAX" :	0.01
+			"MAX" :	0.1
 	},
 	{
       			"NAME" :	"depthX",

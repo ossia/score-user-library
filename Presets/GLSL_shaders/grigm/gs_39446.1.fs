@@ -20,7 +20,8 @@
 		"MAX": 4.0
 	},
 	{
-		"NAME": "noise1",
+		"NAME": "noiseSeed",
+		"LABEL": "noise1",
 		"TYPE": "float",
 		"DEFAULT": 10000.0,
 		"MIN": -20000.0,
@@ -55,11 +56,11 @@ precision mediump float;
 
 
 float random(float p) {
-  return fract(sin(p)*noise1);
+  return fract(sin(p)*noiseSeed);
 }
 
 float noise(vec2 p) {
-  return random(p.x + p.y*noise1);
+  return random(p.x + p.y*noiseSeed);
 }
 
 vec2 sw(vec2 p) {return vec2( floor(p.x) , floor(p.y) );}

@@ -11,8 +11,11 @@
   "DESCRIPTION" : "Automatically converted from https:\/\/www.shadertoy.com\/view\/Ml3XWB by zackpudil.  Space Maintenance 2.  Sometimes the sequel is better than the original.",
   "INPUTS" : [
     {
-      "NAME" : "iMouse",
-      "TYPE" : "point2D"
+      "NAME" : "mouse",
+      "TYPE" : "point2D",
+      "MIN": [0.0, 0.0],
+      "MAX": [1.0, 1.0],
+      "DEFAULT": [0.0, 0.0]
     }
   ]
 }
@@ -73,14 +76,14 @@ vec3 bump(vec2 p, float e) {
 }
 
 float lde(vec2 p) {
-    if(iMouse.x <= 0.0) {
+    if((mouse * RENDERSIZE).x <= 0.0) {
         float c = floor(time);
         c = 3.14159*noise(time);
 
         p *= mat2(cos(c), sin(c), -sin(c), cos(c));
         p.y += 2.0*cos(time);
     } else {
-        p -= (-RENDERSIZE.xy + 2.0*iMouse.xy)/RENDERSIZE.y;
+        p -= (-RENDERSIZE.xy + 2.0*(mouse * RENDERSIZE))/RENDERSIZE.y;
     }
 	return length(p) - 0.005;
 }

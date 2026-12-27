@@ -16,13 +16,13 @@
     {
       "NAME" : "resetGrid",
       "TYPE" : "bool",
-      "DEFAULT" : 0,
+      "DEFAULT" : false,
       "LABEL" : "Reset Grid"
     },
     {
       "NAME" : "fillAllNow",
       "TYPE" : "bool",
-      "DEFAULT" : 0
+      "DEFAULT" : false
     },
     {
       "NAME" : "seaLevel",
