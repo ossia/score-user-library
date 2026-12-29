@@ -1,0 +1,1 @@
+{"Key":{"Uuid":"8f0148ca-dba0-4bbd-bf9f-9e64b19153dd","Effect":""},"Name":"Quarter Speed","Preset":[[1,{"Bool":true},"Active"],[2,{"Vec2f":[1.0,3.0]},"Time"],[3,{"Float":1.0},"Dry/Wet"],[5,{"Vec2f":[0.25,1.0]},"Trigger Grid"],[6,{"Vec2f":[0.0024999999441206455,0.0]},"Fade"],[7,{"Float":0.25},"Ratio"],[8,{"Float":0.0},"Offset"],[9,{"String":"GUI only"},"Quantize"]]}
