@@ -148,7 +148,9 @@ vec3 tm_agx(vec3 c) {
     v = max(v, 1e-10);
     v = clamp(log2(v), -12.47393, 4.026069);
     v = (v + 12.47393) / (4.026069 + 12.47393);
-    return R * agx_contrast(v);
+    // The curve gives a picture encoded for the display (gamma 2.2); the other
+    // operators give linear light, and so does this one.
+    return pow(max(R * agx_contrast(v), 0.0), vec3(2.2));
 }
 
 // ── PBR Neutral ──
