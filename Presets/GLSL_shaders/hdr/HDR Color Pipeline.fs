@@ -391,7 +391,9 @@ vec3 tonemap_agx(vec3 c) {
     v = clamp(log2(v), minEV, maxEV);
     v = (v - minEV) / (maxEV - minEV);
     v = agx_default_contrast(v);
-    return agxInv * v;
+    // The curve gives a picture encoded for the display (gamma 2.2); the next
+    // stages expect linear light.
+    return pow(max(agxInv * v, 0.0), vec3(2.2));
 }
 
 // --- Khronos PBR Neutral (gamut-agnostic) ---
